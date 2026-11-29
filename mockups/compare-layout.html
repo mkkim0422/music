@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MUSIC S - 구도·주인공 비교</title>
+<style>
+  body { margin:0; background:#0c0d12; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:14px 20px 4px; }
+  h1 { margin:0 0 8px; font-size:20px; }
+  .bar { display:flex; gap:8px; align-items:center; font-size:14px; }
+  .bar span { color:#9a9cb0; margin-right:4px; }
+  button { padding:9px 16px; border-radius:9px; border:2px solid #4a4d66; background:#23253a; color:#e8e8f0; cursor:pointer; font-size:14px; font-family:inherit; }
+  button.sel { border-color:#ffd56b; background:#3a3520; color:#ffd56b; }
+  .wrap { display:flex; flex-wrap:wrap; gap:16px; padding:12px 20px; }
+  .col h2 { margin:0 0 6px; font-size:15px; color:#ffd56b; }
+  .col p { margin:6px 0 0; font-size:13px; color:#b8bace; line-height:1.6; max-width:640px; }
+  iframe { width:640px; height:360px; border:0; border-radius:6px; background:#000; display:block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>구도 2가지 × 주인공 3가지 비교 (자동 재생 데모)</h1>
+  <div class="bar"><span>주인공</span>
+    <button data-h="tank">탱크</button><button data-h="person">사람 (기타리스트)</button><button data-h="truck">공연 트럭</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="col"><h2>구도 A — 주인공이 아래(가까이), 좀비가 위 안개에서 내려옴</h2><iframe id="fa"></iframe>
+    <p>좀비 얼굴이 보임 · 주인공이 크게 보임 · 안개에서 떼가 나타나는 연출</p></div>
+  <div class="col"><h2>구도 B — 주인공이 위(멀리), 좀비가 아래에서 쫓아감</h2><iframe id="fb"></iframe>
+    <p>좀비는 뒤통수만 보임 · 주인공이 작게 보임 · 가까운 큰 좀비가 화살표 줄 주변에 몰림</p></div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search), shot = Q.has('shot') ? '&shot=1' : '';
+let hero = Q.get('hero') || 'tank';
+function load() {
+  document.getElementById('fa').src = 'pixel-hd.html?embed=1&comp=A&hero=' + hero + shot;
+  document.getElementById('fb').src = 'pixel-hd.html?embed=1&comp=B&hero=' + hero + shot;
+  document.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.h === hero));
+}
+document.querySelectorAll('button').forEach(b => b.onclick = () => { hero = b.dataset.h; load(); });
+load();
+</script>
+</body>
+</html>

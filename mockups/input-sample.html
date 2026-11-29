@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>MUSIC S - 모바일 입력 방식 샘플</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#14151c; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  #top { padding:14px 24px 6px; }
+  h1 { margin:0 0 8px; font-size:20px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; font-size:13px; }
+  .bar span { color:#9a9cb0; width:74px; }
+  .opt { padding:8px 14px; border-radius:9px; border:2px solid #4a4d66; background:#23253a; color:#e8e8f0; cursor:pointer; font-size:14px; font-family:inherit; }
+  .opt.sel { border-color:#ffd56b; background:#3a3520; color:#ffd56b; }
+  #startBtn { border-color:#8fe08f; color:#8fe08f; font-weight:bold; }
+  #stage { display:flex; flex-wrap:wrap; gap:26px; padding:10px 24px 24px; align-items:flex-start; }
+  #phone { background:#1c1e2c; border:3px solid #3a3d52; border-radius:22px; display:flex; flex-direction:column; overflow:hidden; flex:none; }
+  #phone.port { width:360px; height:640px; }
+  #phone.land { width:640px; height:360px; }
+  #field { flex:1; min-height:0; background:#262938; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }
+  #judge { font-size:34px; font-weight:bold; height:44px; }
+  #sub { font-size:12px; color:#7d8098; margin-top:4px; text-align:center; padding:0 10px; }
+  #pips { position:absolute; top:8px; right:12px; display:flex; gap:5px; align-items:center; font-size:11px; color:#ffd56b; }
+  .pip { width:12px; height:12px; border-radius:50%; background:#3a3c50; }
+  .pip.on { background:#ffd56b; }
+  #count { position:absolute; top:8px; left:12px; font-size:11px; color:#9a9cb0; }
+  #seqwrap { padding:8px 14px 10px; background:#1c1e2c; }
+  #seq { display:flex; gap:6px; justify-content:center; height:44px; }
+  .cell { width:38px; height:42px; border-radius:8px; border:2px solid #6a6e8a; background:#2c2f44; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; }
+  .cell.done { border-color:#4fd06a; color:#4fd06a; background:#1d3324; }
+  .cell.bad { border-color:#ff5a5a; background:#4a1f25; }
+  .dot { width:24px; height:24px; border-radius:50%; }
+  .cell.done .dot { opacity:.35; }
+  #tbar { position:relative; height:10px; background:#3a3c50; border-radius:5px; margin-top:10px; }
+  #sweet { position:absolute; left:84.5%; width:6%; top:0; bottom:0; background:#ffd23a; border-radius:3px; }
+  #marker { position:absolute; left:0; top:-5px; width:4px; height:20px; background:#fff; border-radius:2px; }
+  #ctrl { flex:none; padding:10px 14px 14px; display:flex; }
+  .port #ctrl { height:270px; flex-direction:column; }
+  .land #ctrl { height:152px; flex-direction:row; justify-content:space-between; align-items:center; }
+  .btn { background:#3a3d52; border:2px solid #6a6e8a; border-radius:14px; color:#fff; font-size:30px; font-weight:bold; display:flex; align-items:center; justify-content:center; user-select:none; touch-action:none; cursor:pointer; }
+  .btn.on { background:#6a6e8a; transform:scale(.96); }
+  .fire { background:#7a2a3a; border-color:#ff7b8f; font-size:20px; }
+  .row4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; height:125px; }
+  .firebar { height:95px; margin-top:12px; }
+  .cluster { display:grid; grid-template-columns:72px 72px; grid-template-rows:72px 50px; gap:6px; }
+  .cluster .fire { grid-column:1 / span 2; }
+  .dpad { display:grid; gap:4px; }
+  .port .dpad { grid-template-columns:repeat(3,64px); grid-template-rows:repeat(3,64px); margin-top:20px; }
+  .land .dpad { grid-template-columns:repeat(3,44px); grid-template-rows:repeat(3,44px); }
+  .padrow { display:flex; justify-content:space-between; align-items:center; width:100%; }
+  .round { border-radius:50%; }
+  .port .round { width:118px; height:118px; margin-top:20px; }
+  .land .round { width:104px; height:104px; }
+  .swipe { flex:1; width:100%; border:2px dashed #6a6e8a; border-radius:16px; display:flex; align-items:center; justify-content:center; text-align:center; color:#9a9cb0; font-size:14px; line-height:1.7; user-select:none; touch-action:none; }
+  #side { max-width:420px; font-size:14px; line-height:1.7; }
+  #side h3 { margin:0 0 6px; font-size:15px; color:#ffd56b; }
+  table { border-collapse:collapse; margin:6px 0 14px; font-size:13px; }
+  th, td { border:1px solid #3a3d52; padding:5px 9px; text-align:center; }
+  th { background:#23253a; color:#9a9cb0; font-weight:normal; }
+  tr.cur td { background:#2c2a1c; }
+  .note { color:#9a9cb0; font-size:13px; }
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>모바일 입력 방식 샘플 — 직접 눌러보고 고르기</h1>
+  <div class="bar"><span>입력 방식</span>
+    <button class="opt" data-m="1">1. 한 줄 버튼 + 발사 바</button>
+    <button class="opt" data-m="2">2. 십자 패드 + 발사</button>
+    <button class="opt" data-m="3">3. 스와이프</button>
+    <button class="opt" data-m="4">4. 색 버튼</button>
+  </div>
+  <div class="bar"><span>화면 방향</span>
+    <button class="opt" data-o="port">세로</button>
+    <button class="opt" data-o="land">가로</button>
+    <button class="opt" id="startBtn">▶ 시작 / 정지</button>
+  </div>
+</div>
+<div id="stage">
+  <div id="phone" class="port">
+    <div id="field">
+      <div id="count"></div>
+      <div id="pips"></div>
+      <div id="judge"></div>
+      <div id="sub">전장 자리 (그래픽·시점은 아직 미정이라 비워 둠)<br>▶ 시작을 누르면 박자 소리가 납니다</div>
+    </div>
+    <div id="seqwrap">
+      <div id="seq"></div>
+      <div id="tbar"><div id="sweet"></div><div id="marker"></div></div>
+    </div>
+    <div id="ctrl"></div>
+  </div>
+  <div id="side">
+    <h3>하는 법</h3>
+    <div>① 화살표 줄을 왼쪽부터 순서대로 입력 → ② 흰 막대가 <b style="color:#ffd23a">노란 칸</b>에 올 때(높은 박자 소리) 발사.<br>
+    화면 버튼은 마우스·터치로, 키보드는 방향키 + 스페이스. 2번 성공할 때마다 화살표가 1칸 늘어남(4→8칸).</div>
+    <h3 style="margin-top:14px">방식별 기록 (직접 해본 결과)</h3>
+    <table id="stats"></table>
+    <div class="note">"1개당 입력 시간"이 짧고 오타가 적은 방식이 긴 배열·빠른 곡에 유리합니다.<br>
+    PC 마우스는 손가락 하나로 누르는 것과 같아서, 양손 엄지로 치는 실제 폰 속도는 폰에서 따로 확인해야 합니다.</div>
+  </div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const LABEL = { L:'←', D:'↓', U:'↑', R:'→' };
+const COLOR = { L:'#ff5a5a', D:'#4a90ff', U:'#4fd06a', R:'#ffd23a' };
+const ORDER = ['L','D','U','R'];
+const NAMES = { 1:'한 줄 버튼', 2:'십자 패드', 3:'스와이프', 4:'색 버튼' };
+const BPM = 110, BEAT = 60000 / BPM, CYCLE_BEATS = 8, TARGET = 7 * BEAT, CYCLE = CYCLE_BEATS * BEAT;
+const AUTO = Q.get('auto') === '1';
+
+let method = +(Q.get('m') || 1), orient = Q.get('o') || 'port';
+let running = false, cycleStart = 0, seq = [], pos = 0, fired = false, len = 4, wins = 0;
+let lastBeat = -1, tFirst = 0, perfectRun = 0, feverUntil = 0, actx = null;
+const stats = {}; [1,2,3,4].forEach(m => stats[m] = { p:0, g:0, x:0, typo:0, t:0, n:0 });
+
+const $ = id => document.getElementById(id);
+const phone = $('phone'), ctrl = $('ctrl'), seqEl = $('seq'), judgeEl = $('judge');
+
+function tick(high) {
+  if (!actx) return;
+  try {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = high ? 1320 : 660; o.type = 'square';
+    g.gain.setValueAtTime(high ? 0.16 : 0.07, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.07);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.08);
+  } catch (e) {}
+}
+
+function renderSeq(badIdx) {
+  seqEl.innerHTML = '';
+  seq.forEach((d, i) => {
+    const c = document.createElement('div');
+    c.className = 'cell' + (i < pos ? ' done' : '') + (i === badIdx ? ' bad' : '');
+    if (method === 4) { const dot = document.createElement('div'); dot.className = 'dot'; dot.style.background = COLOR[d]; c.appendChild(dot); }
+    else c.textContent = LABEL[d];
+    seqEl.appendChild(c);
+  });
+}
+function renderPips() {
+  const fever = performance.now() < feverUntil;
+  $('pips').innerHTML = (fever ? '<b>FEVER!</b>' : 'FEVER ') +
+    [0,1,2,3,4].map(i => '<div class="pip' + (fever || i < perfectRun ? ' on' : '') + '"></div>').join('');
+}
+function renderStats() {
+  let h = '<tr><th>방식</th><th>1개당 입력 시간</th><th>오타</th><th>퍼펙트</th><th>굿</th><th>미스</th></tr>';
+  [1,2,3,4].forEach(m => {
+    const s = stats[m];
+    h += '<tr class="' + (m === method ? 'cur' : '') + '"><td>' + m + '. ' + NAMES[m] + '</td><td>' +
+      (s.n ? Math.round(s.t / s.n) + ' ms' : '-') + '</td><td>' + s.typo + '</td><td>' + s.p + '</td><td>' + s.g + '</td><td>' + s.x + '</td></tr>';
+  });
+  $('stats').innerHTML = h;
+}
+function showJudge(text, color) {
+  judgeEl.textContent = text; judgeEl.style.color = color;
+  $('count').textContent = '화살표 ' + len + '칸';
+}
+
+function newCycle(start) {
+  cycleStart = start; pos = 0; fired = false; lastBeat = -1;
+  seq = Array.from({ length: len }, () => ORDER[Math.floor(Math.random() * 4)]);
+  renderSeq(-1);
+}
+function judge(kind) {
+  const s = stats[method];
+  if (kind === 'PERFECT') { s.p++; perfectRun++; showJudge('PERFECT', '#ffd56b'); }
+  else if (kind === 'GOOD') { s.g++; perfectRun = 0; showJudge('GOOD', '#7fe9ff'); }
+  else { s.x++; perfectRun = 0; showJudge(kind === 'MISS' ? 'MISS' : kind, '#ff6b6b'); }
+  if (perfectRun >= 5) { perfectRun = 0; feverUntil = performance.now() + 3000; showJudge('FEVER!!', '#ff9df5'); }
+  if (kind === 'PERFECT' || kind === 'GOOD') { wins++; if (wins % 2 === 0 && len < 8) len++; }
+  renderPips(); renderStats();
+}
+function input(dir) {
+  if (!running || fired || pos >= seq.length) return;
+  const now = performance.now();
+  if (dir === seq[pos]) {
+    if (pos === 0) tFirst = now;
+    pos++;
+    if (pos === seq.length && seq.length > 1) { stats[method].t += (now - tFirst) / (seq.length - 1); stats[method].n++; }
+    renderSeq(-1);
+  } else { stats[method].typo++; renderSeq(pos); }
+  renderStats();
+}
+function fire() {
+  if (!running || fired) return;
+  fired = true;
+  if (pos < seq.length) return judge('MISS (미완성)');
+  const dt = Math.abs(performance.now() - cycleStart - TARGET);
+  judge(dt < 80 ? 'PERFECT' : dt < 180 ? 'GOOD' : 'MISS');
+}
+
+function mk(cls, label, fn) {
+  const b = document.createElement('div');
+  b.className = 'btn ' + cls; b.innerHTML = label;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('on'); fn(); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => b.classList.remove('on')));
+  return b;
+}
+function arrowBtn(d, colored) {
+  const b = mk('', colored ? '' : LABEL[d], () => input(d));
+  if (colored) { b.style.background = COLOR[d]; b.style.borderColor = '#fff'; }
+  return b;
+}
+function box(cls) { const d = document.createElement('div'); d.className = cls; return d; }
+
+function buildCtrl() {
+  ctrl.innerHTML = '';
+  const land = orient === 'land';
+  if (method === 1 || method === 4) {
+    const col = method === 4;
+    if (!land) {
+      const row = box('row4'); ORDER.forEach(d => row.appendChild(arrowBtn(d, col)));
+      ctrl.appendChild(row); ctrl.appendChild(mk('fire firebar', '발사', fire));
+    } else {
+      [['L','D'], ['U','R']].forEach(pair => {
+        const cl = box('cluster');
+        pair.forEach(d => cl.appendChild(arrowBtn(d, col)));
+        cl.appendChild(mk('fire', '발사', fire)); ctrl.appendChild(cl);
+      });
+    }
+  } else if (method === 2) {
+    const row = box('padrow'), pad = box('dpad');
+    [null,'U',null,'L',null,'R',null,'D',null].forEach(d => pad.appendChild(d ? arrowBtn(d, false) : document.createElement('div')));
+    row.appendChild(pad); row.appendChild(mk('fire round', '발사', fire)); ctrl.appendChild(row);
+  } else {
+    const sw = box('swipe');
+    sw.innerHTML = '이 영역 안에서<br><b>밀기 = 방향 입력</b><br><b>톡 누르기 = 발사</b>';
+    let sx = 0, sy = 0, used = false, down = false;
+    sw.addEventListener('pointerdown', e => { e.preventDefault(); sw.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; used = false; down = true; });
+    sw.addEventListener('pointermove', e => {
+      if (!down || used) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 26) return;
+      used = true;
+      input(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
+    });
+    sw.addEventListener('pointerup', () => { if (down && !used) fire(); down = false; });
+    sw.addEventListener('pointercancel', () => { down = false; });
+    ctrl.appendChild(sw);
+  }
+}
+function applyUI() {
+  phone.className = orient;
+  document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('sel', +b.dataset.m === method));
+  document.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('sel', b.dataset.o === orient));
+  buildCtrl(); renderSeq(-1); renderPips(); renderStats();
+  $('count').textContent = '화살표 ' + len + '칸';
+}
+function start() {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (actx && actx.state === 'suspended') actx.resume();
+  running = true; len = 4; wins = 0; perfectRun = 0;
+  $('sub').innerHTML = '전장 자리 (그래픽·시점은 아직 미정이라 비워 둠)';
+  showJudge('', '#fff'); newCycle(performance.now());
+}
+function stop() { running = false; showJudge('정지', '#9a9cb0'); }
+
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { method = +b.dataset.m; applyUI(); if (running) start(); });
+document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { orient = b.dataset.o; applyUI(); });
+$('startBtn').onclick = () => running ? stop() : start();
+const KEY = { ArrowLeft:'L', ArrowDown:'D', ArrowUp:'U', ArrowRight:'R' };
+addEventListener('keydown', e => {
+  if (e.repeat) return;
+  if (KEY[e.key]) { e.preventDefault(); input(KEY[e.key]); }
+  else if (e.code === 'Space') { e.preventDefault(); fire(); }
+});
+
+function loop(now) {
+  if (running) {
+    let el = now - cycleStart;
+    if (el >= CYCLE) { if (!fired) judge('MISS'); newCycle(cycleStart + CYCLE); el = now - cycleStart; }
+    const b = Math.floor(el / BEAT);
+    if (b !== lastBeat) { lastBeat = b; tick(b === 7); }
+    $('marker').style.left = 'calc(' + (el / CYCLE * 100) + '% - 2px)';
+    if (AUTO) {
+      if (pos < seq.length && el > 300 + pos * 260) input(seq[pos]);
+      else if (pos >= seq.length && !fired && el >= TARGET) fire();
+    }
+    if (feverUntil && now > feverUntil) { feverUntil = 0; renderPips(); }
+  }
+  if (!AUTO) requestAnimationFrame(loop);
+}
+seq = ['L','U','R','D']; applyUI();
+if (AUTO) { start(); setInterval(() => loop(performance.now()), 16); }
+else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

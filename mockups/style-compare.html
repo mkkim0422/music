@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MUSIC S - 그래픽 스타일 비교</title>
+<style>
+  body { margin:0; background:#14151c; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:18px 28px 6px; }
+  h1 { margin:0; font-size:22px; }
+  header p { margin:6px 0 0; color:#9a9cb0; font-size:13px; }
+  .row { display:flex; gap:24px; padding:14px 28px; align-items:flex-start; }
+  canvas { width:640px; height:360px; border-radius:10px; flex:none; background:#000; }
+  .txt h2 { margin:0 0 8px; font-size:19px; }
+  .txt ul { margin:0; padding-left:18px; line-height:1.75; font-size:14px; }
+  .good { color:#8fe08f; } .bad { color:#ff9c9c; } .tag { color:#ffd56b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>그래픽 스타일 비교 — 같은 장면을 3가지 스타일로</h1>
+  <p>왼쪽 탱크가 오른쪽 좀비 떼를 쏘는 장면 + 아래 화살표 입력줄. 코드로 그린 대략적인 시안이라 실제 에셋은 더 정교해집니다. 느낌 비교용.</p>
+</header>
+
+<div class="row">
+  <canvas id="cA" width="640" height="360"></canvas>
+  <div class="txt">
+    <h2>A. 픽셀아트</h2>
+    <ul>
+      <li class="good">인디게임 느낌이 가장 강함, 레트로 감성</li>
+      <li class="good">무료 공개 에셋이 많아 시작이 빠름</li>
+      <li class="bad">AI가 도트 걷기·공격 프레임을 일관되게 못 뽑음 → 손작업 필요</li>
+      <li class="bad">좀비 종류·탱크 스킨을 늘릴 때마다 도트 작업이 쌓임</li>
+      <li class="tag">어울리는 곡: 칩튠, 8비트, 레트로 록</li>
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <canvas id="cB" width="640" height="360"></canvas>
+  <div class="txt">
+    <h2>B. 카툰 벡터</h2>
+    <ul>
+      <li class="good">모바일 캐주얼 게임에서 가장 친숙한 룩</li>
+      <li class="good">캐릭터 개성이 살아서 스킨·캐릭터 판매에 유리</li>
+      <li class="bad">AI로 뽑은 그림끼리 화풍·선 굵기가 달라 맞추는 작업이 큼</li>
+      <li class="bad">귀여운 쪽으로 가면 좀비 긴장감이 약해짐</li>
+      <li class="tag">어울리는 곡: 팝, 댄스, 밝은 일렉트로닉</li>
+    </ul>
+  </div>
+</div>
+
+<div class="row">
+  <canvas id="cC" width="640" height="360"></canvas>
+  <div class="txt">
+    <h2>C. 실루엣 + 네온 (추천)</h2>
+    <ul>
+      <li class="good">검은 형체라 AI·직접 제작 에셋이 섞여도 화풍이 안 깨짐</li>
+      <li class="good">발사 섬광·폭발만 빛나서 "퍼펙트 = 대포"가 가장 화려하게 보임</li>
+      <li class="good">박자에 맞춰 배경·네온이 번쩍이는 연출과 잘 맞음</li>
+      <li class="bad">캐릭터 얼굴·개성이 약함 → 스킨 판매는 불리</li>
+      <li class="tag">어울리는 곡: 신스웨이브, EDM, 록 전반</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const SEQ = ['L','U','R','R','D','L'];
+const DONE = 3;
+const ROT = {U:0, R:Math.PI/2, D:Math.PI, L:-Math.PI/2};
+
+function arrowPath(c, x, y, s, dir) {
+  c.save(); c.translate(x, y); c.rotate(ROT[dir]);
+  c.beginPath();
+  c.moveTo(0,-s); c.lineTo(s,0); c.lineTo(s*.4,0); c.lineTo(s*.4,s);
+  c.lineTo(-s*.4,s); c.lineTo(-s*.4,0); c.lineTo(-s,0); c.closePath();
+  c.restore();
+}
+
+/* ---------- A. 픽셀아트 (160x90을 4배 확대) ---------- */
+const cA = document.getElementById('cA').getContext('2d');
+const off = document.createElement('canvas'); off.width = 160; off.height = 90;
+const p = off.getContext('2d');
+const UP = ['..#..', '.###.', '#.#.#', '..#..', '..#..'];
+function pxArrow(x, y, dir, col) {
+  p.fillStyle = col;
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    let on;
+    if (dir === 'U') on = UP[r][c];
+    else if (dir === 'R') on = UP[4-c][r];
+    else if (dir === 'D') on = UP[4-r][4-c];
+    else on = UP[c][4-r];
+    if (on === '#') p.fillRect(x + c, y + r, 1, 1);
+  }
+}
+function drawA(t) {
+  const flash = (t % 500) < 150;
+  p.fillStyle = '#1b1f3b'; p.fillRect(0, 0, 160, 90);
+  p.fillStyle = '#fff';
+  [[12,8],[40,14],[70,6],[98,18],[130,9],[150,22],[55,24]].forEach(s => p.fillRect(s[0], s[1], 1, 1));
+  p.fillStyle = '#f4e9b0'; p.fillRect(118, 8, 8, 10); p.fillRect(117, 9, 10, 8);
+  // 건물
+  [[0,30,18],[20,38,14],[36,26,20],[60,40,16],[80,32,22],[104,42,14],[120,28,18],[140,36,20]].forEach((b, i) => {
+    p.fillStyle = i % 2 ? '#2a2f55' : '#232748';
+    p.fillRect(b[0], b[1], b[2], 62 - b[1]);
+    p.fillStyle = '#e8c85a';
+    for (let y = b[1] + 3; y < 58; y += 6) for (let x = b[0] + 2; x < b[0] + b[2] - 2; x += 5)
+      if ((x * 7 + y * 3 + i) % 3 === 0) p.fillRect(x, y, 2, 2);
+  });
+  // 땅
+  p.fillStyle = '#3b3a4a'; p.fillRect(0, 62, 160, 12);
+  p.fillStyle = '#55546a'; for (let x = 0; x < 160; x += 12) p.fillRect(x, 68, 6, 1);
+  // 탱크
+  p.fillStyle = '#1a1a22'; p.fillRect(10, 58, 28, 5);
+  p.fillStyle = '#777'; for (let x = 12; x < 37; x += 5) p.fillRect(x, 59, 3, 3);
+  p.fillStyle = '#4c8c3a'; p.fillRect(12, 52, 24, 6);
+  p.fillStyle = '#6fbf4f'; p.fillRect(12, 52, 24, 1);
+  p.fillStyle = '#4c8c3a'; p.fillRect(18, 46, 11, 6);
+  p.fillStyle = '#6fbf4f'; p.fillRect(18, 46, 11, 1);
+  p.fillStyle = '#2f5d27'; p.fillRect(29, 48, 13, 2);
+  // 발사
+  if (flash) {
+    p.fillStyle = '#ffb42a'; p.fillRect(42, 46, 4, 6); p.fillRect(46, 47, 2, 4);
+    p.fillStyle = '#fff6c0'; p.fillRect(42, 48, 3, 2);
+    p.fillStyle = '#ffe66a'; for (let x = 52; x < 78; x += 6) p.fillRect(x, 48, 3, 1);
+  }
+  // 좀비
+  [80, 96, 110, 124, 140].forEach((x, i) => {
+    const b = Math.round(Math.sin(t / 220 + i * 1.7));
+    const hit = flash && i === 0;
+    p.fillStyle = hit ? '#fff' : '#7fbf6a'; p.fillRect(x, 46 + b, 5, 5);
+    p.fillStyle = '#d0302a'; p.fillRect(x + 1, 48 + b, 1, 1);
+    p.fillStyle = hit ? '#fff' : ['#5a4a7a', '#7a4a4a', '#4a6a7a'][i % 3]; p.fillRect(x, 51 + b, 5, 7);
+    p.fillStyle = hit ? '#fff' : '#7fbf6a'; p.fillRect(x - 4, 52 + b, 4, 1);
+    p.fillStyle = '#22222c'; p.fillRect(x, 58, 2, 4); p.fillRect(x + 3, 58, 2, 4);
+  });
+  // UI
+  p.fillStyle = '#0d0f20'; p.fillRect(0, 74, 160, 16);
+  SEQ.forEach((d, i) => {
+    const x = 47 + i * 11;
+    p.fillStyle = i < DONE ? '#3fae4a' : '#e8e8f0'; p.fillRect(x, 76, 9, 9);
+    p.fillStyle = '#0d0f20'; p.fillRect(x + 1, 77, 7, 7);
+    pxArrow(x + 2, 78, d, i < DONE ? '#3fae4a' : '#e8e8f0');
+  });
+  p.fillStyle = '#444a66'; p.fillRect(47, 87, 64, 2);
+  p.fillStyle = '#ffd23a'; p.fillRect(93, 87, 8, 2);
+  p.fillStyle = '#fff'; p.fillRect(47 + Math.floor((t % 2000) / 2000 * 64), 86, 1, 4);
+  cA.imageSmoothingEnabled = false;
+  cA.drawImage(off, 0, 0, 640, 360);
+}
+
+/* ---------- B. 카툰 벡터 ---------- */
+const cB = document.getElementById('cB').getContext('2d');
+function rr(c, x, y, w, h, r, fill) {
+  c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); c.stroke();
+}
+function circ(c, x, y, r, fill, stroke) {
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = fill; c.fill(); if (stroke !== false) c.stroke();
+}
+function drawB(t) {
+  const c = cB, flash = (t % 500) < 150;
+  c.lineWidth = 4; c.strokeStyle = '#1d1d2b'; c.lineJoin = 'round'; c.lineCap = 'round';
+  c.fillStyle = '#8fd3ff'; c.fillRect(0, 0, 640, 360);
+  circ(c, 560, 60, 34, '#ffe066');
+  c.fillStyle = '#fff';
+  [[120,60],[160,50],[200,62],[380,90],[420,80]].forEach(k => { c.beginPath(); c.ellipse(k[0], k[1], 38, 20, 0, 0, 7); c.fill(); });
+  [[30,150,70,'#ffc9a8'],[110,120,80,'#c9b8ff'],[250,160,70,'#a8e6c9'],[330,110,90,'#ffd6e8'],[470,140,80,'#c9e4ff'],[560,170,90,'#ffe8a8']]
+    .forEach(b => rr(c, b[0], b[1], b[2], 260 - b[1], 6, b[3]));
+  c.fillStyle = '#7ccf6a'; c.fillRect(0, 240, 640, 20);
+  rr(c, -10, 250, 660, 60, 0, '#6b6f7a');
+  c.fillStyle = '#f5f5f5'; for (let x = 10; x < 640; x += 70) c.fillRect(x, 276, 36, 5);
+  // 탱크
+  rr(c, 40, 232, 112, 28, 14, '#4a4a55');
+  [58, 84, 110, 134].forEach(x => circ(c, x, 246, 8, '#9a9aa8'));
+  rr(c, 120, 187, 58, 12, 6, '#4a9a30');
+  rr(c, 48, 205, 96, 32, 8, '#5fbf3f');
+  rr(c, 74, 178, 48, 32, 12, '#7ddc55');
+  circ(c, 98, 194, 7, '#ffe066');
+  if (flash) {
+    c.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2, r = i % 2 ? 12 : 30;
+      c.lineTo(200 + Math.cos(a) * r, 193 + Math.sin(a) * r);
+    }
+    c.closePath(); c.fillStyle = '#ffb42a'; c.fill(); c.stroke();
+    circ(c, 200, 193, 9, '#fff6c0', false);
+    c.save(); c.strokeStyle = '#ffb42a'; c.lineWidth = 6; c.setLineDash([18, 14]);
+    c.beginPath(); c.moveTo(236, 193); c.lineTo(300, 193); c.stroke(); c.restore();
+  }
+  // 좀비
+  [335, 400, 460, 522, 588].forEach((x, i) => {
+    const b = Math.sin(t / 220 + i * 1.7) * 4;
+    const skin = '#9be08a', shirt = ['#7a6fd0', '#d06f6f', '#6fa8d0'][i % 3];
+    rr(c, x - 12, 240, 9, 18, 3, '#3a3a4a'); rr(c, x + 3, 240, 9, 18, 3, '#3a3a4a');
+    rr(c, x - 14, 206 + b, 28, 38, 8, shirt);
+    rr(c, x - 40, 212 + b, 30, 9, 4, skin);
+    rr(c, x - 36, 226 + b, 26, 9, 4, skin);
+    circ(c, x, 190 + b, 18, skin);
+    circ(c, x - 8, 187 + b, 6, '#fff'); circ(c, x + 5, 187 + b, 5, '#fff');
+    circ(c, x - 9, 187 + b, 2, '#1d1d2b', false); circ(c, x + 4, 187 + b, 2, '#1d1d2b', false);
+    c.beginPath(); c.moveTo(x - 9, 199 + b); c.lineTo(x + 3, 200 + b); c.stroke();
+    if (flash && i === 0) {
+      c.fillStyle = '#fff'; c.font = 'bold 22px sans-serif'; c.lineWidth = 5;
+      c.strokeText('POW!', x - 30, 160); c.fillStyle = '#ff5a5a'; c.fillText('POW!', x - 30, 160); c.lineWidth = 4;
+    }
+  });
+  // UI
+  c.fillStyle = '#2b2d42'; c.fillRect(0, 298, 640, 62);
+  SEQ.forEach((d, i) => {
+    const x = 182 + i * 48;
+    rr(c, x, 304, 40, 40, 9, i < DONE ? '#8fe08f' : '#fff');
+    arrowPath(c, x + 20, 324, 12, d); c.fillStyle = i < DONE ? '#1f7a2a' : '#3a7bd5'; c.fill();
+  });
+  rr(c, 182, 349, 280, 7, 3, '#555a78');
+  c.fillStyle = '#ffd23a'; c.fillRect(380, 349, 34, 7);
+  circ(c, 182 + (t % 2000) / 2000 * 280, 352, 6, '#fff');
+}
+
+/* ---------- C. 실루엣 + 네온 ---------- */
+const cC = document.getElementById('cC').getContext('2d');
+function zombieSil(c, x, by, b, lean) {
+  c.beginPath(); c.arc(x - lean, by - 62 + b, 11, 0, 7); c.fill();
+  c.beginPath();
+  c.moveTo(x - 10 - lean, by - 52 + b); c.lineTo(x + 9 - lean, by - 52 + b);
+  c.lineTo(x + 11, by - 20); c.lineTo(x - 9, by - 20); c.closePath(); c.fill();
+  c.lineWidth = 6; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x - 6 - lean, by - 46 + b); c.lineTo(x - 34 - lean, by - 40 + b); c.stroke();
+  c.beginPath(); c.moveTo(x - 4 - lean, by - 38 + b); c.lineTo(x - 30 - lean, by - 28 + b); c.stroke();
+  c.lineWidth = 7;
+  c.beginPath(); c.moveTo(x - 5, by - 22); c.lineTo(x - 9, by + 2); c.stroke();
+  c.beginPath(); c.moveTo(x + 6, by - 22); c.lineTo(x + 9, by + 2); c.stroke();
+}
+function drawC(t) {
+  const c = cC, flash = (t % 500) < 150, pulse = 1 - (t % 500) / 500;
+  const g = c.createLinearGradient(0, 0, 0, 262);
+  g.addColorStop(0, '#22084a'); g.addColorStop(.55, '#c9306b'); g.addColorStop(1, '#ff9a3c');
+  c.fillStyle = g; c.fillRect(0, 0, 640, 360);
+  c.save(); c.shadowColor = '#ffd56b'; c.shadowBlur = 40 + pulse * 30;
+  c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(430, 232, 88, 0, 7); c.fill(); c.restore();
+  c.fillStyle = 'rgba(90,25,110,.75)';
+  [[0,120,50],[60,150,40],[110,95,55],[190,140,45],[250,110,40],[300,160,60],[380,125,35],[470,100,50],[530,150,45],[585,115,55]]
+    .forEach(b => c.fillRect(b[0], b[1], b[2], 262 - b[1]));
+  c.fillStyle = '#1c0b2b';
+  [[225,210,70],[310,190,40],[500,180,55],[570,200,70]]
+    .forEach(b => c.fillRect(b[0], b[1], b[2], 262 - b[1]));
+  c.fillStyle = '#07040d'; c.fillRect(0, 258, 640, 102);
+  // 탱크
+  c.fillStyle = '#07040d'; c.strokeStyle = '#07040d';
+  c.beginPath(); c.roundRect(38, 232, 116, 30, 15); c.fill();
+  c.beginPath(); c.roundRect(48, 206, 96, 30, 6); c.fill();
+  c.beginPath(); c.roundRect(74, 180, 48, 30, 10); c.fill();
+  c.fillRect(118, 188, 62, 10);
+  c.lineWidth = 3; c.beginPath(); c.moveTo(84, 180); c.lineTo(76, 150); c.stroke();
+  c.strokeStyle = 'rgba(255,170,110,.55)'; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(78, 181); c.lineTo(118, 181); c.moveTo(122, 188); c.lineTo(180, 188); c.stroke();
+  // 좀비
+  [335, 398, 455, 515, 578].forEach((x, i) => {
+    const b = Math.sin(t / 220 + i * 1.7) * 3;
+    c.fillStyle = '#07040d'; c.strokeStyle = '#07040d';
+    zombieSil(c, x, 258, b, 6 + (i % 2) * 4);
+    c.save(); c.shadowColor = '#5ff'; c.shadowBlur = 10; c.fillStyle = '#aff';
+    c.beginPath(); c.arc(x - 14 - (i % 2) * 4, 195 + b, 2.2, 0, 7); c.fill(); c.restore();
+  });
+  // 발사
+  if (flash) {
+    c.save();
+    c.shadowColor = '#5ff'; c.shadowBlur = 35;
+    c.fillStyle = '#eaffff'; c.beginPath(); c.ellipse(196, 193, 22, 12, 0, 0, 7); c.fill();
+    c.strokeStyle = '#8ff'; c.lineWidth = 3; c.beginPath(); c.moveTo(218, 193); c.lineTo(300, 193); c.stroke();
+    c.shadowColor = '#f5f'; c.shadowBlur = 40; c.strokeStyle = '#ffd0ff'; c.lineWidth = 3;
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2;
+      c.beginPath(); c.moveTo(318 + Math.cos(a) * 10, 205 + Math.sin(a) * 10);
+      c.lineTo(318 + Math.cos(a) * 34, 205 + Math.sin(a) * 34); c.stroke();
+    }
+    c.restore();
+  }
+  // UI
+  SEQ.forEach((d, i) => {
+    const x = 182 + i * 48, done = i < DONE;
+    c.save(); c.shadowColor = done ? '#f5f' : '#5ff'; c.shadowBlur = 12;
+    c.strokeStyle = done ? '#ff7bff' : '#7ff'; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(x, 300, 40, 40, 8); c.stroke();
+    arrowPath(c, x + 20, 320, 11, d);
+    if (done) { c.fillStyle = '#ff7bff'; c.fill(); } else c.stroke();
+    c.restore();
+  });
+  c.fillStyle = '#2a1f3d'; c.fillRect(182, 348, 280, 5);
+  c.save(); c.shadowColor = '#ffd56b'; c.shadowBlur = 12; c.fillStyle = '#ffd56b'; c.fillRect(380, 348, 34, 5);
+  c.shadowColor = '#fff'; c.fillStyle = '#fff'; c.fillRect(182 + (t % 2000) / 2000 * 280 - 2, 343, 4, 15); c.restore();
+}
+
+function frame(t) { drawA(t); drawB(t); drawC(t); requestAnimationFrame(frame); }
+drawA(0); drawB(0); drawC(0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

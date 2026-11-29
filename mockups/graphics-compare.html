@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MUSIC S - 그래픽 비교 (픽셀 vs 화려한 2D)</title>
+<style>
+  body { margin:0; background:#101116; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:14px 24px 2px; }
+  h1 { margin:0; font-size:20px; }
+  header p { margin:6px 0 0; color:#9a9cb0; font-size:13px; line-height:1.6; }
+  .blk { padding:10px 24px; }
+  .blk h2 { margin:0 0 6px; font-size:16px; color:#ffd56b; }
+  canvas { display:block; width:960px; height:540px; border-radius:8px; background:#000; }
+  #cvP { image-rendering:pixelated; }
+</style>
+</head>
+<body>
+<header>
+  <h1>그래픽 비교 — PC 가로 화면 (같은 장면, 자동 재생 데모)</h1>
+  <p>탱크가 위로 도망가고 좀비 떼가 뒤에서 쫓아오는 장면. 약 2.4초마다 "퍼펙트 대포"가 터집니다. 조작은 안 되는 보기용 샘플입니다.</p>
+</header>
+<div class="blk"><h2>A. 픽셀 (고전 오락실 슈팅 급: 검은 배경, 16색 안팎, 16×16 도트)</h2><canvas id="cvP" width="960" height="540"></canvas></div>
+<div class="blk"><h2>B. 화려한 2D (빛·입자·광원 효과 — 코드로 낼 수 있는 상한선)</h2><canvas id="cvF" width="960" height="540"></canvas></div>
+<script>
+const Q = new URLSearchParams(location.search);
+const SW = 960, SH = 540, TX = 480, TY = 150, CYC = 2400;
+const DIRS = ['L','D','U','R'], ROT = { U:0, R:Math.PI/2, D:Math.PI, L:-Math.PI/2 };
+const sim = { z:[], parts:[], booms:[], shots:[], acc:0, gun:0, last:-1, seqC:-1, seq:[], score:0, shake:0, judgeT:-9999, aim:Math.PI/2, t:0 };
+
+function kill(z) {
+  z.dead = true; sim.score += 10;
+  for (let i = 0; i < 7; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 220; sim.parts.push({ x:z.x, y:z.y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:0.5, max:0.5, k:0 }); }
+}
+function nearest() { let b = null, bd = 1e9; sim.z.forEach(z => { const d = Math.hypot(z.x - TX, z.y - TY); if (!z.dead && d < bd) { bd = d; b = z; } }); return b; }
+function perfect(t) {
+  const z = nearest() || { x:TX, y:TY + 200 };
+  sim.aim = Math.atan2(z.y - TY, z.x - TX);
+  sim.shots.push({ x1:TX, y1:TY, x2:z.x, y2:z.y, t0:t, big:true });
+  sim.booms.push({ x:z.x, y:z.y, t0:t });
+  sim.z.forEach(q => { if (q.dead) return; if (Math.hypot(q.x - z.x, q.y - z.y) < 130) kill(q); else q.push = 150; });
+  for (let i = 0; i < 46; i++) { const a = Math.random() * 7, v = 120 + Math.random() * 520; sim.parts.push({ x:z.x, y:z.y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:0.75, max:0.75, k:1 }); }
+  sim.score += 300; sim.judgeT = t; sim.shake = 14;
+}
+function step(dt, t) {
+  sim.t = t;
+  sim.acc += dt * 10;
+  while (sim.acc >= 1) { sim.acc--; sim.z.push({ x:250 + Math.random() * 460, y:SH + 20 + Math.random() * 60, k:Math.random() * 3 | 0, w:Math.random() * 7, push:0 }); }
+  sim.z.forEach(z => {
+    const a = Math.atan2(TY - z.y, TX - z.x); z.f = a;
+    if (z.push > 0) { const m = Math.min(z.push, 700 * dt); z.push -= m; z.x -= Math.cos(a) * m; z.y = Math.min(SH + 70, z.y - Math.sin(a) * m); }
+    else { z.x += Math.cos(a) * 120 * dt; z.y += Math.sin(a) * 120 * dt; }
+    if (Math.hypot(z.x - TX, z.y - TY) < 40) z.dead = true;
+  });
+  sim.gun += dt;
+  if (sim.gun > 0.5) { sim.gun = 0; const z = nearest(); if (z && z.y < SH) { sim.aim = Math.atan2(z.y - TY, z.x - TX); sim.shots.push({ x1:TX, y1:TY, x2:z.x, y2:z.y, t0:t, big:false }); kill(z); } }
+  const c = Math.floor(t / CYC), ph = (t % CYC) / CYC;
+  if (c !== sim.seqC) { sim.seqC = c; sim.seq = Array.from({ length:6 }, () => DIRS[Math.random() * 4 | 0]); }
+  if (c !== sim.last && ph >= 0.85) { sim.last = c; perfect(t); }
+  sim.z = sim.z.filter(z => !z.dead);
+  sim.parts.forEach(p => { p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.96; p.vy *= 0.96; p.life -= dt; });
+  sim.parts = sim.parts.filter(p => p.life > 0);
+  sim.booms = sim.booms.filter(b => t - b.t0 < 800);
+  sim.shots = sim.shots.filter(s => t - s.t0 < 130);
+  sim.shake *= Math.pow(0.004, dt);
+}
+const phase = () => (sim.t % CYC) / CYC;
+const seqPos = () => Math.min(6, Math.floor(phase() / 0.7 * 6));
+
+/* ======================= A. 픽셀 ======================= */
+const cvP = document.getElementById('cvP').getContext('2d');
+const lo = document.createElement('canvas'); lo.width = 320; lo.height = 180;
+const p = lo.getContext('2d');
+const PAL = { g:'#3cbc3c', G:'#a4f07c', d:'#0c6c0c', k:'#3c3c3c', K:'#a0a0a0', y:'#fce05c', z:'#7cc850', Z:'#c8f0a0', r:'#fc3838', b:'#404058', p:'#9c5cfc' };
+const SHIRT = ['#9c5cfc', '#fc5c5c', '#3c9cfc'];
+const TANK = ['..kk........kk..','.kKk.dddddd.kKk.','.kkk.dGGGGd.kkk.','.kKk.dGggGd.kKk.','.kkk.dggggd.kkk.','.kKk.dgGGgd.kKk.','.kkk.dgGyGd.kkk.','.kKk.dgGGgd.kKk.','.kkk.dggggd.kkk.','.kKk.dggggd.kKk.','.kkk.dddddd.kkk.','.kKk...dd...kKk.','..kk...dd...kk..','.......dd.......','.......dd.......','................'];
+const ZA = ['.z........z.','.z..zzzz..z.','.z.zZZZZz.z.','.zzzrZZrzzz.','...zZZZZz...','...pzzzzp...','..pppppppp..','..pppppppp..','..pppppppp..','...pp..pp...','...bb..bb...','...bb.......'];
+const ZB = ['............','.z..zzzz..z.','.z.zZZZZz.z.','.zzzrZZrzzz.','...zZZZZz...','...pzzzzp...','..pppppppp..','..pppppppp..','..pppppppp..','...pp..pp...','...bb..bb...','.......bb...'];
+function spr(rows, x, y, swap) {
+  x = Math.round(x); y = Math.round(y);
+  for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++) {
+    const ch = rows[r][c]; if (ch === '.') continue;
+    p.fillStyle = ch === 'p' && swap ? swap : PAL[ch]; p.fillRect(x + c, y + r, 1, 1);
+  }
+}
+const FONT = { '0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',
+  A:'111101111101101', C:'111100100100111', D:'110101101101110', E:'111100111100111', F:'111100111100100', H:'101101111101101', I:'111010010010111', M:'101111111101101', O:'111101101101111', P:'111101111100100', R:'111101110101101', S:'111100111001111', T:'111010010010010', V:'101101101101010', '!':'010010010000010', ' ':'000000000000000' };
+function ptext(s, x, y, col, sc) {
+  sc = sc || 1; p.fillStyle = col;
+  for (let i = 0; i < s.length; i++) { const g = FONT[s[i]] || FONT[' ']; for (let k = 0; k < 15; k++) if (g[k] === '1') p.fillRect(x + (i * 4 + k % 3) * sc, y + (k / 3 | 0) * sc, sc, sc); }
+}
+const PUP = ['...#...','..###..','.#####.','#######','..###..','..###..','..###..'];
+function parrow(x, y, dir, col) {
+  p.fillStyle = col;
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+    const on = dir === 'U' ? PUP[r][c] : dir === 'R' ? PUP[6 - c][r] : dir === 'D' ? PUP[6 - r][6 - c] : PUP[c][6 - r];
+    if (on === '#') p.fillRect(x + c, y + r, 1, 1);
+  }
+}
+function pblob(cx, cy, r, col) { p.fillStyle = col; for (let y = -r; y <= r; y += 2) for (let x = -r; x <= r; x += 2) if (x * x + y * y <= r * r) p.fillRect(Math.round(cx + x), Math.round(cy + y), 2, 2); }
+function drawPixel() {
+  const t = sim.t, sc = t * 0.035;
+  p.fillStyle = '#000'; p.fillRect(0, 0, 320, 180);
+  // 흐르는 자갈/별 점
+  for (let i = 0; i < 46; i++) { const x = (i * 73) % 320, y = (i * 37 + sc * (0.5 + (i % 3) * 0.35)) % 180; p.fillStyle = ['#3c3c5c', '#5c5c8c', '#fcfcfc'][i % 3]; p.fillRect(x, y, 1, 1); }
+  // 도로 가장자리 점선
+  p.fillStyle = '#fcfcfc'; for (let y = sc % 12 - 12; y < 180; y += 12) { p.fillRect(78, y, 1, 5); p.fillRect(241, y, 1, 5); }
+  p.fillStyle = '#fce05c'; for (let y = sc % 24 - 24; y < 180; y += 24) p.fillRect(159, y, 2, 10);
+  sim.z.forEach(z => spr(((t / 180 + z.w) | 0) % 2 ? ZA : ZB, z.x / 3 - 6, z.y / 3 - 6, SHIRT[z.k]));
+  sim.shots.forEach(s => {
+    p.fillStyle = s.big ? '#fcfcfc' : '#fce05c';
+    const n = s.big ? 14 : 5;
+    for (let i = 1; i <= n; i++) { const k = i / n; p.fillRect(Math.round((s.x1 + (s.x2 - s.x1) * k) / 3), Math.round((s.y1 + (s.y2 - s.y1) * k) / 3), s.big ? 2 : 1, 2); }
+  });
+  spr(TANK, TX / 3 - 8, TY / 3 - 7);
+  sim.booms.forEach(b => {
+    const a = (t - b.t0) / 800, x = b.x / 3, y = b.y / 3;
+    if (a < 0.6) { const r = 6 + a * 60; pblob(x, y, r, '#fc3838'); pblob(x, y, r * 0.72, '#fc9838'); pblob(x, y, r * 0.45, '#fce05c'); if (a < 0.3) pblob(x, y, r * 0.22, '#fcfcfc'); }
+  });
+  sim.parts.forEach(q => { p.fillStyle = q.k ? (q.life > 0.4 ? '#fcfcfc' : q.life > 0.2 ? '#fce05c' : '#fc9838') : '#a4f07c'; p.fillRect(Math.round(q.x / 3), Math.round(q.y / 3), q.k ? 2 : 1, q.k ? 2 : 1); });
+  // HUD
+  ptext('SCORE', 6, 5, '#fc3838'); ptext(String(sim.score % 1000000).padStart(6, '0'), 30, 5, '#fcfcfc');
+  ptext('HP', 6, 14, '#fc3838'); for (let i = 0; i < 10; i++) { p.fillStyle = i < 8 ? '#3cbc3c' : '#3c3c3c'; p.fillRect(18 + i * 4, 14, 3, 5); }
+  ptext('DIST ' + String(Math.max(0, 1000 - Math.floor(t / 80) % 1000)).padStart(4, '0') + 'M', 262, 5, '#fcfcfc');
+  if (t - sim.judgeT < 700 && ((t / 70) | 0) % 2) ptext('PERFECT!', 128, 96, '#fce05c', 2);
+  const pos = seqPos();
+  sim.seq.forEach((d, i) => {
+    const x = 119 + i * 14, done = i < pos;
+    p.fillStyle = done ? '#3cbc3c' : '#fcfcfc'; p.fillRect(x, 152, 12, 12);
+    p.fillStyle = '#000'; p.fillRect(x + 1, 153, 10, 10);
+    parrow(x + 3, 155, d, done ? '#3cbc3c' : '#fcfcfc');
+  });
+  p.fillStyle = '#3c3c5c'; p.fillRect(119, 168, 82, 2);
+  p.fillStyle = '#fce05c'; p.fillRect(119 + 67, 168, 6, 2);
+  p.fillStyle = '#fcfcfc'; p.fillRect(119 + Math.floor(phase() * 82), 166, 1, 6);
+  cvP.imageSmoothingEnabled = false; cvP.drawImage(lo, 0, 0, 960, 540);
+}
+
+/* ======================= B. 화려한 2D ======================= */
+const f = document.getElementById('cvF').getContext('2d');
+function arrowPath(c, x, y, s, dir) {
+  c.save(); c.translate(x, y); c.rotate(ROT[dir]); c.beginPath();
+  c.moveTo(0, -s); c.lineTo(s, 0); c.lineTo(s * .4, 0); c.lineTo(s * .4, s); c.lineTo(-s * .4, s); c.lineTo(-s * .4, 0); c.lineTo(-s, 0); c.closePath(); c.restore();
+}
+function drawFancy() {
+  const t = sim.t, sc = t * 0.11, ph = phase(), beat = 1 - ((t % 600) / 600);
+  f.save(); f.clearRect(0, 0, SW, SH);
+  if (sim.shake > 0.4) f.translate((Math.random() - .5) * sim.shake, (Math.random() - .5) * sim.shake);
+  // 바닥
+  let g = f.createLinearGradient(0, 0, SW, 0);
+  g.addColorStop(0, '#07060f'); g.addColorStop(0.24, '#15131f'); g.addColorStop(0.5, '#23212e'); g.addColorStop(0.76, '#15131f'); g.addColorStop(1, '#07060f');
+  f.fillStyle = g; f.fillRect(-20, -20, SW + 40, SH + 40);
+  // 양옆 네온 건물 옥상 (아래로 흐름)
+  for (let i = 0; i < 12; i++) {
+    const left = i % 2 === 0, w = 110 + (i * 37) % 70, h = 90 + (i * 53) % 80, x = left ? 20 + (i * 29) % 60 : SW - 20 - w - (i * 31) % 60;
+    const y = ((i * 131 + sc) % (SH + 240)) - 200, col = ['#ff3d9a', '#3df0ff', '#9d6bff', '#ffb53d'][i % 4];
+    f.fillStyle = '#0c0b16'; f.fillRect(x, y, w, h);
+    f.save(); f.shadowColor = col; f.shadowBlur = 18 + beat * 14; f.strokeStyle = col; f.lineWidth = 2; f.globalAlpha = 0.55 + beat * 0.4; f.strokeRect(x + 4, y + 4, w - 8, h - 8);
+    f.globalAlpha = 0.25; f.fillStyle = col; for (let k = 0; k < 3; k++) f.fillRect(x + 14 + k * 30, y + 16, 16, 10); f.restore();
+  }
+  // 도로
+  g = f.createLinearGradient(230, 0, 730, 0);
+  g.addColorStop(0, '#1a1824'); g.addColorStop(0.5, '#34313f'); g.addColorStop(1, '#1a1824');
+  f.fillStyle = g; f.fillRect(230, -20, 500, SH + 40);
+  f.save(); f.shadowColor = '#3df0ff'; f.shadowBlur = 16; f.fillStyle = '#9af7ff'; f.fillRect(230, -20, 3, SH + 40); f.fillRect(727, -20, 3, SH + 40); f.restore();
+  f.save(); f.shadowColor = '#ffd56b'; f.shadowBlur = 12; f.fillStyle = '#ffe9a8';
+  for (let y = sc % 80 - 80; y < SH; y += 80) f.fillRect(476, y, 8, 40);
+  f.restore();
+  // 스피커 음파 (음악이 무기)
+  f.save(); f.lineWidth = 3;
+  for (let i = 0; i < 4; i++) { const r = ((t / 600 + i / 4) % 1) * 380; f.globalAlpha = (1 - r / 380) * 0.5; f.strokeStyle = '#3df0ff'; f.shadowColor = '#3df0ff'; f.shadowBlur = 12; f.beginPath(); f.arc(TX, TY, 40 + r, Math.PI * 0.18, Math.PI * 0.82); f.stroke(); }
+  f.restore();
+  // 좀비
+  sim.z.forEach(z => {
+    f.save(); f.translate(z.x, z.y); f.rotate((z.f || 0) + Math.sin(t / 150 + z.w) * 0.2);
+    f.fillStyle = 'rgba(0,0,0,.45)'; f.beginPath(); f.ellipse(-4, 8, 26, 22, 0, 0, 7); f.fill();
+    const shirt = [['#8f7bff', '#3a2d8c'], ['#ff7b8a', '#8c2d3d'], ['#6fc3ff', '#245a8c']][z.k];
+    let gg = f.createRadialGradient(-10, -6, 2, -6, 0, 24); gg.addColorStop(0, shirt[0]); gg.addColorStop(1, shirt[1]);
+    f.fillStyle = gg; f.beginPath(); f.ellipse(-6, 0, 15, 21, 0, 0, 7); f.fill();
+    gg = f.createRadialGradient(20, -18, 1, 22, -16, 9); gg.addColorStop(0, '#d9ffc0'); gg.addColorStop(1, '#4f9c45');
+    f.fillStyle = gg; f.beginPath(); f.arc(22, -16, 8, 0, 7); f.fill();
+    gg = f.createRadialGradient(20, 14, 1, 22, 16, 9); gg.addColorStop(0, '#d9ffc0'); gg.addColorStop(1, '#4f9c45');
+    f.fillStyle = gg; f.beginPath(); f.arc(22, 16, 8, 0, 7); f.fill();
+    gg = f.createRadialGradient(0, -5, 2, 4, 0, 17); gg.addColorStop(0, '#e2ffcc'); gg.addColorStop(0.6, '#8fd67a'); gg.addColorStop(1, '#3f8038');
+    f.fillStyle = gg; f.beginPath(); f.arc(4, 0, 15, 0, 7); f.fill();
+    f.shadowColor = '#ff3030'; f.shadowBlur = 10; f.fillStyle = '#ffb0b0';
+    f.beginPath(); f.arc(11, -6, 2.6, 0, 7); f.fill(); f.beginPath(); f.arc(11, 6, 2.6, 0, 7); f.fill();
+    f.restore();
+  });
+  // 총알 궤적
+  sim.shots.forEach(s => {
+    f.save(); f.globalCompositeOperation = 'lighter'; f.globalAlpha = 1 - (t - s.t0) / 130; f.lineCap = 'round';
+    f.shadowColor = s.big ? '#ffd56b' : '#3df0ff'; f.shadowBlur = 24; f.strokeStyle = s.big ? '#fff3c0' : '#c8fbff'; f.lineWidth = s.big ? 12 : 4;
+    f.beginPath(); f.moveTo(s.x1, s.y1); f.lineTo(s.x2, s.y2); f.stroke(); f.restore();
+  });
+  // 탱크
+  f.save(); f.translate(TX, TY);
+  f.save(); f.globalCompositeOperation = 'lighter'; g = f.createRadialGradient(0, 0, 10, 0, 0, 95); g.addColorStop(0, 'rgba(61,240,255,' + (0.3 + beat * 0.25) + ')'); g.addColorStop(1, 'rgba(61,240,255,0)'); f.fillStyle = g; f.beginPath(); f.arc(0, 0, 95, 0, 7); f.fill(); f.restore();
+  f.fillStyle = 'rgba(0,0,0,.5)'; f.beginPath(); f.roundRect(-34, -38, 76, 92, 12); f.fill();
+  g = f.createLinearGradient(0, -44, 0, 44); g.addColorStop(0, '#5a5d6e'); g.addColorStop(0.5, '#262833'); g.addColorStop(1, '#484b5a');
+  f.fillStyle = g; f.beginPath(); f.roundRect(-40, -44, 18, 88, 7); f.fill(); f.beginPath(); f.roundRect(22, -44, 18, 88, 7); f.fill();
+  f.fillStyle = 'rgba(0,0,0,.4)'; for (let y = -40 + (sc % 12); y < 40; y += 12) { f.fillRect(-40, y, 18, 3); f.fillRect(22, y, 18, 3); }
+  g = f.createLinearGradient(-26, 0, 26, 0); g.addColorStop(0, '#1d6a55'); g.addColorStop(0.35, '#3fe0b0'); g.addColorStop(0.6, '#2aa884'); g.addColorStop(1, '#134a3c');
+  f.fillStyle = g; f.beginPath(); f.roundRect(-26, -40, 52, 80, 10); f.fill();
+  f.strokeStyle = 'rgba(255,255,255,.35)'; f.lineWidth = 1.5; f.beginPath(); f.moveTo(-14, -34); f.lineTo(-14, 34); f.stroke();
+  f.save(); f.shadowColor = '#3df0ff'; f.shadowBlur = 14; f.fillStyle = '#baffff'; f.beginPath(); f.arc(-14, -30, 4 + beat * 2, 0, 7); f.fill(); f.beginPath(); f.arc(14, -30, 4 + beat * 2, 0, 7); f.fill(); f.restore();
+  f.rotate(sim.aim);
+  g = f.createLinearGradient(0, -8, 0, 8); g.addColorStop(0, '#9af0d8'); g.addColorStop(1, '#14584a'); f.fillStyle = g; f.beginPath(); f.roundRect(12, -8, 54, 16, 6); f.fill();
+  g = f.createRadialGradient(-6, -6, 2, 0, 0, 22); g.addColorStop(0, '#c8fff0'); g.addColorStop(0.5, '#3fe0b0'); g.addColorStop(1, '#0f4a3c'); f.fillStyle = g; f.beginPath(); f.arc(0, 0, 21, 0, 7); f.fill();
+  f.fillStyle = '#ffd56b'; f.shadowColor = '#ffd56b'; f.shadowBlur = 12; f.beginPath(); f.arc(0, 0, 6, 0, 7); f.fill();
+  f.restore();
+  // 폭발 (빛은 더하기 합성)
+  sim.booms.forEach(b => {
+    const a = (t - b.t0) / 800;
+    f.save(); f.globalCompositeOperation = 'lighter';
+    const r = 60 + a * 260, al = Math.max(0, 1 - a * 1.3);
+    let gg = f.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+    gg.addColorStop(0, 'rgba(255,255,255,' + al + ')'); gg.addColorStop(0.25, 'rgba(255,225,120,' + al * 0.9 + ')'); gg.addColorStop(0.55, 'rgba(255,110,40,' + al * 0.55 + ')'); gg.addColorStop(1, 'rgba(255,40,120,0)');
+    f.fillStyle = gg; f.beginPath(); f.arc(b.x, b.y, r, 0, 7); f.fill();
+    f.globalAlpha = Math.max(0, 1 - a); f.strokeStyle = '#fff'; f.shadowColor = '#ff3d9a'; f.shadowBlur = 30; f.lineWidth = 10 * (1 - a) + 1;
+    f.beginPath(); f.arc(b.x, b.y, 30 + a * 330, 0, 7); f.stroke();
+    f.lineWidth = 3; f.strokeStyle = '#3df0ff'; f.beginPath(); f.arc(b.x, b.y, 20 + a * 220, 0, 7); f.stroke();
+    f.restore();
+    if (a > 0.15) { f.save(); f.globalAlpha = Math.max(0, 0.5 - a * 0.5); f.fillStyle = '#1a1420'; for (let i = 0; i < 7; i++) { const an = i * 0.9; f.beginPath(); f.arc(b.x + Math.cos(an) * a * 120, b.y + Math.sin(an) * a * 120, 26 + a * 50, 0, 7); f.fill(); } f.restore(); }
+  });
+  // 불꽃 입자 (꼬리 달림)
+  f.save(); f.globalCompositeOperation = 'lighter'; f.lineCap = 'round';
+  sim.parts.forEach(q => {
+    const al = Math.max(0, q.life / q.max);
+    f.globalAlpha = al; f.strokeStyle = q.k ? (al > 0.6 ? '#fff6d0' : al > 0.3 ? '#ffb53d' : '#ff3d6a') : '#b8ff9a'; f.lineWidth = q.k ? 4 : 2.5;
+    f.beginPath(); f.moveTo(q.px === undefined ? q.x : q.px - q.vx * 0.02, q.py === undefined ? q.y : q.py - q.vy * 0.02); f.lineTo(q.x, q.y); f.stroke();
+  });
+  f.restore();
+  f.restore();
+  // 화면 번쩍 + 비네트
+  const fl = Math.max(0, 1 - (t - sim.judgeT) / 260);
+  if (fl > 0) { f.fillStyle = 'rgba(255,240,200,' + fl * 0.28 + ')'; f.fillRect(0, 0, SW, SH); }
+  g = f.createRadialGradient(SW / 2, SH / 2, 200, SW / 2, SH / 2, 620); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.72)'); f.fillStyle = g; f.fillRect(0, 0, SW, SH);
+  // HUD
+  f.save(); f.font = 'bold 15px "Malgun Gothic",sans-serif'; f.fillStyle = '#fff'; f.fillText('HP', 24, 36);
+  f.fillStyle = 'rgba(255,255,255,.12)'; f.beginPath(); f.roundRect(54, 22, 220, 18, 9); f.fill();
+  g = f.createLinearGradient(54, 0, 230, 0); g.addColorStop(0, '#ff3d6a'); g.addColorStop(1, '#ffb53d'); f.shadowColor = '#ff3d6a'; f.shadowBlur = 14; f.fillStyle = g; f.beginPath(); f.roundRect(54, 22, 176, 18, 9); f.fill();
+  f.shadowBlur = 0; f.fillStyle = 'rgba(255,255,255,.35)'; f.beginPath(); f.roundRect(58, 24, 168, 5, 3); f.fill();
+  f.textAlign = 'right'; f.font = 'bold 26px "Malgun Gothic",sans-serif'; f.shadowColor = '#3df0ff'; f.shadowBlur = 14; f.fillStyle = '#eaffff'; f.fillText(String(sim.score).padStart(6, '0'), SW - 24, 42);
+  f.font = 'bold 14px "Malgun Gothic",sans-serif'; f.shadowBlur = 0; f.fillStyle = '#ffd56b'; f.fillText('목적지까지 ' + Math.max(0, 1000 - Math.floor(t / 80) % 1000) + 'm', SW - 24, 64);
+  f.restore();
+  const jt = t - sim.judgeT;
+  if (jt < 800) {
+    const s = 1 + Math.max(0, 1 - jt / 160) * 0.7;
+    f.save(); f.translate(SW / 2, 300); f.scale(s, s); f.globalAlpha = Math.min(1, (800 - jt) / 250);
+    f.font = 'italic 900 64px "Arial Black","Malgun Gothic",sans-serif'; f.textAlign = 'center';
+    g = f.createLinearGradient(0, -50, 0, 10); g.addColorStop(0, '#fffbe0'); g.addColorStop(0.5, '#ffd23a'); g.addColorStop(1, '#ff5a8a');
+    f.shadowColor = '#ff3d9a'; f.shadowBlur = 34; f.fillStyle = g; f.fillText('PERFECT', 0, 0);
+    f.shadowBlur = 0; f.lineWidth = 2; f.strokeStyle = 'rgba(255,255,255,.8)'; f.strokeText('PERFECT', 0, 0); f.restore();
+  }
+  // 화살표 줄 + 타이밍 바
+  const pos = seqPos();
+  f.save(); f.fillStyle = 'rgba(8,6,18,.6)'; f.beginPath(); f.roundRect(SW / 2 - 232, 430, 464, 92, 20); f.fill();
+  f.strokeStyle = 'rgba(255,255,255,.14)'; f.lineWidth = 1.5; f.stroke(); f.restore();
+  sim.seq.forEach((d, i) => {
+    const x = SW / 2 - 204 + i * 70, y = 440, done = i < pos, cur = i === pos;
+    f.save();
+    const col = done ? '#ff3d9a' : '#3df0ff';
+    g = f.createLinearGradient(0, y, 0, y + 52); g.addColorStop(0, done ? 'rgba(255,61,154,.55)' : 'rgba(61,240,255,.22)'); g.addColorStop(1, done ? 'rgba(120,20,90,.55)' : 'rgba(20,60,90,.3)');
+    f.shadowColor = col; f.shadowBlur = cur ? 26 + beat * 14 : 12; f.fillStyle = g; f.strokeStyle = col; f.lineWidth = cur ? 3.5 : 2;
+    f.beginPath(); f.roundRect(x, y, 58, 52, 13); f.fill(); f.stroke();
+    f.shadowBlur = 10; arrowPath(f, x + 29, y + 26, 15, d); f.fillStyle = done ? '#fff' : '#d8fdff'; f.fill();
+    f.restore();
+  });
+  f.save(); f.fillStyle = 'rgba(255,255,255,.14)'; f.beginPath(); f.roundRect(SW / 2 - 204, 502, 408, 8, 4); f.fill();
+  f.shadowColor = '#ffd23a'; f.shadowBlur = 16; f.fillStyle = '#ffd23a'; f.beginPath(); f.roundRect(SW / 2 - 204 + 408 * 0.82, 502, 408 * 0.06, 8, 4); f.fill();
+  f.shadowColor = '#fff'; f.fillStyle = '#fff'; f.beginPath(); f.roundRect(SW / 2 - 204 + 408 * phase() - 3, 494, 6, 24, 3); f.fill(); f.restore();
+}
+
+let last = performance.now();
+function frame() {
+  const n = performance.now(), dt = Math.min(0.05, (n - last) / 1000); last = n;
+  step(dt, n); drawPixel(); drawFancy();
+  if (!Q.has('shot')) requestAnimationFrame(frame);
+}
+if (Q.has('shot')) setInterval(frame, 16); else requestAnimationFrame(frame);
+</script>
+</body>
+</html>

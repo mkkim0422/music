@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MUSIC S - 탑뷰 시안</title>
+<style>
+  body { margin:0; background:#14151c; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:16px 28px 4px; }
+  h1 { margin:0; font-size:21px; }
+  header p { margin:6px 0 0; color:#9a9cb0; font-size:13px; }
+  .wrap { display:flex; gap:26px; padding:14px 28px; align-items:flex-start; }
+  .col { text-align:center; }
+  .col h2 { margin:0 0 8px; font-size:17px; }
+  canvas { width:360px; height:640px; border-radius:18px; background:#000; border:3px solid #333644; }
+  .txt { max-width:330px; font-size:14px; line-height:1.75; }
+  .txt h3 { margin:14px 0 4px; font-size:15px; color:#ffd56b; }
+  .txt ul { margin:0; padding-left:18px; }
+  .good { color:#8fe08f; } .bad { color:#ff9c9c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>탑뷰(위에서 내려다보는 화면) 시안 — 폰 세로 화면 기준</h1>
+  <p>탱크는 가운데, 좀비는 사방에서 몰려옴. 아래는 화살표 입력줄 + 방향 버튼 + 발사 버튼. 코드로 그린 대략적인 시안.</p>
+</header>
+<div class="wrap">
+  <div class="col"><h2>1. 컬러 카툰 탑뷰</h2><canvas id="c1" width="360" height="640"></canvas></div>
+  <div class="col"><h2>2. 네온 탑뷰</h2><canvas id="c2" width="360" height="640"></canvas></div>
+  <div class="txt">
+    <h3>화면 구성</h3>
+    <ul>
+      <li>맨 위: 체력 게이지, 곡 진행도, 피버 칸(퍼펙트 5연속)</li>
+      <li>가운데: 전장. 포탑이 가장 가까운 좀비를 자동 조준</li>
+      <li>아래: 화살표 배열 → 타이밍 바 → 방향 버튼(왼손) + 발사(오른손)</li>
+    </ul>
+    <h3>1. 컬러 카툰</h3>
+    <ul>
+      <li class="good">위에서 봐도 좀비·탱크가 잘 구분됨</li>
+      <li class="good">모바일에서 익숙한 룩</li>
+      <li class="bad">좀비 종류마다 그림이 필요</li>
+    </ul>
+    <h3>2. 네온</h3>
+    <ul>
+      <li class="good">포격·폭격·피버가 빛으로 터져 가장 화려함</li>
+      <li class="good">도형 위주라 그림 부담이 적음</li>
+      <li class="bad">캐릭터 느낌이 약함(좀비가 "빛나는 덩어리")</li>
+    </ul>
+  </div>
+</div>
+<script>
+const SEQ = ['L','U','R','R','D','L'], DONE = 3;
+const ROT = {U:0, R:Math.PI/2, D:Math.PI, L:-Math.PI/2};
+const CX = 180, CY = 250, FIELD_H = 462;
+
+function arrowPath(c, x, y, s, dir) {
+  c.save(); c.translate(x, y); c.rotate(ROT[dir]);
+  c.beginPath();
+  c.moveTo(0,-s); c.lineTo(s,0); c.lineTo(s*.4,0); c.lineTo(s*.4,s);
+  c.lineTo(-s*.4,s); c.lineTo(-s*.4,0); c.lineTo(-s,0); c.closePath();
+  c.restore();
+}
+function zombies(t) {
+  const list = [];
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.399963;
+    const d = 300 - ((t * 0.028 + i * 41) % 255);
+    list.push({ a, d, x: CX + Math.cos(a) * d, y: CY + Math.sin(a) * d * 1.05, i });
+  }
+  return list;
+}
+
+function draw(c, neon, t) {
+  const flash = (t % 500) < 150, pulse = 1 - (t % 500) / 500;
+  const zs = zombies(t);
+  const target = zs.reduce((m, z) => z.d < m.d ? z : m);
+  const aim = Math.atan2(target.y - CY, target.x - CX);
+
+  // ---- 전장 ----
+  c.save(); c.beginPath(); c.rect(0, 0, 360, FIELD_H); c.clip();
+  if (neon) {
+    c.fillStyle = '#0a0614'; c.fillRect(0, 0, 360, FIELD_H);
+    c.strokeStyle = 'rgba(150,70,220,' + (0.18 + pulse * 0.2) + ')'; c.lineWidth = 1;
+    for (let x = 0; x <= 360; x += 36) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, FIELD_H); c.stroke(); }
+    for (let y = 10; y <= FIELD_H; y += 36) { c.beginPath(); c.moveTo(0, y); c.lineTo(360, y); c.stroke(); }
+    c.strokeStyle = 'rgba(95,255,255,' + pulse * 0.5 + ')'; c.lineWidth = 2;
+    c.beginPath(); c.arc(CX, CY, 40 + (1 - pulse) * 150, 0, 7); c.stroke();
+  } else {
+    c.fillStyle = '#6f8f55'; c.fillRect(0, 0, 360, FIELD_H);
+    c.fillStyle = '#7b7f88'; c.fillRect(130, 0, 100, FIELD_H); c.fillRect(0, 200, 360, 100);
+    c.fillStyle = '#e9e9e9';
+    for (let y = 6; y < FIELD_H; y += 44) if (y < 190 || y > 300) c.fillRect(177, y, 6, 22);
+    for (let x = 6; x < 360; x += 44) if (x < 120 || x > 232) c.fillRect(x, 247, 22, 6);
+    c.fillStyle = '#5a7a44';
+    [[40,60],[300,90],[60,380],[310,400],[280,150],[50,160]].forEach(k => { c.beginPath(); c.arc(k[0], k[1], 22, 0, 7); c.fill(); });
+    c.fillStyle = '#b98a4a'; c.strokeStyle = '#1d1d2b'; c.lineWidth = 3;
+    [[88,330],[262,330],[262,170]].forEach(k => { c.beginPath(); c.roundRect(k[0], k[1], 26, 26, 4); c.fill(); c.stroke(); });
+  }
+
+  // 좀비
+  zs.forEach(z => {
+    const f = Math.atan2(CY - z.y, CX - z.x), hit = flash && z === target;
+    c.save(); c.translate(z.x, z.y); c.rotate(f);
+    if (neon) {
+      c.shadowColor = hit ? '#fff' : '#f4f'; c.shadowBlur = 12;
+      c.fillStyle = hit ? '#fff' : '#1a0a24'; c.strokeStyle = hit ? '#fff' : '#ff5ae0'; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill(); c.stroke();
+      c.beginPath(); c.arc(11, -8, 3.5, 0, 7); c.stroke(); c.beginPath(); c.arc(11, 8, 3.5, 0, 7); c.stroke();
+      c.shadowColor = '#5ff'; c.fillStyle = '#aff';
+      c.beginPath(); c.arc(5, -3.5, 1.6, 0, 7); c.fill(); c.beginPath(); c.arc(5, 3.5, 1.6, 0, 7); c.fill();
+    } else {
+      c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(-2, 3, 13, 11, 0, 0, 7); c.fill();
+      c.strokeStyle = '#1d1d2b'; c.lineWidth = 2.5;
+      c.fillStyle = hit ? '#fff' : ['#7a6fd0', '#d06f6f', '#6fa8d0'][z.i % 3];
+      c.beginPath(); c.ellipse(-3, 0, 8, 11, 0, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = hit ? '#fff' : '#9be08a';
+      c.beginPath(); c.arc(12, -8, 4, 0, 7); c.fill(); c.stroke();
+      c.beginPath(); c.arc(12, 8, 4, 0, 7); c.fill(); c.stroke();
+      c.beginPath(); c.arc(2, 0, 8, 0, 7); c.fill(); c.stroke();
+    }
+    c.restore();
+  });
+
+  // 포탄 궤적 + 폭발
+  if (flash) {
+    c.save();
+    if (neon) { c.shadowColor = '#5ff'; c.shadowBlur = 20; c.strokeStyle = '#bff'; }
+    else c.strokeStyle = '#ffb42a';
+    c.lineWidth = neon ? 3 : 5; c.setLineDash(neon ? [] : [12, 9]);
+    c.beginPath(); c.moveTo(CX + Math.cos(aim) * 40, CY + Math.sin(aim) * 40); c.lineTo(target.x, target.y); c.stroke();
+    c.setLineDash([]);
+    c.strokeStyle = neon ? '#ffd0ff' : '#ff7a2a'; if (neon) c.shadowColor = '#f5f';
+    c.lineWidth = 3;
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2;
+      c.beginPath(); c.moveTo(target.x + Math.cos(a) * 12, target.y + Math.sin(a) * 12);
+      c.lineTo(target.x + Math.cos(a) * 30, target.y + Math.sin(a) * 30); c.stroke();
+    }
+    c.restore();
+  }
+
+  // 탱크 (차체는 위쪽을 향함, 포탑만 회전)
+  c.save(); c.translate(CX, CY);
+  if (neon) {
+    c.shadowColor = '#5ff'; c.shadowBlur = 16; c.strokeStyle = '#7ff'; c.lineWidth = 2.5; c.fillStyle = '#06131a';
+    c.beginPath(); c.roundRect(-26, -30, 12, 60, 4); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(14, -30, 12, 60, 4); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(-17, -26, 34, 52, 6); c.fill(); c.stroke();
+    c.rotate(aim);
+    c.beginPath(); c.rect(8, -4, 34, 8); c.fill(); c.stroke();
+    c.beginPath(); c.arc(0, 0, 13, 0, 7); c.fill(); c.stroke();
+    if (flash) { c.shadowBlur = 30; c.fillStyle = '#eaffff'; c.beginPath(); c.ellipse(50, 0, 12, 7, 0, 0, 7); c.fill(); }
+  } else {
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.roundRect(-24, -26, 54, 62, 8); c.fill();
+    c.strokeStyle = '#1d1d2b'; c.lineWidth = 3;
+    c.fillStyle = '#4a4a55';
+    c.beginPath(); c.roundRect(-27, -31, 13, 62, 5); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(14, -31, 13, 62, 5); c.fill(); c.stroke();
+    c.fillStyle = '#5fbf3f'; c.beginPath(); c.roundRect(-17, -27, 34, 54, 7); c.fill(); c.stroke();
+    c.rotate(aim);
+    c.fillStyle = '#4a9a30'; c.beginPath(); c.roundRect(8, -5, 36, 10, 4); c.fill(); c.stroke();
+    c.fillStyle = '#7ddc55'; c.beginPath(); c.arc(0, 0, 14, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = '#ffe066'; c.beginPath(); c.arc(0, 0, 5, 0, 7); c.fill(); c.stroke();
+    if (flash) {
+      c.beginPath();
+      for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, r = i % 2 ? 7 : 17; c.lineTo(56 + Math.cos(a) * r, Math.sin(a) * r); }
+      c.closePath(); c.fillStyle = '#ffb42a'; c.fill(); c.stroke();
+    }
+  }
+  c.restore();
+  c.restore(); // 전장 클립 끝
+
+  // ---- 상단 HUD ----
+  c.fillStyle = neon ? 'rgba(10,6,20,.75)' : 'rgba(29,29,43,.7)'; c.fillRect(0, 0, 360, 44);
+  c.fillStyle = '#3a3c50'; c.beginPath(); c.roundRect(12, 10, 150, 12, 6); c.fill();
+  c.fillStyle = neon ? '#ff5a8a' : '#ff5a5a'; c.beginPath(); c.roundRect(12, 10, 104, 12, 6); c.fill();
+  c.fillStyle = '#fff'; c.font = 'bold 10px sans-serif'; c.fillText('HP', 16, 20);
+  c.fillStyle = '#3a3c50'; c.fillRect(12, 30, 336, 4);
+  c.fillStyle = neon ? '#7ff' : '#8fe08f'; c.fillRect(12, 30, 336 * 0.42, 4);
+  for (let i = 0; i < 5; i++) {
+    c.beginPath(); c.arc(250 + i * 22, 16, 7, 0, 7);
+    c.fillStyle = i < 3 ? '#ffd56b' : '#3a3c50'; c.fill();
+  }
+  c.fillStyle = '#ffd56b'; c.font = 'bold 10px sans-serif'; c.fillText('FEVER', 200, 20);
+  if (flash) {
+    c.save(); c.font = 'bold 26px sans-serif'; c.textAlign = 'center';
+    if (neon) { c.shadowColor = '#f5f'; c.shadowBlur = 16; c.fillStyle = '#ffd0ff'; }
+    else { c.lineWidth = 5; c.strokeStyle = '#1d1d2b'; c.strokeText('PERFECT x3', 180, 86); c.fillStyle = '#ffe066'; }
+    c.fillText('PERFECT x3', 180, 86); c.restore();
+  }
+
+  // ---- 하단 입력부 ----
+  c.fillStyle = neon ? '#07040d' : '#2b2d42'; c.fillRect(0, FIELD_H, 360, 640 - FIELD_H);
+  SEQ.forEach((d, i) => {
+    const x = 38 + i * 48, y = 474, done = i < DONE;
+    c.save();
+    if (neon) {
+      c.shadowColor = done ? '#f5f' : '#5ff'; c.shadowBlur = 10;
+      c.strokeStyle = done ? '#ff7bff' : '#7ff'; c.lineWidth = 2;
+      c.beginPath(); c.roundRect(x, y, 42, 42, 8); c.stroke();
+      arrowPath(c, x + 21, y + 21, 12, d);
+      if (done) { c.fillStyle = '#ff7bff'; c.fill(); } else c.stroke();
+    } else {
+      c.strokeStyle = '#1d1d2b'; c.lineWidth = 3;
+      c.fillStyle = done ? '#8fe08f' : '#fff'; c.beginPath(); c.roundRect(x, y, 42, 42, 9); c.fill(); c.stroke();
+      arrowPath(c, x + 21, y + 21, 12, d); c.fillStyle = done ? '#1f7a2a' : '#3a7bd5'; c.fill();
+    }
+    c.restore();
+  });
+  c.fillStyle = neon ? '#2a1f3d' : '#555a78'; c.beginPath(); c.roundRect(38, 526, 284, 7, 3); c.fill();
+  c.fillStyle = '#ffd23a'; c.fillRect(240, 526, 34, 7);
+  c.fillStyle = '#fff'; c.fillRect(38 + (t % 2000) / 2000 * 284 - 2, 521, 4, 17);
+  // 방향 버튼
+  const px = 82, py = 590;
+  [['U',0,-27],['D',0,27],['L',-27,0],['R',27,0]].forEach(k => {
+    c.save();
+    c.fillStyle = neon ? '#120a22' : '#454866'; c.strokeStyle = neon ? '#7ff' : '#1d1d2b'; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(px + k[1] - 13, py + k[2] - 13, 26, 26, 6); c.fill(); c.stroke();
+    arrowPath(c, px + k[1], py + k[2], 7, k[0]); c.fillStyle = neon ? '#7ff' : '#fff'; c.fill();
+    c.restore();
+  });
+  // 발사 버튼
+  c.save();
+  if (neon) { c.shadowColor = '#f5f'; c.shadowBlur = 14 + pulse * 14; c.fillStyle = '#2a0a2a'; c.strokeStyle = '#ff7bff'; }
+  else { c.fillStyle = '#ff5a5a'; c.strokeStyle = '#1d1d2b'; }
+  c.lineWidth = 3; c.beginPath(); c.arc(276, 590, 36, 0, 7); c.fill(); c.stroke();
+  c.shadowBlur = 0; c.fillStyle = '#fff'; c.font = 'bold 15px "Malgun Gothic",sans-serif'; c.textAlign = 'center';
+  c.fillText('발사', 276, 595); c.restore();
+}
+
+const c1 = document.getElementById('c1').getContext('2d');
+const c2 = document.getElementById('c2').getContext('2d');
+function frame(t) { draw(c1, false, t); draw(c2, true, t); requestAnimationFrame(frame); }
+draw(c1, false, 0); draw(c2, true, 0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
