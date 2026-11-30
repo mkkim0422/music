@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 세계관 · 적 도감 · 파티 상성 기획</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; --o:#ffb36b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 22px 60px; }
+  h1 { font-size:25px; margin:0 0 6px; } h2 { font-size:18px; margin:36px 0 10px; color:var(--y); } h3 { font-size:15px; margin:18px 0 6px; color:#fff; }
+  .muted { color:var(--sub); font-size:13px; }
+  .story { background:linear-gradient(135deg,#2a1a3a,#171823); border:1px solid #5a3a7a; border-radius:14px; padding:16px 20px; font-size:14.5px; }
+  .story b.big { display:block; font-size:19px; color:var(--p); margin-bottom:6px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; }
+  td.c { text-align:center; } .boss td { background:#21141a; } .new { color:var(--g); font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 16px; font-size:13.5px; color:#cfd1e0; }
+  .card b.t { display:block; color:#fff; font-size:15px; margin-bottom:4px; }
+  ul { margin:6px 0 0; padding-left:18px; } li { margin-bottom:4px; }
+  .o { color:var(--g); font-weight:700; } .x { color:#555a70; } .w { color:var(--y); }
+  .note { background:#14161f; border-left:3px solid var(--b); padding:10px 14px; border-radius:6px; font-size:13px; color:#cfe6ff; }
+  .warn { background:#22180f; border-left:3px solid var(--o); padding:10px 14px; border-radius:6px; font-size:13px; color:#ffe2c4; }
+  .bar { display:inline-block; height:9px; border-radius:3px; vertical-align:middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>세계관 · 적 도감 · 파티 상성 기획</h1>
+  <p class="muted">2026-11-30 · 직업 5명(검사·성녀·마법사·음유시인·궁수) 기준 · 스테이지 1~20 (맵 4개 × 5판). 게임 규칙(화살표 입력 → 박자에 시전, 판정, 찬스 줄 → 피버)은 그대로이고, 3명 출전·적 상성·저항 규칙을 더하는 안입니다.</p>
+
+  <h2>1. 세계관 — 차원 폭풍</h2>
+  <div class="story">
+    <b class="big">"휩쓸린 건 우리만이 아니었다"</b>
+    좀비 세계의 사령술사 군주가 자기 군대를 늘리려고 차원문을 열었다. 소용돌이는 판타지 세계를 통째로 빨아들였고, 검사·성녀·마법사·음유시인·궁수뿐 아니라 <b>고블린, 오크, 트롤, 늑대, 드래곤까지</b> 함께 떨어졌다.
+    떨어진 몬스터들은 영문도 모른 채 이 세계의 좀비에게 물려 사령 역병에 감염됐다. 그래서 이 세계에는 원래 있던 <b>사람 좀비</b>와, 역병이 변이시킨 <b>돌연변이</b>, 그리고 <b>좀비가 된 판타지 몬스터</b>가 뒤섞여 있다.
+    모험가들은 이 세계의 마법이 "정확한 박자로 룬을 새겨야" 발동한다는 것을 알게 되고, 차원문을 닫으러 군주의 본진으로 향한다.
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><b class="t">적 출신 3갈래</b><ul>
+      <li><b>사람 좀비</b> (이 세계 원주민) — 일반·돌격·방패·침·보급 좀비. <b>모든 맵에 계속 섞여 나옴</b></li>
+      <li><b>좀비화된 판타지 몬스터</b> (차원 폭풍에 휩쓸림) — 고블린·오크·트롤·늑대·박쥐·드래곤</li>
+      <li><b>돌연변이</b> (역병이 오래 퍼진 도시) — 부푼 돌연변이·기어다니는 돌연변이·거대체</li></ul></div>
+    <div class="card"><b class="t">트레일러 첫 장면</b>소용돌이 속으로 기사·마법사·오크·드래곤이 함께 빨려 들어감 → 좀비 도시에 떨어짐 → 오크가 좀비에게 물림 → 타이틀. 5초 안에 "이세계 + 좀비 + 판타지 몬스터 좀비"가 전달됨.</div>
+  </div>
+
+  <h2>2. 파티 규칙 (3명 출전)</h2>
+  <div class="grid">
+    <div class="card"><b class="t">입력은 지금과 같음</b>화살표 입력 → 박자에 시전. 시전 순간 <b>3명이 동시에</b> 각자 공격 (판정이 좋을수록 셋 다 강하게). 동료가 "알아서" 싸우는 느낌이 나지 않도록 모든 공격은 내 시전 순간에만 나감.</div>
+    <div class="card"><b class="t">리더 1명</b>리더가 피버 기술을 정함 (영창 장면도 리더). 피버 끝에 동료 둘이 합동기로 합류 — 영창 장면 길이는 그대로.</div>
+    <div class="card"><b class="t">직업 해금으로 조합을 늘림</b>1~10판: 검사·성녀·마법사 고정 (상성 없음, 리듬 익히기)<br>10판 클리어: <b>궁수</b> 합류 → 11판부터 4명 중 3명 선택 (비행 적 등장 대비)<br>15판 클리어: <b>음유시인</b> 합류 → 16판부터 5명 중 3명</div>
+  </div>
+
+  <h2>3. 적 도감 — 5판마다 새 적 하나씩</h2>
+  <p class="muted">초록 = 그 판에 처음 나옴. 기존 몹(일반·돌격·방패·분열·침·보급)은 모두 남기고 출신과 위치만 재배치. 화면 가로 180픽셀이라 실루엣·색이 확실히 달라야 함.</p>
+  <table>
+    <tr><th>판</th><th>맵</th><th>적</th><th>출신</th><th>행동 (특수 방어)</th><th>강한 직업</th></tr>
+    <tr><td>1</td><td>초원</td><td class="new">일반 좀비</td><td>사람</td><td>천천히 걸어옴 (계속 나옴)</td><td>누구나</td></tr>
+    <tr><td>3</td><td>초원</td><td class="new">고블린 좀비</td><td>몬스터</td><td>작고 빠름, 5~6마리 떼 (단일 공격 비효율)</td><td>마법사 · 음유시인</td></tr>
+    <tr><td>4</td><td>초원</td><td class="new">오크 좀비 전사 (엘리트)</td><td>몬스터</td><td>두꺼운 갑옷 · 체력 높음 (<b>갑옷</b>)</td><td>검사</td></tr>
+    <tr class="boss"><td>5</td><td>초원</td><td>보스: 오크 족장 좀비</td><td>몬스터</td><td>도끼 돌진 + 고블린 소환</td><td>검사</td></tr>
+    <tr><td>6</td><td>설원</td><td class="new">서리늑대 좀비</td><td>몬스터</td><td>지그재그 무리 돌진 (근접이 빗나감)</td><td>궁수 · 음유시인</td></tr>
+    <tr><td>7</td><td>설원</td><td class="new">방패 좀비 (얼어붙은 경비병)</td><td>사람</td><td>정면 공격 막음 (<b>방패</b>)</td><td>마법사</td></tr>
+    <tr><td>8</td><td>설원</td><td class="new">트롤 좀비</td><td>몬스터</td><td>계속 재생, 불에 타면 재생 멈춤 (<b>재생</b>)</td><td>마법사</td></tr>
+    <tr class="boss"><td>10</td><td>설원</td><td>보스: 얼음 거인 좀비</td><td>몬스터</td><td>얼음 결계 (<b>결계</b>) · 주기적 냉기</td><td>검사 · 성녀</td></tr>
+    <tr><td>11</td><td>폐허 도시</td><td class="new">돌격 좀비</td><td>사람</td><td>가끔 질주</td><td>궁수</td></tr>
+    <tr><td>12</td><td>폐허 도시</td><td class="new">박쥐 좀비</td><td>몬스터</td><td>날아다님 — <b>검사 공격이 안 닿음</b> (<b>비행</b>)</td><td>궁수 · 마법사</td></tr>
+    <tr><td>13</td><td>폐허 도시</td><td class="new">부푼 돌연변이</td><td>돌연변이</td><td>가까이서 죽으면 폭발 피해 → 멀리서 잡아야 함</td><td>궁수</td></tr>
+    <tr><td>14</td><td>폐허 도시</td><td class="new">침 뱉는 좀비</td><td>사람</td><td>멀리서 공격</td><td>궁수 · 성녀</td></tr>
+    <tr class="boss"><td>15</td><td>폐허 도시</td><td>보스: 거대 돌연변이체</td><td>돌연변이</td><td>맞을수록 부풀다 분열 (작은 돌연변이 쏟아짐)</td><td>마법사 · 음유시인</td></tr>
+    <tr><td>16</td><td>불타는 도시</td><td class="new">해골 기사</td><td>사령술</td><td>죽어도 한 번 다시 일어남 — 신성 공격이면 바로 소멸 (<b>부활</b>)</td><td>성녀</td></tr>
+    <tr><td>17</td><td>불타는 도시</td><td class="new">오크 주술사 좀비</td><td>몬스터</td><td>주변 좀비 회복 → 먼저 잡아야 함</td><td>궁수</td></tr>
+    <tr><td>18</td><td>불타는 도시</td><td class="new">분열 좀비 · 보급 좀비</td><td>사람</td><td>잡으면 둘로 갈라짐 / 잡으면 체력 회복</td><td>마법사 · 음유시인</td></tr>
+    <tr class="boss"><td>20</td><td>불타는 도시</td><td>최종 보스: 드래곤 좀비 + 사령술사 군주</td><td>사령술</td><td>1단계 하늘의 드래곤(비행) → 2단계 군주(결계 + 해골 소환)</td><td>전원 (단계마다 다름)</td></tr>
+  </table>
+  <p class="muted">2, 9, 19판은 새 적 없이 섞기·심판 판. 출시 범위 일반 적 13종 + 보스 4마리. 21판 이후 "차원문 너머" 확장: 드워프 좀비, 엘프 궁수 좀비, 미노타우로스, 리치 등.</p>
+
+  <h2>4. 상성표 — 모든 직업이 3~4개 적에 강하게</h2>
+  <table>
+    <tr><th>적 \ 직업</th><th>검사</th><th>성녀</th><th>마법사</th><th>음유시인</th><th>궁수</th></tr>
+    <tr><td>고블린 떼</td><td class="c x">—</td><td class="c x">—</td><td class="c o">◎</td><td class="c o">◎</td><td class="c x">—</td></tr>
+    <tr><td>오크 전사 (갑옷)</td><td class="c o">◎</td><td class="c x">—</td><td class="c w">○</td><td class="c x">—</td><td class="c x">—</td></tr>
+    <tr><td>서리늑대 (지그재그)</td><td class="c x">—</td><td class="c x">—</td><td class="c x">—</td><td class="c w">○</td><td class="c o">◎</td></tr>
+    <tr><td>방패 좀비</td><td class="c x">—</td><td class="c x">—</td><td class="c o">◎</td><td class="c x">—</td><td class="c x">—</td></tr>
+    <tr><td>트롤 (재생)</td><td class="c w">○</td><td class="c x">—</td><td class="c o">◎</td><td class="c x">—</td><td class="c x">—</td></tr>
+    <tr><td>박쥐 (비행)</td><td class="c x">✕</td><td class="c x">—</td><td class="c w">○</td><td class="c x">—</td><td class="c o">◎</td></tr>
+    <tr><td>부푼 돌연변이 (폭발)</td><td class="c x">✕</td><td class="c w">○</td><td class="c x">—</td><td class="c x">—</td><td class="c o">◎</td></tr>
+    <tr><td>침 뱉는 좀비</td><td class="c x">—</td><td class="c w">○</td><td class="c x">—</td><td class="c x">—</td><td class="c o">◎</td></tr>
+    <tr><td>해골 기사 (부활)</td><td class="c x">—</td><td class="c o">◎</td><td class="c x">—</td><td class="c x">—</td><td class="c x">—</td></tr>
+    <tr><td>오크 주술사 (회복)</td><td class="c x">—</td><td class="c x">—</td><td class="c x">—</td><td class="c x">—</td><td class="c o">◎</td></tr>
+    <tr><td>분열 좀비</td><td class="c x">—</td><td class="c x">—</td><td class="c o">◎</td><td class="c o">◎</td><td class="c x">—</td></tr>
+    <tr><td>보스 (체력 많음)</td><td class="c o">◎</td><td class="c w">○</td><td class="c x">—</td><td class="c x">—</td><td class="c x">—</td></tr>
+    <tr><td>장기전 (피해 누적)</td><td class="c x">—</td><td class="c o">◎</td><td class="c x">—</td><td class="c w">○</td><td class="c x">—</td></tr>
+  </table>
+  <p class="muted">◎ 확실히 강함 · ○ 쓸 만함 · — 보통 · ✕ 불리. 정리하면 검사 = 보스·갑옷, 성녀 = 부활·장기전·원거리, 마법사 = 떼·방패·재생, 음유시인 = 떼·분열·돌진 밀어내기, 궁수 = 비행·폭발·원거리·주술사. 어느 판이든 "확실히 강한 3명 조합"이 최소 하나 있게, 또 "누구든 데려가면 손해"인 직업은 없게.</p>
+
+  <h2>5. 판정 × 상성 규칙 — "PERFECT만 치는 사람은 없다"를 전제로</h2>
+  <div class="warn">
+    지금 시제품은 테스트용으로 판정 범위가 <b>3배</b> 넓어서(WIN_MUL 3) PERFECT가 쉽습니다. 실제 범위(PERFECT ±30~45ms 수준)로 줄이면 보통 실력자의 PERFECT 비율은 30~50%대로 예상됩니다. 그래서 "PERFECT면 저항 무시" 한 가지로는 부족하고, <b>판정마다 저항을 조금씩 더 뚫는</b> 계단식으로 갑니다.
+  </div>
+  <h3>특수 방어를 뚫는 비율 (갑옷·방패·결계·재생 같은 저항에만 적용)</h3>
+  <table>
+    <tr><th>판정</th><th>상성이 맞는 직업</th><th>상성이 안 맞는 직업</th></tr>
+    <tr><td>PERFECT</td><td>100% + 상성 보너스 30%</td><td>100% (저항을 완전히 뚫음)</td></tr>
+    <tr><td>GREAT</td><td>100% + 30%</td><td>70%</td></tr>
+    <tr><td>GOOD</td><td>100% + 30%</td><td>40%</td></tr>
+    <tr><td>MISS</td><td colspan="2">0% (공격 없음)</td></tr>
+  </table>
+  <p class="muted">비행(박쥐)·폭발(부푼 돌연변이)처럼 비율이 아니라 행동으로 생기는 상성은 별도: 검사는 박쥐에 아예 안 닿지만, 피버 기술(성검 해방)은 닿음 → 피버가 역전 수단.</p>
+
+  <h3>실력대별 예상 (계산 모델 — 실제 수치는 자동 플레이로 검증)</h3>
+  <p class="muted">판정별 기본 피해 PERFECT 3 · GREAT 2 · GOOD 1 로 계산한 "한 줄당 평균 피해". 판이 요구하는 선을 <b>1.8</b>로 잡았을 때.</p>
+  <table>
+    <tr><th>플레이어 (판정 분포 P/G/Good/Miss)</th><th>상성 맞는 조합</th><th>상성 안 맞는 조합</th><th>결과</th></tr>
+    <tr><td>초보 (15 / 40 / 35 / 10%)</td><td>2.1 <span class="bar" style="width:84px;background:var(--g)"></span></td><td>1.2 <span class="bar" style="width:46px;background:var(--r)"></span></td><td>맞는 조합이면 클리어, 안 맞으면 실패 → "조합을 바꿔 보자"</td></tr>
+    <tr><td>중수 (35 / 45 / 15 / 5%)</td><td>2.7 <span class="bar" style="width:108px;background:var(--g)"></span></td><td>1.7 <span class="bar" style="width:68px;background:var(--y)"></span></td><td>맞으면 수월, 안 맞으면 <b>간신히</b> (조금만 더 정확하면 클리어)</td></tr>
+    <tr><td>고수 (60 / 32 / 6 / 2%)</td><td>3.3 <span class="bar" style="width:130px;background:var(--g)"></span></td><td>2.3 <span class="bar" style="width:92px;background:var(--g)"></span></td><td>조합과 무관하게 클리어 → "상성 무시 클리어" 별 도전</td></tr>
+  </table>
+  <p class="muted">계산: 맞는 조합 = (P×3 + G×2 + Good×1) × 1.3 / 안 맞는 조합 = P×3 + G×2×0.7 + Good×1×0.4. 실제 게임은 좀비 수·속도·피버까지 얽혀 있어 이 숫자는 방향만 보여줌.</p>
+
+  <h3>검증 기준 (출시 전 숫자로 확인)</h3>
+  <div class="note">
+    ① 상성 맞는 조합 + <b>초보 분포</b> → 클리어<br>
+    ② 상성 안 맞는 조합 + <b>중수 분포</b> → 클리어율 30~60% ("간신히")<br>
+    ③ 어떤 조합이든 <b>고수 분포</b> → 클리어 (못 깨는 조합 없음)<br>
+    → 실제 판정 범위로 줄인 뒤, 자동 플레이 봇에 판정 분포를 넣어 조합별 클리어 표를 뽑아 맞춤
+  </div>
+
+  <h2>6. 난이도 조정 (테스트 → 실제)</h2>
+  <table>
+    <tr><th>항목</th><th>지금 (테스트)</th><th>실제 출시 목표</th></tr>
+    <tr><td>판정 범위</td><td>3배 (WIN_MUL 3) — PERFECT 매우 쉬움</td><td>1~1.3배로 축소. 쉬움 난이도만 넓게</td></tr>
+    <tr><td>미스 피해</td><td>없음 (최근 변경)</td><td>유지. 체력은 좀비가 닿을 때만</td></tr>
+    <tr><td>상성</td><td>없음</td><td>11판부터 (궁수 합류 후)</td></tr>
+    <tr><td>판 요구 화력</td><td>조정 안 됨</td><td>위 검증 기준으로 판마다 좀비 수·체력 조정</td></tr>
+  </table>
+  <p class="muted">순서: 판정 범위를 먼저 실제 값으로 줄이고 → 실력대별 판정 분포를 테스트 기록(테스트 기록 복사)으로 모은 뒤 → 상성 수치를 맞춥니다. 범위가 넓은 지금 상태로 상성 수치를 맞추면 나중에 다 틀어집니다.</p>
+
+  <h2>7. 다음 단계</h2>
+  <div class="note">
+    ② 3명 출전 시제품 (입력 하나 → 3명 동시 공격, 리더 피버) + 판정별 저항 관통<br>
+    ③ 상성이 뚜렷한 적 3종부터: <b>고블린 떼</b>(광역 필요) · <b>박쥐</b>(비행) · <b>부푼 돌연변이</b>(폭발) — 일반 좀비와 섞어서<br>
+    ④ 스테이지 선택 화면에 적 구성 미리보기 + 파티 편성 화면<br>
+    ⑤ 판정 범위 실제 값으로 축소 → 자동 플레이 봇으로 조합별 클리어 표
+  </div>
+</div>
+</body>
+</html>

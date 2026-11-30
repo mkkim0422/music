@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 스테이지 곡 감상</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic",sans-serif; line-height:1.6; }
+  .wrap { max-width:980px; margin:0 auto; padding:24px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .muted { color:var(--sub); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px; margin:18px 0; }
+  .st { background:var(--card); border:2px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; }
+  .st.on { border-color:var(--g); } .st b { font-size:17px; } .st.boss b { color:#ff8a8a; }
+  .st span { display:block; font-size:12px; color:var(--sub); }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button { padding:9px 16px; border-radius:9px; border:2px solid #4a4d66; background:#23253a; color:var(--y); cursor:pointer; font-family:inherit; font-size:14px; }
+  button.on { background:var(--p); color:#15161c; border-color:var(--p); }
+  button:disabled { opacity:.4; cursor:default; }
+  .now { font-size:20px; font-weight:bold; color:var(--g); min-width:150px; }
+  .bar { height:10px; background:#23253a; border-radius:5px; overflow:hidden; margin:10px 0 4px; } .bar i { display:block; height:100%; width:0; background:var(--g); }
+  .secs { display:flex; height:22px; border-radius:6px; overflow:hidden; font-size:11px; margin-top:6px; }
+  .secs div { display:flex; align-items:center; justify-content:center; color:#0f1016; font-weight:bold; border-right:1px solid #0f1016; overflow:hidden; white-space:nowrap; }
+  #chart { margin-top:14px; } #chart svg { width:100%; height:180px; }
+  .info { font-size:13px; color:#c4c6d6; margin-top:8px; }
+  a.dl { color:var(--b); font-size:13px; margin-left:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MUSIC S · 스테이지 곡 감상</h1>
+  <p class="muted">게임과 같은 음악 엔진(music-engine.js)으로 스테이지마다 곡을 만들어 들려줍니다. 1~10은 칩튠, 11~20은 펑크, 10·20은 보스곡(단조). 발사 박자(7박째)는 "딩" 신호음과 클랩으로 들립니다.</p>
+  <div class="grid" id="grid"></div>
+  <div class="panel">
+    <div class="row"><div class="now" id="now">스테이지를 고르세요</div>
+      <button id="play" disabled>▶ 재생</button><button id="stop" disabled>■ 정지</button><button id="fever" disabled>피버 레이어 끔</button>
+      <button id="ana" disabled>구간별 음량 분석</button><button id="wav" disabled>WAV 저장</button><span id="dl"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="secs" id="secs"></div>
+    <div class="info" id="info"></div>
+    <div id="chart"></div>
+  </div>
+</div>
+<script src="music-engine.js"></script>
+<script>
+// 게임(mobile-play.html)의 stageCfg와 같은 규칙
+const SPEED_MUL = 4 / 3;
+function cfgFor(n) { const b1 = n <= 10, k = b1 ? (n - 1) / 9 : (n - 11) / 9;
+  return { n, bpm:Math.round((b1 ? 90 + 30 * k : 110 + 15 * k) * SPEED_MUL), lines:n <= 2 ? 16 : n === 10 || n === 20 ? 28 : 24, style:b1 ? 'chip' : 'funk', boss:n === 10 ? 'yeti' : n === 20 ? 'chief' : null, seed:n * 7919 + 17 }; }
+const SEC_COL = { intro:'#5a6a8a', build:'#7a8aaa', verse:'#7dffc8', pre:'#ffd56b', chorus:'#ff9df5', break:'#8fd8ff', final:'#ff6b9a', outro:'#5a6a8a' };
+const $ = id => document.getElementById(id);
+let ctx = null, E = null, cur = 0, timer = null, start = 0, next = 0, feverOn = false;
+$('grid').innerHTML = Array.from({ length:20 }, (_, i) => { const c = cfgFor(i + 1); return '<div class="st' + (c.boss ? ' boss' : '') + '" data-n="' + c.n + '"><b>STAGE ' + c.n + '</b><span>' + (c.boss ? '보스곡 · ' : '') + (c.style === 'chip' ? '칩튠' : '펑크') + ' · BPM ' + c.bpm + ' · ' + c.lines + '줄</span></div>'; }).join('');
+document.querySelectorAll('.st').forEach(el => el.onclick = () => select(+el.dataset.n));
+function ensure() { if (!ctx) { ctx = new AudioContext(); const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ctx.destination); E = new MusicS.Engine(ctx, comp); } if (ctx.state === 'suspended') ctx.resume(); }
+async function select(n) {
+  stop(); cur = n; document.querySelectorAll('.st').forEach(el => el.classList.toggle('on', +el.dataset.n === n));
+  const c = cfgFor(n), song = MusicS.compose(c); $('now').textContent = 'STAGE ' + n; ['play', 'stop', 'fever', 'ana', 'wav'].forEach(id => $(id).disabled = false); $('dl').innerHTML = ''; $('chart').innerHTML = '';
+  $('secs').innerHTML = (() => { const out = []; song.lines.forEach(l => { const last = out[out.length - 1]; if (last && last.sec === l.sec) last.n++; else out.push({ sec:l.sec, n:1 }); }); return out.map(o => '<div style="flex:' + o.n + ';background:' + SEC_COL[o.sec] + '">' + MusicS.SEC_NAME[o.sec] + '</div>').join(''); })();
+  $('info').textContent = (c.style === 'chip' ? '칩튠' : '펑크') + ' · ' + (song.mode === 'major' ? '장조' : song.mode === 'minor' ? '단조' : '도리안') + ' · BPM ' + c.bpm + ' · 길이 ' + Math.round(song.total * 60 / c.bpm / 4) + '초';
+}
+async function play() {
+  ensure(); stop(); const c = cfgFor(cur); $('now').textContent = '준비 중…'; await E.prepare(c); feverOn = false; $('fever').classList.remove('on'); $('fever').textContent = '피버 레이어 끔';
+  const s16 = 60 / c.bpm / 4; start = ctx.currentTime + 0.15; next = 0;
+  timer = setInterval(() => { while (next <= E.song.total && start + next * s16 < ctx.currentTime + 0.15) { E.playStep(next, start + next * s16, feverOn); next++; }
+    const st = Math.max(0, Math.floor((ctx.currentTime - start) / s16)); $('now').textContent = 'STAGE ' + cur + ' · ' + E.sectionAt(st); $('prog').style.width = Math.min(100, st / E.song.total * 100) + '%';
+    if (next > E.song.total && ctx.currentTime > start + (E.song.total + 8) * s16) stop(); }, 25);
+}
+function stop() { if (timer) clearInterval(timer); timer = null; if (E) { E.master.gain.cancelScheduledValues(ctx.currentTime); E.master.gain.setValueAtTime(0, ctx.currentTime); const g = E.master.gain; setTimeout(() => g.setValueAtTime(0.8, ctx.currentTime), 300); } }
+$('play').onclick = play; $('stop').onclick = stop;
+$('fever').onclick = () => { feverOn = !feverOn; $('fever').classList.toggle('on', feverOn); $('fever').textContent = feverOn ? '피버 레이어 켬' : '피버 레이어 끔'; };
+async function analyzeStage(n) { const r = await MusicS.renderSong(cfgFor(n)); return { r, a:MusicS.analyze(r) }; }
+$('ana').onclick = async () => { $('chart').innerHTML = '<span class="muted">렌더링 중…</span>'; const { a } = await analyzeStage(cur); drawChart(a); };
+$('wav').onclick = async () => { $('dl').innerHTML = '<span class="muted">렌더링 중…</span>'; const { r } = await analyzeStage(cur); const url = URL.createObjectURL(MusicS.toWav(r.buf)); $('dl').innerHTML = '<a class="dl" href="' + url + '" download="musics-stage' + cur + '.wav">stage' + cur + '.wav 받기</a>'; };
+function drawChart(a) {
+  const W = 900, H = 170, n = a.lines.length, mx = Math.max(...a.lines.map(l => l.rms)), bw = W / n;
+  $('chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '">' + a.lines.map((l, i) => { const h = l.rms / mx * (H - 30); return '<rect x="' + (i * bw + 2) + '" y="' + (H - 20 - h) + '" width="' + (bw - 4) + '" height="' + h + '" rx="3" fill="' + SEC_COL[l.sec] + '"/><text x="' + (i * bw + bw / 2) + '" y="' + (H - 6) + '" font-size="10" fill="#9a9cb0" text-anchor="middle">' + (i + 1) + '</text>'; }).join('') + '</svg>' +
+    '<div class="info">줄별 음량(RMS) — 곡이 진행될수록 쌓여 오르는지 확인용 · 최대값 ' + a.peak.toFixed(2) + (a.peak >= 0.99 ? ' (깨짐 주의)' : ' (깨짐 없음)') + ' · 발사 박자 강조 평균 ×' + (a.lines.reduce((s, l) => s + l.accent, 0) / n).toFixed(2) + '</div>';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S - 전체 버전 한눈에 보기</title>
+<style>
+  body { margin:0; background:#0c0d12; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:16px 24px 0; }
+  h1 { margin:0 0 6px; font-size:21px; }
+  header p { margin:0; font-size:13px; color:#9a9cb0; line-height:1.6; }
+  section { padding:10px 24px 6px; }
+  section > h2 { font-size:16px; margin:14px 0 4px; padding:6px 12px; border-radius:8px; display:inline-block; }
+  .old > h2 { background:#2a2c3a; color:#ffd56b; }
+  .new > h2 { background:#123a2c; color:#7dffc8; }
+  .ref img { height:150px; border-radius:6px; border:2px solid #2a2c3a; margin-right:6px; }
+  .grid { display:flex; flex-wrap:wrap; gap:18px; margin-top:8px; align-items:flex-start; }
+  .card { background:#15161e; border:2px solid #23253a; border-radius:12px; padding:10px 12px 12px; }
+  .card h3 { margin:0 0 2px; font-size:15px; }
+  .card .num { display:inline-block; width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; background:#ffd56b; color:#15161c; font-size:13px; margin-right:6px; }
+  .new .card .num { background:#7dffc8; }
+  .card code { font-size:11px; color:#7a7c90; }
+  .card p { margin:6px 0 0; font-size:12.5px; color:#b8bace; line-height:1.6; max-width:480px; }
+  iframe { border:0; border-radius:6px; background:#000; display:block; margin-top:8px; }
+  .wide { width:480px; height:270px; }
+  .phone { width:300px; height:560px; border-radius:14px; }
+  a { color:#9fe9ff; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MUSIC S · 전체 버전 한눈에 보기</h1>
+  <p>모두 자동 재생입니다. 각 카드의 '크게 열기'로 하나씩 볼 수 있습니다.<br>
+  <b style="color:#ffd56b">노란 번호</b> = 원래 저장소에 있던 것 · <b style="color:#7dffc8">초록 번호</b> = 이번 대화에서 새로 만든 것</p>
+</header>
+
+<section class="ref">
+  <h2 style="background:#2a2c3a;color:#e8e8f0">참고 샘플 (sample 폴더)</h2><br>
+  <img src="../sample/KakaoTalk_261130_092747_01.jpg"><img src="../sample/KakaoTalk_261130_092747_11.jpg"><img src="../sample/KakaoTalk_261130_092748_21.jpg"><img src="../sample/KakaoTalk_261130_092748_31.jpg">
+</section>
+
+<section class="old">
+  <h2>원래 저장소에 있던 것</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="num">1</span>현재 게임 (폰)</h3><code>prototype/index.html = MUSIC_S_폰용.html</code>
+      <iframe class="phone" src="../prototype/index.html?auto=mix"></iframe>
+      <p>실제로 플레이되는 버전. 카툰 탑다운, 둥근 버튼.</p>
+      <a href="../prototype/index.html" target="_blank">크게 열기 (직접 플레이)</a>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>입체 픽셀 데모</h3><code>mockups/pixel-hd.html</code>
+      <iframe class="wide" src="pixel-hd.html?embed=1"></iframe>
+      <p>원근 돌길 + 가을 숲, 안개·빛 번짐. 어두운 분위기.</p>
+      <a href="pixel-hd.html" target="_blank">크게 열기</a>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>고급 픽셀 데모 (밤 도로)</h3><code>mockups/pixel-hq.html</code>
+      <div style="width:480px;height:270px;overflow:hidden;border-radius:6px;margin-top:8px;background:#000"><iframe src="pixel-hq.html" style="width:1010px;height:640px;margin:-83px 0 0 -24px;transform:scale(.5);transform-origin:24px 83px;border-radius:0"></iframe></div>
+      <p>위에서 내려다본 밤 도로, 헤드라이트 조명.</p>
+      <a href="pixel-hq.html" target="_blank">크게 열기</a>
+    </div>
+    <div class="card">
+      <h3><span class="num">4</span>필살기 데모</h3><code>mockups/fever-sample.html</code>
+      <iframe class="wide" src="fever-sample.html?embed=1"></iframe>
+      <p>2번 배경에 캐릭터별 피버 필살기 연출.</p>
+      <a href="fever-sample.html" target="_blank">크게 열기</a>
+    </div>
+  </div>
+</section>
+
+<section class="new">
+  <h2>이번 대화에서 새로 만든 것</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="num">5</span>현재 게임 + 샘플 룩앤필 (폰)</h3><code>mockups/pixel-style.html</code>
+      <iframe class="phone" src="pixel-style.html?auto=mix"></iframe>
+      <p>1번 게임 그대로에 색·글꼴·버튼만 샘플풍으로. 맵·캐릭터는 단순한 수준.</p>
+      <a href="pixel-style.html" target="_blank">크게 열기 (직접 플레이)</a>
+    </div>
+    <div class="card">
+      <h3><span class="num">6</span>샘플 반영 픽셀 데모 (맵·캐릭터까지)</h3><code>mockups/pixel-isekai.html</code>
+      <iframe class="wide" src="pixel-isekai.html?embed=1"></iframe>
+      <p>2번 데모 구조에 샘플의 맵(물가·다리·언덕·울타리·상자·덤불), 2등신 꼬마 좀비·흰 괴물, 파란 베기·흰 연기 이펙트, 아이템 칸 UI를 반영.</p>
+      <a href="pixel-isekai.html" target="_blank">크게 열기</a>
+    </div>
+    <div class="card">
+      <h3><span class="num">7</span>모바일 시안 (직접 플레이)</h3><code>mockups/mobile-play.html</code>
+      <iframe class="phone" src="mobile-play.html?auto=1"></iframe>
+      <p>3번 탑다운 구도 + 6번 디자인 + 4번 필살기. 아래 1/3이 세로 4줄 터치 패드.</p>
+      <a href="mobile-play.html" target="_blank">크게 열기 (직접 플레이)</a>
+    </div>
+  </div>
+</section>
+<div style="height:30px"></div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 콘텐츠 목록 다방면 검토 결과</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+  .wrap { max-width:1140px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:25px; margin:0 0 8px; }
+  h2 { font-size:18px; margin:34px 0 10px; color:var(--y); }
+  .muted { color:var(--sub); font-size:13px; }
+  .verdict { background:linear-gradient(135deg,#2a1a22,#171823); border:1px solid #6a2a3a; border-radius:14px; padding:16px 20px; font-size:15px; }
+  .verdict b.big { display:block; font-size:18px; color:var(--r); margin-bottom:6px; }
+  .lens { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .lens div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; color:#cfd1e0; }
+  .lens b { display:block; color:var(--b); margin-bottom:4px; font-size:14.5px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; white-space:nowrap; }
+  td.c { text-align:center; white-space:nowrap; font-weight:700; }
+  .k { color:var(--g); } .m { color:var(--y); } .h { color:var(--b); } .d { color:var(--r); } .f { color:var(--p); }
+  td.fin { font-weight:700; white-space:nowrap; }
+  .wrong li, .add li { margin-bottom:6px; font-size:14px; color:#cfd1e0; }
+  .phase { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; }
+  .ph { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; color:#cfd1e0; }
+  .ph b { display:block; color:var(--g); font-size:15px; margin-bottom:6px; }
+  .ph ul { margin:0; padding-left:18px; } .ph li { margin-bottom:3px; }
+  .note { background:#14161f; border-left:3px solid var(--b); padding:10px 14px; border-radius:6px; font-size:13px; color:#cfe6ff; }
+  .note a { color:var(--b); }
+  @media (max-width:820px) { .lens { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>콘텐츠 목록(content-list.html) 다방면 검토 결과</h1>
+  <p class="muted">같은 자료를 관점이 다른 검토자 3명이 각자 검토했습니다(제 판단은 알려주지 않음). 아래는 세 결과를 합친 것입니다.</p>
+
+  <div class="verdict">
+    <b class="big">결론: 방향(판정은 건드리지 않음)은 맞지만, 목록은 과했고 몇 가지는 틀렸다.</b>
+    세 검토 모두 같은 지점을 짚었습니다 — <b>재미 검증 전에 성장·운영 시스템을 너무 많이 넣으려 했고</b>, 탕탕특공대(무작위 런·광고비로 키우는 대형 F2P)의 구조를 광고비 없는 소규모 리듬게임에 그대로 옮기려 했습니다. 정작 리듬게임에 꼭 필요한 <b>점수·곡별 난이도·연습 모드</b>는 빠져 있었습니다.
+  </div>
+
+  <h2>검토 관점</h2>
+  <div class="lens">
+    <div><b>① 리듬게임 설계·플레이 경험</b>핵심 재미(실력·박자·음악)를 해치는가, 신규 유저 부담, 더 맞는 벤치마크(Muse Dash, NecroDancer, 태고, 리듬 세상)</div>
+    <div><b>② 사업·운영·규제</b>광고비 없이 매출·재방문이 나오는가, 웹 포털·스팀 채널과 맞는가, 국내 확률형 아이템 규제·스토어 정책</div>
+    <div><b>③ 제작 범위·비용</b>1~3명 팀이 감당 가능한가, 서버 필요 여부, 곡·그림 제작 병목, 숨은 출시 비용</div>
+  </div>
+
+  <h2>항목별 판정 (세 관점 → 최종)</h2>
+  <table>
+    <tr><th>#</th><th>항목</th><th>①리듬</th><th>②사업</th><th>③제작</th><th>최종</th><th>정리</th></tr>
+    <tr><td>1</td><td>판 시작 전 버프 3택 1</td><td class="c m">수정</td><td class="c k">유지</td><td class="c m">수정</td><td class="fin m">수정 · 출시 포함</td><td>후보를 6~8개로 작게, <b>지난 선택 기억 + 건너뛰기</b>(재도전 귀찮지 않게). "보스 피해 +30%"처럼 실력 대체가 큰 버프는 빼거나 약하게</td></tr>
+    <tr><td>2</td><td>필살기 진화</td><td class="c h">보류</td><td class="c k">유지</td><td class="c h">보류</td><td class="fin h">보류</td><td>조합 암기 부담 + 조합마다 연출·밸런스 비용(L). 1번이 효과를 보인 뒤 판단</td></tr>
+    <tr><td>3</td><td>엘리트·보급 드롭</td><td class="c m">수정</td><td class="c k">유지</td><td class="c k">유지</td><td class="fin m">수정 · 출시 포함</td><td><b>"피버 +1 음표"는 삭제</b> — 실력 없이 피버를 줌. 회복·폭탄(다음 퍼펙트에 터짐)만</td></tr>
+    <tr><td>4</td><td>황금 줄 (지원 폭격)</td><td class="c k">유지</td><td class="c k">유지</td><td class="c k">유지</td><td class="fin k">유지 · 출시 포함</td><td>세 관점 모두 최고 평가. 퍼펙트 보상이 분명하고 제작비 작음(S)</td></tr>
+    <tr><td>5</td><td>장비 5칸</td><td class="c h">보류</td><td class="c h">보류</td><td class="c h">보류</td><td class="fin h">보류</td><td>서버·치트 방지·밸런스·아트(XL). 웹 포털에선 팔 수도 없음. 30~40% 차이도 "굿만 쳐도 클리어"를 만들 위험</td></tr>
+    <tr><td>6</td><td>장비 합성</td><td class="c h">보류</td><td class="c h">보류</td><td class="c h">보류</td><td class="fin h">보류</td><td>5번 없이는 의미 없음</td></tr>
+    <tr><td>7</td><td>영구 강화 ("연습실")</td><td class="c m">수정</td><td class="c k">유지</td><td class="c m">수정</td><td class="fin m">수정 · 2단계</td><td><b>영구 성장은 이것 하나만</b>(장비 대신). 기기 저장만으로 됨. 상승폭·상한 아주 작게. <b>이름 변경</b> — 리듬게임에서 "연습실"은 연습 모드를 뜻함 → "리허설" 등</td></tr>
+    <tr><td>8</td><td>판정 반응형 펫</td><td class="c k">유지</td><td class="c m">수정</td><td class="c h">보류</td><td class="fin h">2단계</td><td>설계는 좋음. <b>뽑기·등급 없이</b> 진행 보상이나 직접 구매로만</td></tr>
+    <tr><td>9</td><td>캐릭터 추가</td><td class="c m">수정</td><td class="c k">유지</td><td class="c m">수정</td><td class="fin m">수정 · 2단계</td><td>1명씩(1명당 L). <b>DJ류는 삭제</b>(판정 쪽 능력), 드러머의 "그레이트도 피버 +1"은 경계선 → 다른 능력으로</td></tr>
+    <tr><td>10</td><td>스테이지 1~30</td><td class="c k">유지</td><td class="c k">유지</td><td class="c m">수정</td><td class="fin m">수정 · 출시 포함</td><td>출시는 <b>1~20판 × 난이도 2단계</b> — 판 수를 늘리는 것보다 곡·맵 제작비가 적고 반복 동기는 비슷. 코드 생성 곡이 곡마다 개성이 있는지 검증 필요</td></tr>
+    <tr><td>11</td><td>무한 행진·주간 랭킹</td><td class="c m">수정</td><td class="c f">앞당김</td><td class="c h">보류</td><td class="fin m">수정 · 2단계</td><td>장비 영향 없게 <b>능력치 고정</b>. 서버 전엔 <b>기기 안 최고 기록만</b>(HTML 기록은 조작 쉬움)</td></tr>
+    <tr><td>12</td><td>보스 러시·하드·주간 도전</td><td class="c m">수정</td><td class="c k">유지</td><td class="c h">보류</td><td class="fin m">나눔</td><td>하드 모드는 <b>곡별 난이도로 출시에 포함</b>(10번). 주간 도전곡은 시드로 곡을 만들 수 있어 운영비 작음 → 서버 생기면</td></tr>
+    <tr><td>13</td><td>투어 수익 (방치 보상)</td><td class="c d">삭제</td><td class="c h">보류</td><td class="c d">삭제</td><td class="fin d">삭제</td><td>실력이 아닌 기다림에 보상 → 리듬게임 정체성과 안 맞음. 기기 시계 조작으로 쉽게 부정</td></tr>
+    <tr><td>14</td><td>일일 미션</td><td class="c k">유지</td><td class="c k">유지</td><td class="c m">수정</td><td class="fin k">유지 · 2단계</td><td>3개 이내, 플레이 방식 다양화용, 기기 저장</td></tr>
+    <tr><td>15</td><td>시즌 패스</td><td class="c k">운영</td><td class="c h">보류</td><td class="c h">보류</td><td class="fin h">보류</td><td>시즌마다 곡·스킨이 계속 필요. 곡 제작 방식과 이용자 규모(재방문 지표)가 확인된 뒤</td></tr>
+    <tr><td>16</td><td>상점·상자</td><td class="c h">보류</td><td class="c m">수정</td><td class="c h">보류</td><td class="fin d">상자 삭제</td><td><b>뽑기 상자는 만들지 않음</b> → 확률형 아이템 규제 대부분에서 벗어남. 직접 판매만, 서버 생긴 뒤</td></tr>
+    <tr><td>17</td><td>스킨·타격음 팩</td><td class="c k">유지</td><td class="c k">유지</td><td class="c m">수정</td><td class="fin k">유지 · 2단계</td><td>제작비가 가장 싼 <b>타격음 팩·탄환 스킨부터</b>. 타격음은 기본음과 타이밍이 같아야 함. 의상은 아티스트 생긴 뒤</td></tr>
+    <tr><td>18</td><td>행동력 안 넣음</td><td class="c k">유지</td><td class="c k">유지</td><td class="c k">유지</td><td class="fin k">유지 (강화)</td><td>대안으로 적은 "첫 클리어에만 소모"도 빼고 <b>행동력 자체를 두지 않음</b></td></tr>
+    <tr><td>19</td><td>곡 도중 선택창 안 넣음</td><td class="c k">유지</td><td class="c k">유지</td><td class="c k">유지</td><td class="fin k">유지</td><td>—</td></tr>
+    <tr><td>20</td><td>장비로 밀어붙이는 난이도 안 넣음</td><td class="c m">수정</td><td class="c k">유지</td><td class="c k">유지</td><td class="fin m">유지 + 검증 기준</td><td>원칙만으론 부족 → 아래 <b>출시 전 검증 기준</b>을 숫자로 확인</td></tr>
+  </table>
+
+  <h2>제가 틀렸던 것</h2>
+  <ul class="wrong">
+    <li><b>벤치마크 선택</b> — 탕탕특공대는 무작위 런 + 한 손 이동이라 실력 차가 작고 성장(숫자)이 재미의 중심입니다. 리듬게임은 같은 곡을 반복하며 느는 손맛이 중심이라, 성장 구조를 통째로 옮기면 안 됐습니다.</li>
+    <li><b>방치 보상(투어 수익)</b> — 실력 게임과 안 맞고 부정이 쉬워 삭제가 맞습니다.</li>
+    <li><b>장비 뽑기 상자</b> — 확률 표시 의무(2024.3 시행), 고의 위반 시 3배 배상 보도 등 규제 부담이 큽니다. 만들지 않으면 대부분 해당되지 않습니다.</li>
+    <li><b>장비를 과금 상품으로 본 것</b> — 웹 포털은 게임 안 결제를 금지하고(Poki), 스팀은 성장 과금에 반발합니다. 장비 경제가 돌아가는 채널이 모바일 하나뿐입니다.</li>
+    <li><b>출시 범위</b> — 1~30판 + 성장 시스템 여러 개는 1~3명 팀에 과합니다. 진짜 병목은 시스템이 아니라 판마다 필요한 곡과 그림입니다.</li>
+    <li><b>"피버 +1 음표", "연습실"이라는 이름, 행동력 대안</b> — 세부 판단도 리듬게임 관점에서 어긋났습니다.</li>
+  </ul>
+
+  <h2>빠져 있던 것 (새로 추가)</h2>
+  <ul class="add">
+    <li><b>점수·등급·기록</b> — 판마다 점수, S/A/B 등급, 풀콤보·올퍼펙트 표시, 개인 최고 기록. 리듬게임 반복 플레이의 진짜 동기. <span class="k">출시 포함</span></li>
+    <li><b>곡별 난이도</b> — 쉬움/보통(이후 어려움). 하드 모드를 대신함. <span class="k">출시 포함</span></li>
+    <li><b>연습 모드</b> — 느리게, 구간 반복, 안 죽는 모드. <span class="k">출시 포함</span></li>
+    <li><b>지연 보정 강화</b> — 지금은 소리 보정 하나 → 소리·화면 보정을 나누고 자동 측정. 블루투스 이어폰 대응. <span class="k">출시 포함</span></li>
+    <li><b>접근성</b> — 색약용 화살표 모양 구분, 진동 피드백, 왼손 배치, 소리 없이도 박자가 보이는 표시. <span class="k">출시 포함(기본)</span></li>
+    <li><b>곡의 정체성</b> — 곡 이름, 다시 듣기(주크박스), 해금 모음. 코드 생성 곡이라도 "그 곡"으로 기억되게. <span class="m">2단계</span></li>
+    <li><b>숨은 출시 비용</b> — 분석·오류 수집, 스토어 이미지·영상, 개인정보처리방침·약관, 등급, 광고 동의, 번역. <span class="k">출시 포함</span></li>
+  </ul>
+
+  <h2>수정된 계획</h2>
+  <div class="phase">
+    <div class="ph"><b>출시 포함 (MVP · 서버 없음)</b><ul>
+      <li>핵심 루프 + 튜토리얼, 캐릭터 3명</li><li>스테이지 1~20 × 난이도 2단계 (보스 2)</li><li>점수·등급·풀콤보·개인 기록, 빠른 재도전</li><li>연습 모드, 지연 보정(소리·화면), 접근성 기본</li>
+      <li>황금 줄, 드롭(회복·폭탄), 버프 3택 1(작게·건너뛰기)</li><li>분석·오류 수집, 기기 저장</li><li>수익: 웹은 포털 광고 배분만 / 모바일은 보상형 광고(부활 1회·보상 2배)</li></ul></div>
+    <div class="ph"><b>2단계 (재방문 지표 확인 후)</b><ul>
+      <li>21~30판, 미션 3개</li><li>영구 강화 하나(이름 변경, 아주 작게)</li><li>판정 반응형 펫(뽑기 없음), 캐릭터 1명</li><li>타격음 팩·탄환 스킨, 주크박스</li><li>무한 행진(능력치 고정, 기기 기록)</li>
+      <li>모바일 핵심 상품: <b>"광고 제거 + 곡 팩" 일회성 구매</b>, 스킨·캐릭터 직접 판매</li></ul></div>
+    <div class="ph"><b>3단계 (서버·인력·지표가 갖춰진 뒤)</b><ul>
+      <li>온라인 랭킹, 직접 판매 상점</li><li>주간 도전곡(시드 생성)</li><li>시즌 패스 — 곡 제작 방식이 해결됐을 때만</li><li>필살기 진화, 장비 — 다시 검토</li><li>스팀 유료판 + 곡 DLC (뽑기 없음)</li></ul></div>
+  </div>
+
+  <h2>출시 전 검증 기준 (숫자로 확인)</h2>
+  <div class="note">
+    ① 강화·버프 0 상태에서 <b>퍼펙트 위주로 치면 전 스테이지 클리어</b> 가능해야 함<br>
+    ② <b>굿 위주로 치면</b> 강화를 해도 <b>후반 보스에서 막혀야</b> 함<br>
+    → 이 두 가지가 맞아야 "판정이 실력의 핵심"이 지켜집니다. 플레이 테스트 기록(테스트 기록 복사)으로 확인합니다.
+  </div>
+
+  <h2>지금 바로 할 일 (세 검토 공통)</h2>
+  <div class="phase">
+    <div class="ph"><b>1. 폰 플레이 테스트 5~10명</b>성장·운영 시스템 작업은 결과 나올 때까지 멈춤. "또 하고 싶은가", 조작 방식, 판정 체감, 캐릭터 균형</div>
+    <div class="ph"><b>2. 곡 제작 방식 결정</b>코드 생성 / 음원 라이브러리 / 작곡가. 곡 1개·맵 1개 비용을 재서 판 수를 그 비용에 맞게 다시 잡기. 코드 생성 곡이 곡마다 개성이 있는지 들어보고 판단</div>
+    <div class="ph"><b>3. 엔진 선택 + 1판짜리 시제품</b>실제 폰에서 소리·입력 지연을 확인. 나쁘면 모바일 웹·포털 계획 재검토</div>
+  </div>
+
+  <h2>규제·정책 참고 (사업 검토자가 확인한 출처)</h2>
+  <div class="note">
+    · 확률형 아이템 정보 공개 의무 (2024.3.22 시행): <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148922651">정책브리핑</a> · <a href="https://news.bizwatch.co.kr/article/mobile/2024/03/22/0025">비즈워치</a><br>
+    · 입증책임 전환·최대 3배 배상 (2025.8 시행 보도): <a href="https://www.ceoscoredaily.com/page/view/2025080415181654698">CEO스코어데일리</a><br>
+    · Apple·Google 확률 공개 요구: <a href="https://www.fenwick.com/insights/publications/apple-now-requires-disclosure-of-loot-box-odds">Apple</a> · <a href="https://fenwick.com/insights/publications/google-play-now-requires-disclosure-of-loot-box-odds">Google Play (2019 보도 기준, 현재 문구 미확인)</a><br>
+    · Poki: 게임 안 결제 화면 제거, Poki 광고만: <a href="https://sdk.poki.com/new-requirements">Poki SDK 요구사항</a><br>
+    · 청약철회 고지 (전자상거래법): <a href="https://www.gamemeca.com/view.php?gid=834735">게임메카</a><br>
+    · 불확실: 무료·유료 재화 혼합 상자의 "간접 유상" 해당 여부, 천장 표시 세부 기준, CrazyGames 결제 허용 여부, IARC 연령 영향
+  </div>
+</div>
+</body>
+</html>

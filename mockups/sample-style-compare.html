@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S - 픽셀 버전 vs 샘플 반영 수정 버전</title>
+<style>
+  body { margin:0; background:#0c0d12; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:16px 24px 4px; }
+  h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; font-size:13px; color:#9a9cb0; }
+  .ref { display:flex; gap:8px; padding:10px 24px 4px; align-items:flex-end; }
+  .ref span { font-size:12px; color:#9a9cb0; margin-right:6px; align-self:center; }
+  .ref img { height:150px; border-radius:6px; border:2px solid #2a2c3a; }
+  .wrap { display:flex; flex-wrap:wrap; gap:20px; padding:12px 24px 28px; }
+  .col h2 { margin:0 0 6px; font-size:15px; color:#ffd56b; }
+  .col.new h2 { color:#7dffc8; }
+  iframe { width:640px; height:360px; border:0; border-radius:6px; background:#000; display:block; }
+  ul { margin:8px 0 0; padding-left:18px; font-size:13px; color:#b8bace; line-height:1.75; max-width:620px; }
+  b { color:#e8e8f0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>픽셀 버전 vs 샘플 반영 수정 버전 (자동 재생 데모)</h1>
+  <p>왼쪽은 기존 <b>pixel-hd.html</b>, 오른쪽은 sample 폴더 이미지를 보고 맵·캐릭터·이펙트·UI를 다시 그린 <b>pixel-isekai.html</b>입니다.</p>
+</header>
+<div class="ref"><span>참고 샘플</span>
+  <img src="../sample/KakaoTalk_261130_092747_01.jpg"><img src="../sample/KakaoTalk_261130_092747_11.jpg"><img src="../sample/KakaoTalk_261130_092748_21.jpg"><img src="../sample/KakaoTalk_261130_092748_31.jpg">
+</div>
+<div class="wrap">
+  <div class="col">
+    <h2>픽셀 버전 (기존)</h2>
+    <iframe src="pixel-hd.html?embed=1"></iframe>
+    <ul>
+      <li>원근 돌길 + 가을 숲, 안개·빛 번짐·화로 조명의 어두운 분위기</li>
+      <li>성인 비율 좀비, 무광 탱크</li>
+      <li>주황 불꽃 폭발, 노랑·주황 PERFECT 글자</li>
+      <li>파란 패널 + 초록 화살표 칸</li>
+    </ul>
+  </div>
+  <div class="col new">
+    <h2>샘플 반영 수정 버전</h2>
+    <iframe src="pixel-isekai.html?embed=1"></iframe>
+    <ul>
+      <li><b>맵</b>: 원근·안개를 빼고 밝은 쿼터뷰로. 톱니 잔디 테두리 흙길, 왼쪽 물가와 나무 다리, 오른쪽 한 단 높은 언덕(흙벽+울타리), 길가 나무 울타리, 금속 테두리 상자, 둥근 덤불·풀 덤불·흰 꽃, 수정 제단, 돌아다니는 닭</li>
+      <li><b>캐릭터</b>: 2등신 꼬마 비율. 해치에서 몸을 내민 금발 꼬마 전차장 + 귀여운 탱크, 큰 머리 꼬마 좀비 4종(모자·붕대·꿰맨 자국·짝짝이 눈), 흰 털복숭이 괴물(빨간 체력 바)</li>
+      <li><b>이펙트</b>: 파란 초승달 베기, 흰 연기 뭉치 폭발 + 노란 번개, 빨간 범위 예고 원, 흰 데미지 숫자(검정 테두리), 맞으면 하얗게 번쩍</li>
+      <li><b>UI</b>: 초록→청록 그라데이션 'STAGE 7'·'PERFECT', 'COMBO' 라벨 + 금속 징 박힌 아이템 칸, 노란 끝 빨간 체력 바</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

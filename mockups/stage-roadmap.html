@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 스테이지 1~100 로드맵</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:-.3px; }
+  .lead { color:#c4c6d6; font-size:15px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:38px 0 12px; color:var(--y); }
+  h3 { margin:0; font-size:16px; }
+  .muted { color:var(--sub); font-size:13px; }
+  .principles { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; }
+  .pr { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14px; color:#cfd1e0; }
+  .pr b { display:block; color:var(--g); font-size:15px; margin-bottom:4px; }
+  .chart { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px 8px; }
+  .legend { display:flex; gap:16px; font-size:12.5px; color:var(--sub); margin:4px 0 0; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:3px; vertical-align:middle; margin-right:6px; border-radius:2px; }
+  .band { display:grid; grid-template-columns:150px 1fr; gap:0; background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:14px; overflow:hidden; }
+  .band .side { padding:16px; border-right:1px solid var(--line); }
+  .band .num { font-size:24px; font-weight:800; letter-spacing:-.5px; }
+  .band .theme { font-size:13px; color:var(--sub); margin-top:2px; }
+  .band .spec { margin-top:10px; font-size:12px; color:#b8bace; line-height:1.8; }
+  .band .spec b { color:var(--tx); font-weight:600; }
+  .band .main { padding:16px 18px; }
+  .band .key { font-size:16px; font-weight:700; margin-bottom:2px; }
+  .band .why { font-size:13.5px; color:#c4c6d6; margin-bottom:10px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px; }
+  .st { background:#11121a; border:1px solid var(--line); border-radius:9px; padding:8px 10px; font-size:13px; color:#d0d2e0; }
+  .st em { font-style:normal; font-size:11.5px; color:var(--sub); display:block; }
+  .st.boss { border-color:#6a2a3a; background:#1d1218; }
+  .st.boss em { color:var(--r); }
+  .reward { margin-top:10px; font-size:13px; color:var(--p); }
+  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:20px; margin-left:6px; vertical-align:3px; font-weight:600; }
+  .t-in { background:#1d3324; color:var(--g); } .t-out { background:#3a2a10; color:var(--y); } .t-meta { background:#2a1a33; color:var(--p); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; }
+  td.n { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .note { background:#14161f; border-left:3px solid var(--b); padding:10px 14px; border-radius:6px; font-size:13.5px; color:#cfe6ff; }
+  @media (max-width:720px) { .band { grid-template-columns:1fr; } .band .side { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MUSIC S · 스테이지 1~100 로드맵</h1>
+  <p class="lead">10스테이지마다 <b>새 요소 하나</b>를 넣고, 그 구간 안에서 익히게 한 뒤 보스로 시험합니다. 맵·곡·보상도 구간마다 바뀌어 "다음 구간엔 뭐가 나올까"를 계속 만듭니다.</p>
+  <p class="muted">지금 게임 규칙(화살표 줄 입력 → 굿·그레이트·퍼펙트 판정 → 대포·기관총, 퍼펙트 5번 = 피버 필살기, 4줄 터치 패드)을 기준으로 짰습니다.</p>
+
+  <h2>설계 원칙 6가지</h2>
+  <div class="principles">
+    <div class="pr"><b>① 한 구간에 새 요소 하나</b>첫 판에서 쉽게 소개 → 2~8판에서 기존 요소와 섞기 → 9판 시험 → 10판 보스. 한 번에 두 개를 가르치면 이탈합니다.</div>
+    <div class="pr"><b>② 톱니 난이도</b>새 구간 첫 판은 직전 보스보다 쉽게 시작합니다. 계속 오르기만 하면 지치고, 숨 돌릴 판이 있어야 다음 고비를 넘습니다.</div>
+    <div class="pr"><b>③ 판정은 몹·기믹과 연결</b>"퍼펙트만 방패를 깬다", "그레이트 이상이면 길을 고른다"처럼 판정 단계에 의미를 줘야 얇은 퍼펙트 선을 노릴 이유가 생깁니다.</div>
+    <div class="pr"><b>④ 5판 리믹스</b>5·15·25…판은 지금까지 배운 요소를 섞은 짧은 판. 리듬 세상(Rhythm Heaven)의 리믹스 스테이지 방식으로, 복습과 변화를 동시에 줍니다.</div>
+    <div class="pr"><b>⑤ 보상 리듬</b>5판마다 작은 보상(곡·스킨), 10판마다 큰 보상(캐릭터·필살기·시스템). 별 3개(클리어 / 그레이트 이상 80% / 노미스)로 다시 하기 동기를 줍니다.</div>
+    <div class="pr"><b>⑥ 막히면 도와주기</b>같은 판 3번 실패 시 "판정 넓히기·체력 +20" 도우미를 제안. 별은 줄지만 진행은 막히지 않게 해 이탈을 줄입니다.</div>
+  </div>
+
+  <h2>난이도 곡선 (톱니형)</h2>
+  <div class="chart">
+    <svg viewBox="0 0 1000 230" width="100%" role="img" aria-label="스테이지별 난이도 곡선">
+      <g stroke="#262838" stroke-width="1">
+        <line x1="40" y1="200" x2="990" y2="200"/>
+        <line x1="40" y1="20" x2="40" y2="200"/>
+      </g>
+      <g id="ticks" font-size="11" fill="#9a9cb0" text-anchor="middle"></g>
+      <polyline id="curve" fill="none" stroke="#7dffc8" stroke-width="2.5" stroke-linejoin="round"/>
+      <g id="boss"></g>
+      <text x="14" y="30" font-size="11" fill="#9a9cb0" transform="rotate(-90 14 30)" text-anchor="end">난이도</text>
+    </svg>
+    <div class="legend"><span><i style="background:#7dffc8"></i>스테이지 난이도</span><span><i style="background:#ff8a8a;height:8px;width:8px;border-radius:50%"></i>보스 (10판마다)</span><span>새 구간 첫 판은 직전 보스보다 낮게 시작</span></div>
+  </div>
+
+  <h2>구간별 계획</h2>
+  <p class="muted" style="margin-top:-4px">태그: <span class="tag t-in">입력</span> 손으로 하는 것이 바뀜 · <span class="tag t-out">전장</span> 보이는 것·적이 바뀜 · <span class="tag t-meta">성장</span> 진행·보상 시스템</p>
+
+  <div id="bands"></div>
+
+  <h2>구간별 수치 (안)</h2>
+  <table>
+    <tr><th>구간</th><th>BPM (게이지 속도)</th><th>화살표 칸 수</th><th>퍼펙트 범위</th><th>좀비 수 (판당)</th><th>맵·곡 분위기</th></tr>
+    <tr><td class="n">1–10</td><td class="n">90 → 120</td><td class="n">4 → 5</td><td class="n">±40 → ±30ms</td><td class="n">40 → 80</td><td>초원 · 경쾌한 칩튠</td></tr>
+    <tr><td class="n">11–20</td><td class="n">110 → 125</td><td class="n">5</td><td class="n">±30ms</td><td class="n">80 → 120</td><td>강가·다리 · 펑크</td></tr>
+    <tr><td class="n">21–30</td><td class="n">115 → 130</td><td class="n">5 → 6</td><td class="n">±30ms</td><td class="n">100 → 140</td><td>사막 협곡 · 라틴</td></tr>
+    <tr><td class="n">31–40</td><td class="n">100 ↔ 140 (변박)</td><td class="n">6</td><td class="n">±30ms</td><td class="n">120 → 160</td><td>설원 · 일렉트로 스윙</td></tr>
+    <tr><td class="n">41–50</td><td class="n">120 → 135</td><td class="n">6</td><td class="n">±30ms</td><td class="n">140 → 180</td><td>밤의 도시 · 신스웨이브</td></tr>
+    <tr><td class="n">51–60</td><td class="n">125 → 140</td><td class="n">6 → 7</td><td class="n">±30ms</td><td class="n">160 → 200</td><td>숲 유적 · 오케스트라</td></tr>
+    <tr><td class="n">61–70</td><td class="n">130 → 145</td><td class="n">7</td><td class="n">±28ms</td><td class="n">180 → 220</td><td>화산 · 메탈</td></tr>
+    <tr><td class="n">71–80</td><td class="n">145 → 165</td><td class="n">7 → 8</td><td class="n">±25ms</td><td class="n">250 → 350</td><td>고속도로 · 드럼앤베이스</td></tr>
+    <tr><td class="n">81–90</td><td class="n">140 → 170 (구간 혼합)</td><td class="n">8</td><td class="n">±25ms</td><td class="n">300 → 400</td><td>폐공장 · 인더스트리얼</td></tr>
+    <tr><td class="n">91–100</td><td class="n">160 → 180</td><td class="n">8</td><td class="n">±25ms</td><td class="n">400 →</td><td>마왕성 · 앞 구간 곡 메들리</td></tr>
+  </table>
+  <p class="muted">수치는 출발점입니다. 실제 플레이 데이터(판별 클리어율·평균 시도 횟수)를 보고 구간마다 조정합니다. 클리어율이 크게 떨어지는 판이 이탈 지점입니다.</p>
+
+  <h2>99 이후 (끝나지 않게)</h2>
+  <div class="principles">
+    <div class="pr"><b>무한 모드</b>구간 요소가 무작위로 섞여 끝없이 이어지는 모드. 얼마나 멀리 갔는지(m)로 주간 랭킹.</div>
+    <div class="pr"><b>하드 모드 (1~100 다시)</b>"숨은 화살표 항상 켜짐", "퍼펙트만 대포", "체력 1" 같은 조건을 붙여 같은 판을 새롭게. 하드 클리어 전용 스킨.</div>
+    <div class="pr"><b>시즌 곡</b>한 달마다 새 곡 3~5개 + 그 곡 전용 판. 리듬게임은 곡이 곧 콘텐츠라 꾸준한 복귀 이유가 됩니다.</div>
+    <div class="pr"><b>도전 과제</b>"방패 좀비 퍼펙트로 100마리", "피버 중 300마리 처치" 같은 장기 목표로 다 깬 사람도 다시 들어오게.</div>
+  </div>
+
+  <h2>참고한 방식</h2>
+  <div class="note">
+    · <b>리듬 세상(Rhythm Heaven)</b>: 판마다 새 미니게임을 가르치고, 몇 판마다 배운 것을 섞은 "리믹스" 판으로 복습시키는 구성 → 원칙 ①·④<br>
+    · <b>캔디크러시류 퍼즐</b>: 일정 판마다 새 방해 요소를 하나씩 추가하고, 새 요소 첫 판은 쉽게 만드는 톱니형 난이도 → 원칙 ①·②<br>
+    · <b>크립트 오브 더 네크로댄서</b>: 구역(존)마다 맵 분위기·곡·적 구성이 함께 바뀌는 구조 → 구간별 맵·곡 테마<br>
+    · <b>파타퐁 · 리듬 세상</b>: 상대가 리듬을 보여주고 따라 치는 콜&리스폰스 → 61~70 보스 대결
+  </div>
+</div>
+
+<script>
+const BANDS = [
+  { n:'1–10', theme:'초원 · 튜토리얼', col:'#7dffc8', tag:'in', key:'기본기 + 게이지 속도', why:'규칙은 그대로 두고 속도와 길이만 늘려 손에 익힙니다. 판정 3단계와 피버를 여기서 전부 배웁니다.',
+    spec:'BPM 90→120<br>화살표 4→5칸<br>퍼펙트 ±40→±30', steps:[['1~2판','화살표 3~4칸, BPM 90. 굿만 나와도 클리어'], ['3~4판','그레이트·퍼펙트 차이 체험 (대포 크기가 다름)'], ['5판 리믹스','속도가 한 줄마다 조금씩 빨라짐'], ['6~8판','퍼펙트 5번 → 첫 피버·필살기'], ['9판','BPM 120, 5칸'], ['10판 보스','흰 털복숭이 대장: 퍼펙트 대포로만 체력이 크게 깎임', 1]],
+    reward:'보상: 5판 새 곡 · 10판 두 번째 캐릭터(아이돌 루미) 해금' },
+  { n:'11–20', theme:'강가·다리', col:'#8fd8ff', tag:'out', key:'신규 몹 — 판정마다 대응이 다름', why:'몹마다 "어떤 판정으로 잡아야 하는지"가 달라 얇은 퍼펙트 선을 노릴 이유가 생깁니다.',
+    spec:'BPM 110→125<br>화살표 5칸', steps:[['11판 돌격 좀비','가끔 질주. 미스 나면 확 붙음'], ['13판 방패 좀비','기관총(굿) 무효, 대포(그레이트↑)로만'], ['15판 리믹스','돌격+방패'], ['16판 분열 좀비','죽으면 작은 좀비 2마리로'], ['17판 침 뱉는 좀비','멀리서 탱크 체력을 깎음 → 먼저 잡기'], ['19판 보급 좀비','잡으면 체력 회복 (좋은 몹)'], ['20판 보스','방패 + 돌격 대장: 방패는 퍼펙트로만 깨짐', 1]],
+    reward:'보상: 15판 탱크 스킨 · 20판 세 번째 캐릭터(닥터 K) 해금' },
+  { n:'21–30', theme:'사막 협곡', col:'#ffd56b', tag:'in', key:'화살표 규칙 변형', why:'손이 익숙해질 즈음 입력 방식에 변화를 줍니다. 4줄 패드라서 길게 누르기·동시 누르기가 자연스럽습니다.',
+    spec:'BPM 115→130<br>화살표 5→6칸', steps:[['21판 홀드 화살표','━ 표시는 다음 칸까지 길게 누르기'], ['23판 반전 화살표','빨간 화살표는 반대 방향'], ['25판 리믹스','홀드+반전'], ['26판 반복 표기','→×3 처럼 짧게 표시'], ['27판 숨은 화살표','한 박자 보이고 사라짐 → 외워 치기'], ['29판 동시 화살표','←+→ 두 칸 동시'], ['30판 보스','화살표를 섞고 가리는 사막 마법사', 1]],
+    reward:'보상: 25판 새 곡 · 30판 필살기 강화(피버 시간 +1초)' },
+  { n:'31–40', theme:'설원', col:'#b8a8ff', tag:'in', key:'박자 변형 — 게이지 바가 바뀜', why:'화살표가 익숙하니 이번엔 "언제 치느냐"를 흔듭니다. 게이지 바 자체가 새 볼거리가 됩니다.',
+    spec:'BPM 100↔140 변박<br>화살표 6칸', steps:[['31판 변박','곡 중간에 BPM이 바뀌어 막대 속도가 달라짐'], ['33판 퍼펙트 선 이동','7박이 아니라 6.5박·7.5박 (엇박)'], ['35판 리믹스','변박+엇박'], ['36판 더블 발사','한 줄에 흰 선 2개, 두 번 발사'], ['37판 쉼표 줄','발사하면 안 되는 줄 (참으면 보너스)'], ['39판 스윙 리듬','박자가 통통 튀는 곡'], ['40판 보스','곡 템포를 흔드는 DJ 좀비', 1]],
+    reward:'보상: 35판 탱크 스킨 · 40판 네 번째 캐릭터 해금' },
+  { n:'41–50', theme:'밤의 도시', col:'#ff9df5', tag:'out', key:'환경 기믹 — 맵이 플레이를 바꿈', why:'3번 고급 픽셀 데모의 밤 도로 분위기를 여기서 씁니다. 보이는 것·길이 달라져 같은 규칙도 새롭게 느껴집니다.',
+    spec:'BPM 120→135<br>화살표 6칸', steps:[['41판 밤','전조등 앞만 보이고, 박자마다 화면이 번쩍'], ['43판 안개·비','멀리 있는 좀비가 늦게 보임'], ['45판 리믹스','밤+안개'], ['46판 다리 구간','길이 좁아져 떼가 뭉침 → 퍼펙트 한 방 가치↑'], ['47판 갈림길','마지막 줄 판정(그레이트↑)으로 길 선택, 보상이 다름'], ['49판 보급 상자','황금 줄 퍼펙트 = 지원 폭격'], ['50판 보스','땅속에서 튀어나오는 거대 웜', 1]],
+    reward:'보상: 50판 팀 시스템 해금 (다음 구간 예고)' },
+  { n:'51–60', theme:'숲 유적', col:'#7dffc8', tag:'meta', key:'팀·필살기 심화 — 성장의 재미', why:'중반 이탈 구간이라 "내가 강해지는" 시스템을 엽니다. 조작은 그대로라 부담이 적습니다.',
+    spec:'BPM 125→140<br>화살표 6→7칸', steps:[['51판 2인 팀','서브 캐릭터 1명 추가'], ['53판 피버 체인','피버 중 퍼펙트 3번 → 서브 필살기 연속'], ['55판 리믹스','팀 + 앞 구간 몹 총출동'], ['56판 탱크 파츠','대포 범위·기관총 속도 중 고르기'], ['58판 캐릭터 패시브','예: 아이돌 = 그레이트도 피버 +1'], ['59판 협동 필살기','두 캐릭터 동시 컷인'], ['60판 보스','유적 수호 골렘: 협동 필살기로만 껍질이 깨짐', 1]],
+    reward:'보상: 파츠·패시브 수집 시작 (이후 계속 성장 요소)' },
+  { n:'61–70', theme:'화산', col:'#ff8a8a', tag:'in', key:'보스 대결 — 부르면 따라 치기', why:'적이 공격 예고로 화살표를 보여주고, 플레이어가 그대로 쳐서 막습니다. 상대와 리듬으로 겨루는 느낌을 줍니다.',
+    spec:'BPM 130→145<br>화살표 7칸<br>퍼펙트 ±28', steps:[['61판 예고 공격','엘리트가 화살표 4개를 보여줌 → 따라 치면 방어'], ['63판 반격','방어에 퍼펙트면 반격 대포'], ['65판 리믹스','예고 + 일반 줄 번갈아'], ['66~68판 엘리트 상시','판마다 엘리트 2~3마리'], ['69판 시험','예고가 점점 길어짐'], ['70판 보스','화산 용: 3단 예고 공격', 1]],
+    reward:'보상: 65판 새 곡 · 70판 다섯 번째 캐릭터 해금' },
+  { n:'71–80', theme:'고속도로', col:'#ffd56b', tag:'out', key:'스피드와 물량', why:'배운 것을 빠르게 쏟아내는 쾌감 구간입니다. 좀비 수백 마리를 대포로 쓸어버리는 장면이 홍보 영상 감이 됩니다.',
+    spec:'BPM 145→165<br>화살표 7→8칸<br>퍼펙트 ±25', steps:[['71판 대규모 떼','좀비 250마리+'], ['73판 차량 추격','좀비가 차를 타고 옆에서 붙음'], ['75판 리믹스','고속 + 앞 구간 기믹 무작위'], ['77판 터보 줄','한 줄이 4박으로 짧아짐'], ['79판 시험','BPM 165, 8칸'], ['80판 보스','좀비 열차', 1]],
+    reward:'보상: 80판 전설 탱크 스킨' },
+  { n:'81–90', theme:'폐공장', col:'#b8a8ff', tag:'in', key:'리믹스 구간 — 다 섞기', why:'새 요소를 더 넣지 않고 앞에서 배운 기믹 2~3개를 조합합니다. 실력이 늘었다는 걸 확인시키는 구간입니다.',
+    spec:'BPM 140→170 (구간 혼합)<br>화살표 8칸', steps:[['81~84판','2개 조합 (예: 숨은 화살표 + 변박)'], ['85판 리믹스','3개 조합'], ['86~89판','판마다 무작위 이벤트 (안개, 갈림길, 예고 공격)'], ['90판 보스','앞 구간 보스 3마리 연속', 1]],
+    reward:'보상: 85판 새 곡 · 90판 최종 장 진입 연출' },
+  { n:'91–100', theme:'마왕성', col:'#ff9df5', tag:'meta', key:'최종 장 — 모든 것 + 스토리 결말', why:'모든 요소가 나오고 곡도 앞 구간 메들리. 100판에서 이야기를 끝내되, 다음 할 거리(무한·하드)를 바로 엽니다.',
+    spec:'BPM 160→180<br>화살표 8칸<br>퍼펙트 ±25', steps:[['91~95판','구간 테마를 차례로 다시 방문'], ['96~98판','노미스 조건 판 (실패 시 도우미 제안)'], ['99판','마왕성 정문 — 피버 체인 필수'], ['100판 최종 보스','3페이즈 · 곡 3분 · 팀 협동 필살기로 마무리', 1]],
+    reward:'보상: 엔딩 · 무한 모드 · 하드 모드 · 시즌 곡 해금' }
+];
+const TAGS = { in:['t-in', '입력'], out:['t-out', '전장'], meta:['t-meta', '성장'] };
+document.getElementById('bands').innerHTML = BANDS.map(b =>
+  '<div class="band"><div class="side"><div class="num" style="color:' + b.col + '">' + b.n + '</div><div class="theme">' + b.theme + '</div><div class="spec">' + b.spec + '</div></div>' +
+  '<div class="main"><div class="key">' + b.key + '<span class="tag ' + TAGS[b.tag][0] + '">' + TAGS[b.tag][1] + '</span></div><div class="why">' + b.why + '</div>' +
+  '<div class="steps">' + b.steps.map(s => '<div class="st' + (s[2] ? ' boss' : '') + '"><em>' + s[0] + '</em>' + s[1] + '</div>').join('') + '</div>' +
+  '<div class="reward">' + b.reward + '</div></div></div>').join('');
+
+// 톱니형 난이도 곡선
+const X = s => 40 + (s - 1) / 99 * 945, Y = d => 200 - d * 1.7;
+const pts = [], boss = [];
+for (let s = 1; s <= 100; s++) { const band = Math.floor((s - 1) / 10), k = (s - 1) % 10, base = 8 + band * 9;
+  let d = base + k * 2.2 + (k === 4 ? -3 : 0); if (k === 9) { d += 10; boss.push([s, d]); } pts.push(X(s).toFixed(1) + ',' + Y(Math.min(100, d)).toFixed(1)); }
+document.getElementById('curve').setAttribute('points', pts.join(' '));
+document.getElementById('boss').innerHTML = boss.map(b => '<circle cx="' + X(b[0]) + '" cy="' + Y(Math.min(100, b[1])) + '" r="4" fill="#ff8a8a"/>').join('');
+document.getElementById('ticks').innerHTML = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(s => '<text x="' + X(s) + '" y="216">' + s + '</text>').join('');
+</script>
+</body>
+</html>

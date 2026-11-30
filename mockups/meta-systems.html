@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 아이템·펫·장비·과금 검토</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.7; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  h2 { font-size:19px; margin:40px 0 12px; color:var(--y); }
+  p { margin:6px 0; }
+  .muted { color:var(--sub); font-size:13px; }
+  .verdict { background:linear-gradient(135deg,#17231d,#171823); border:1px solid #2f6b4a; border-radius:14px; padding:18px 20px; font-size:15px; }
+  .verdict b.big { display:block; font-size:18px; color:var(--g); margin-bottom:6px; }
+  .verdict ul { margin:8px 0 0; padding-left:20px; }
+  .layers { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .layer { border-radius:14px; padding:16px 18px; border:1px solid var(--line); background:var(--card); }
+  .layer h3 { margin:0 0 6px; font-size:16px; }
+  .layer.lock { border-color:#6a2a3a; } .layer.lock h3 { color:var(--r); }
+  .layer.open { border-color:#2f6b4a; } .layer.open h3 { color:var(--g); }
+  .layer ul { margin:6px 0 0; padding-left:18px; font-size:14px; color:#cfd1e0; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; }
+  td.v { white-space:nowrap; font-weight:700; }
+  .yes { color:var(--g); } .mid { color:var(--y); } .no { color:var(--r); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-size:14px; color:#cfd1e0; }
+  .box h3 { margin:0 0 8px; font-size:16px; color:var(--tx); }
+  .box ul { margin:0; padding-left:18px; }
+  .box li { margin-bottom:4px; }
+  .gear { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; margin-top:10px; }
+  .slot { background:#11121a; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; text-align:center; }
+  .slot b { display:block; font-size:14px; color:var(--tx); margin-bottom:2px; }
+  .slot span { color:var(--sub); font-size:12px; }
+  .rar { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; font-size:12.5px; }
+  .rar i { font-style:normal; padding:2px 10px; border-radius:20px; border:1px solid; }
+  .phase { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+  .ph { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; color:#cfd1e0; }
+  .ph b { display:block; color:var(--b); font-size:15px; margin-bottom:4px; }
+  .note { background:#14161f; border-left:3px solid var(--b); padding:10px 14px; border-radius:6px; font-size:13.5px; color:#cfe6ff; }
+  @media (max-width:760px) { .layers { grid-template-columns:1fr; } .gear { grid-template-columns:repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>아이템·보조펫·장비·꾸미기·과금 — 넣을까, 말까</h1>
+  <p class="muted">MUSIC S 현재 구조(화살표 줄 → 박자 판정 → 탱크가 좀비 처치, 퍼펙트 연속 = 필살기, 스테이지 1~100) 기준 검토입니다.</p>
+
+  <div class="verdict">
+    <b class="big">결론: 넣는 건 찬성. 단, 탕탕특공대식 "부위별 장비 6칸 + 등급 합성"을 그대로 가져오는 건 반대.</b>
+    우리 게임은 순수 리듬게임이 아니라 <b>리듬(판정) + 디펜스(좀비 막기)</b>가 붙어 있습니다. 그래서 성장 요소를 넣을 자리가 있습니다. 다만 선을 하나 그어야 합니다.
+    <ul>
+      <li><b>장비·펫·과금은 "판정 결과의 위력"만 키운다</b> — 대포 범위, 탱크 체력, 기관총 속도</li>
+      <li><b>"판정 자체"는 절대 쉬워지지 않는다</b> — 퍼펙트 범위, 화살표 수, 박자 속도는 돈·장비로 못 바꿈</li>
+    </ul>
+    이 선을 넘으면 "돈 쓰면 박자 안 맞춰도 깬다"가 되고, 리듬게임의 존재 이유(실력)가 무너집니다.
+  </div>
+
+  <h2>판단 기준: 두 층을 나눈다</h2>
+  <div class="layers">
+    <div class="layer lock"><h3>🔒 리듬 층 — 아무것도 손대지 않음</h3>
+      <ul><li>퍼펙트·그레이트·굿 판정 범위</li><li>화살표 칸 수, 곡 BPM, 게이지 속도</li><li>별 3개 조건, 랭킹 점수의 판정 가중치</li><li>필살기 발동 조건 (퍼펙트 5연속)</li></ul>
+      <p class="muted">→ 모든 플레이어가 같은 조건에서 실력으로 겨룸. 랭킹·별은 여기서만 결정.</p></div>
+    <div class="layer open"><h3>🔓 전투 층 — 장비·펫·성장이 들어갈 곳</h3>
+      <ul><li>탱크 체력·방어 (미스 1번에 깎이는 양)</li><li>대포 피해·범위, 기관총 연사</li><li>필살기 지속 시간·위력</li><li>보조펫의 자동 공격·회복</li></ul>
+      <p class="muted">→ 실력이 부족한 사람도 성장으로 스테이지를 넘을 수 있는 "숨 쉴 구멍". 단, 보스는 퍼펙트가 있어야 뚫리게 설계.</p></div>
+  </div>
+
+  <h2>요소별 평가</h2>
+  <table>
+    <tr><th style="width:15%">요소</th><th style="width:9%">판단</th><th>이유 (게임성)</th><th>조건·주의</th></tr>
+    <tr><td>캐릭터·탱크 꾸미기 (스킨)</td><td class="v yes">적극 추천</td><td>실력 공정성을 전혀 건드리지 않음. 도트 게임이라 스킨 하나 제작비가 낮음. 필살기 컷인·탄환 색·판정 글자 같은 <b>리듬게임 전용 꾸미기</b>까지 가능.</td><td>타격음 팩(대포 소리를 북·기타·8비트로)은 리듬게임에서 특히 반응 좋을 꾸미기.</td></tr>
+    <tr><td>보조펫</td><td class="v yes">추천 (조건부)</td><td>수집욕 + 화면이 풍성해짐. 효과를 <b>판정에 반응</b>하게 하면 실력 보상이 됨 (예: 그레이트 이상마다 펫이 한 발 쏨, 퍼펙트 3연속마다 체력 회복).</td><td>"자동으로 좀비 다 잡는 펫"은 금지 — 플레이어가 안 쳐도 되는 순간 리듬게임이 끝남. 펫 화력 상한을 대포의 20% 이하로.</td></tr>
+    <tr><td>장비 (부위별·등급)</td><td class="v mid">축소해서</td><td>장기 목표·파밍 재미는 확실. 하지만 탕탕특공대식 6부위 × 6등급 × 합성은 수치 인플레·밸런스 관리 비용이 크고, 스테이지 난이도를 "장비 기준"으로 설계하게 만들어 리듬 실력의 의미가 줄어듦.</td><td>아래 "축소안" 참고: 탱크 부품 3부위 + 캐릭터 1 + 펫 1, 등급 4단계, 전투 층 수치만.</td></tr>
+    <tr><td>갑옷 (방어 장비)</td><td class="v mid">탱크 장갑으로 흡수</td><td>주인공이 탱크라 사람 갑옷보다 <b>탱크 장갑판</b>이 세계관에 맞음. 효과는 "미스·좀비 접촉 피해 감소" 하나로 단순하게.</td><td>방어가 너무 높으면 미스를 해도 안 죽어 긴장감이 사라짐 → 피해 감소 최대 40%로 상한.</td></tr>
+    <tr><td>판 안 성장 선택 (3개 중 1개)</td><td class="v mid">판 시작 전에만</td><td>탕탕특공대의 핵심 재미(레벨업마다 스킬 고르기)는 매력적이지만, 곡 도중 선택창은 박자를 끊음.</td><td>스테이지 시작 전 "이번 판 버프 3개 중 1개" 고르기로 변형. 곡 흐름은 절대 멈추지 않게.</td></tr>
+    <tr><td>소모 아이템 (부활·회복약)</td><td class="v mid">제한적</td><td>실패 직전 구제는 이탈을 줄임. 하지만 무제한이면 실력 없이 클리어 가능.</td><td>판당 1회, 사용 시 별 최대 2개로 제한. 광고 시청 부활이 하이퍼캐주얼 표준.</td></tr>
+    <tr><td>판정 보조 아이템 (퍼펙트 넓히기 등)</td><td class="v no">반대</td><td>리듬 층을 돈으로 사는 구조. 랭킹·별의 의미가 사라지고 실력자 이탈.</td><td>"막히면 도와주기"(무료, 별 감소)로만 제공. 판매 금지.</td></tr>
+    <tr><td>행동력(스태미나) 제한</td><td class="v no">반대 (최소화)</td><td>리듬게임은 같은 곡을 여러 번 연습해야 늘어남. 판마다 행동력을 소모시키면 연습 자체가 막힘 — 탕탕특공대 모델과 가장 안 맞는 부분.</td><td>쓰더라도 "처음 클리어 보상"에만 소모, 재도전·연습은 무료.</td></tr>
+  </table>
+
+  <h2>탕탕특공대식 장비 시스템에 대한 의견</h2>
+  <div class="cols">
+    <div class="box"><h3 class="yes">그 구조가 탕탕특공대에서 잘 통하는 이유</h3>
+      <ul><li>판(런)이 매번 <b>무작위</b>라, 실력보다 운·빌드 비중이 큼 → 장비로 운을 보정하는 게 자연스러움</li>
+      <li>조작이 한 손 이동뿐이라 실력 차가 작음 → 성장(숫자)이 재미의 중심</li>
+      <li>합성·등급 올리기가 매일 들어올 이유를 만듦</li></ul></div>
+    <div class="box"><h3 class="no">우리 게임에 그대로 넣으면 생기는 문제</h3>
+      <ul><li>우리는 <b>같은 곡·같은 판을 반복</b>하며 실력이 느는 구조 → 장비가 강하면 "연습"이 "파밍"으로 대체됨</li>
+      <li>스테이지 난이도를 장비 평균에 맞춰야 해서, 장비 없는 실력자가 오히려 막힘 (리듬게임 유저가 가장 싫어하는 상황)</li>
+      <li>부위 6 × 등급 6 = 아이템 그림·수치 조합 수십~수백 개 → 도트 제작·밸런스·서버 검증 비용이 현재 규모에 비해 큼</li>
+      <li>성장 수치가 서버에 있어야 조작(치트)을 막을 수 있음 → 지금 HTML 프로토타입 단계에서 만들기엔 이릅니다</li></ul></div>
+  </div>
+
+  <h2>추천 축소안: 슬롯 5개, 등급 4단계, 전투 층만</h2>
+  <div class="box">
+    <div class="gear">
+      <div class="slot"><b>포탑</b><span>대포 피해·범위</span></div>
+      <div class="slot"><b>장갑판</b><span>받는 피해 감소 (최대 40%)</span></div>
+      <div class="slot"><b>엔진·궤도</b><span>좀비 밀어내기 거리</span></div>
+      <div class="slot"><b>캐릭터 장신구</b><span>필살기 위력·지속</span></div>
+      <div class="slot"><b>보조펫</b><span>판정 반응형 보조 공격</span></div>
+    </div>
+    <div class="rar"><i style="color:#c8ccd8;border-color:#4a4d66">일반</i><i style="color:#7dffc8;border-color:#2f6b4a">고급</i><i style="color:#8fd8ff;border-color:#2a5a8a">희귀</i><i style="color:#ff9df5;border-color:#8a2a6a">전설 (고유 효과)</i></div>
+    <ul style="margin-top:12px">
+      <li><b>등급 차이는 작게</b>: 일반 → 전설 전체 차이가 체감 30~40% 이내. 실력(퍼펙트 대포)이 장비 차이보다 항상 큼.</li>
+      <li><b>전설은 수치보다 "효과"</b>: "퍼펙트 대포에 번개 추가", "필살기 끝나면 체력 10% 회복"처럼 플레이 방식이 바뀌는 효과 → 수치 인플레 없이 갖고 싶게.</li>
+      <li><b>획득은 주로 플레이로</b>: 보스 클리어·별 3개·도전 과제. 상점 구매는 일부만.</li>
+      <li><b>보스는 장비로 못 뚫게</b>: 방패는 퍼펙트로만 깨지는 식으로, 구간 끝은 늘 실력 확인.</li>
+      <li>로드맵 연결: 11~20 구간에 장비 첫 해금(포탑), 21~30 펫, 51~60 팀·장신구(기존 계획과 합침).</li>
+    </ul>
+  </div>
+
+  <h2>과금 설계</h2>
+  <div class="cols">
+    <div class="box"><h3 class="yes">이렇게 번다</h3>
+      <ul><li><b>꾸미기</b>: 탱크·캐릭터 스킨, 컷인 일러스트, 타격음 팩, 탄환·폭발 색</li>
+      <li><b>곡 팩</b>: 장르별 곡 묶음 판매 (리듬게임의 가장 검증된 과금 — Muse Dash 등이 곡 DLC로 운영)</li>
+      <li><b>캐릭터</b>: 직접 구매 또는 뽑기. 캐릭터 차이는 필살기 연출·종류이지 "더 센 캐릭터"가 아니게</li>
+      <li><b>시즌 패스</b>: 시즌 곡 + 스킨 + 장비 재료. 무료 줄도 충분히 좋게</li>
+      <li><b>광고 (선택형)</b>: 부활 1회, 보상 2배 — 강제 광고는 박자를 끊으므로 금지</li></ul></div>
+    <div class="box"><h3 class="no">이건 하지 않는다</h3>
+      <ul><li>판정 범위·박자 속도를 바꾸는 상품</li>
+      <li>랭킹 점수에 영향을 주는 장비 수치 (랭킹은 판정 점수만, 또는 장비 무관 "공정 모드"로)</li>
+      <li>재도전·연습에 행동력 소모</li>
+      <li>곡 도중 팝업·광고</li>
+      <li>뽑기로만 나오는 전투 필수 아이템 (보스가 특정 전설 장비 없으면 못 깨는 구조)</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:12px">참고: 리듬게임 쪽(프로젝트 세카이·뱅드림 등)은 캐릭터 카드 뽑기가 점수·보너스에는 영향을 주지만 판정과 클리어 자체는 실력으로 하게 둡니다. 탕탕특공대·궁수의 전설 같은 하이브리드 캐주얼은 장비 등급·합성과 행동력으로 운영합니다. 우리는 판정은 리듬게임 쪽 원칙, 전투 성장은 하이브리드 캐주얼 쪽을 절반만 가져오는 위치가 맞다고 봅니다.</p>
+
+  <h2>도입 순서 (지금 넣지 말아야 할 이유 포함)</h2>
+  <div class="phase">
+    <div class="ph"><b>1단계 · 지금</b>핵심 재미 검증만. 스테이지 1~20을 만들고 5~10명이 해본 뒤 "또 하고 싶은가"를 확인. 성장 시스템은 재미없는 핵심을 가려버려서 검증을 흐림.</div>
+    <div class="ph"><b>2단계 · 재미 확인 후</b>캐릭터 3~4명, 꾸미기, 보조펫(판정 반응형). 서버 없이도 가능한 범위.</div>
+    <div class="ph"><b>3단계 · 출시 준비</b>장비 축소안 + 곡 팩 + 시즌 패스. 이때부터 서버(저장·검증·랭킹) 필요.</div>
+    <div class="ph"><b>4단계 · 출시 후 데이터 보고</b>판별 클리어율·이탈 지점·결제 전환을 보고 장비 수치·상점 조정. 처음부터 시스템을 다 넣으면 무엇이 효과 있었는지 모름.</div>
+  </div>
+</div>
+</body>
+</html>

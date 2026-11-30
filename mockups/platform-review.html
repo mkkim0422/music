@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 스팀 vs 모바일 스토어</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.7; }
+  .wrap { max-width:1060px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  h2 { font-size:19px; margin:38px 0 12px; color:var(--y); }
+  .muted { color:var(--sub); font-size:13px; }
+  .verdict { background:linear-gradient(135deg,#17231d,#171823); border:1px solid #2f6b4a; border-radius:14px; padding:18px 20px; font-size:15px; }
+  .verdict b.big { display:block; font-size:19px; color:var(--g); margin-bottom:6px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; }
+  td.w { font-weight:700; white-space:nowrap; text-align:center; }
+  .m { color:var(--b); } .s { color:var(--y); } .e { color:var(--sub); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-size:14px; color:#cfd1e0; }
+  .box h3 { margin:0 0 8px; font-size:16px; }
+  .box ul { margin:0; padding-left:18px; } .box li { margin-bottom:5px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
+  .st { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; color:#cfd1e0; }
+  .st b { display:block; color:var(--b); font-size:15px; margin-bottom:4px; }
+  .if { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .if div { background:#14161f; border-left:3px solid var(--b); border-radius:6px; padding:12px 14px; font-size:14px; }
+  .if div.alt { border-left-color:var(--y); }
+  @media (max-width:720px) { .if { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MUSIC S는 스팀과 모바일 스토어 중 어디에 맞나</h1>
+  <p class="muted">현재 설계 기준: 세로 화면 · 아래 1/3 터치 패드 · 판당 약 80초 · 스테이지 1~100 · 꾸미기·곡 팩·시즌 패스 중심 과금안 · 퍼펙트 ±30ms</p>
+
+  <div class="verdict">
+    <b class="big">결론: 1차는 모바일, 스팀은 2차(유료판)로. 단, 광고비(유저 확보 예산)가 없으면 순서를 뒤집어 스팀 먼저.</b>
+    지금 만든 것(세로 화면, 터치 패드, 짧은 판, 부분 유료 과금안)은 전부 모바일에 맞춰져 있습니다. 반면 <b>리듬 정밀도와 "실력 게임" 성격은 스팀(키보드)이 더 잘 받쳐 줍니다.</b> 두 곳의 장점이 갈리는 게임이라, 한 곳을 고르기보다 순서를 정하는 게 맞습니다.
+  </div>
+
+  <h2>기준별 비교</h2>
+  <table>
+    <tr><th style="width:18%">기준</th><th>모바일 (앱스토어·구글플레이)</th><th>스팀 (PC)</th><th style="width:9%">유리</th></tr>
+    <tr><td>현재 화면·조작 설계</td><td>세로 화면 + 4줄 터치 패드가 그대로 맞음</td><td>가로 16:9로 다시 배치 필요. 다만 패드 영역이 필요 없어 전장을 넓게 쓰면 돼서 큰 작업은 아님</td><td class="w m">모바일</td></tr>
+    <tr><td>리듬 판정 정밀도</td><td>터치 지연 + 안드로이드 기기별 소리 지연 차이, 블루투스 이어폰은 지연이 큼 → ±30ms 퍼펙트가 기기 따라 불공평해질 수 있음. 지연 보정 화면 필수</td><td>키보드 입력이 빠르고 일정. 얇은 퍼펙트 선이 그대로 살아남</td><td class="w s">스팀</td></tr>
+    <tr><td>판 길이·플레이 습관</td><td>80초 판은 출퇴근·짬 시간에 딱 맞음</td><td>PC 앞에 앉으면 길게 함 → 여러 판 연속, 무한 모드에 적합</td><td class="w m">모바일</td></tr>
+    <tr><td>과금 모델</td><td>부분 유료(꾸미기·곡 팩·시즌 패스·선택형 광고)가 표준이고 잘 받아들여짐</td><td>유료 판매(소액) + 곡 DLC가 표준. 뽑기·성장 과금은 리뷰에서 반발이 큼</td><td class="w e">설계 따라</td></tr>
+    <tr><td>홍보 방식·비용</td><td>부분 유료는 사실상 유료 광고로 사람을 사 와야 함(설치당 비용). 자연 유입만으론 어려움</td><td>찜(위시리스트)·무료 데모·스팀 넥스트 페스트·스트리머 영상으로 적은 돈으로 알릴 수 있음</td><td class="w s">스팀</td></tr>
+    <tr><td>시장 크기</td><td>사용자 수는 훨씬 큼. 리듬·캐주얼 수요 많음</td><td>작지만 "리듬 + 액션 + 도트" 인디 장르 수요가 꾸준함 (크립트 오브 더 네크로댄서 등)</td><td class="w m">모바일</td></tr>
+    <tr><td>출시 후 운영 부담</td><td>부분 유료는 시즌·이벤트를 계속 돌려야 매출이 유지됨 → 운영 인력 필요</td><td>유료판은 출시 후 업데이트·DLC 위주, 운영 부담이 상대적으로 작음</td><td class="w s">스팀</td></tr>
+    <tr><td>영상으로 보여주기</td><td>세로 숏폼(쇼츠·릴스) 광고 소재로 잘 맞음 — 샘플 이미지들도 세로 광고였음</td><td>가로 트레일러·스트리밍에 맞음</td><td class="w e">둘 다</td></tr>
+    <tr><td>심사·기술 부담</td><td>기기 종류가 많아 테스트 범위가 넓음. 스토어 심사 있음</td><td>PC 사양 편차 작음. 스팀 덱 대응 시 패드·터치 지원 추가</td><td class="w s">스팀</td></tr>
+  </table>
+
+  <h2>각각 갔을 때 꼭 해야 할 것</h2>
+  <div class="cols">
+    <div class="box"><h3 class="m">모바일로 가면</h3>
+      <ul><li><b>소리·입력 지연 보정</b>: 첫 실행 때 박자 맞춰 몇 번 탭해서 기기 지연을 재는 화면. 없으면 "판정이 이상하다" 리뷰가 쌓임</li>
+      <li><b>판정 범위는 PC보다 약간 넓게</b> 시작해서 데이터 보고 조정</li>
+      <li><b>유료 광고 예산</b>과 광고 소재(세로 영상) 준비 — 샘플 같은 "현재 난리난 ○○게임" 숏폼</li>
+      <li>구글플레이에서 일부 국가 <b>소프트 런칭</b> → 1일·7일 재방문율 확인 후 정식 출시</li>
+      <li>앞서 검토한 대로 행동력 제한·판정 판매는 넣지 않기</li></ul></div>
+    <div class="box"><h3 class="s">스팀으로 가면</h3>
+      <ul><li><b>가로 화면 재배치</b>: 터치 패드 없애고 전장을 넓게, 화살표 줄·게이지는 아래 띠로</li>
+      <li><b>키 설정</b>(WASD·방향키·DFJK 등)과 게임패드 지원</li>
+      <li><b>유료 판매 + 곡 DLC</b>, 뽑기·장비 과금은 빼거나 아주 가볍게</li>
+      <li>상점 페이지를 일찍 열어 <b>찜 모으기</b>, 무료 데모로 넥스트 페스트 참가</li>
+      <li>온라인 랭킹·무한 모드처럼 "실력 자랑" 요소를 앞에</li></ul></div>
+  </div>
+
+  <h2>추천 순서</h2>
+  <div class="steps">
+    <div class="st"><b>1. 지금</b>핵심 재미 검증 (스테이지 1~20). 이 단계는 플랫폼과 무관 — 웹 HTML로 폰·PC 둘 다 시켜 보면 어느 쪽 반응이 좋은지도 같이 보임</div>
+    <div class="st"><b>2. 모바일 소프트 런칭</b>구글플레이 일부 국가. 지연 보정·부분 유료 과금·광고 소재 테스트. 재방문율이 기준 이상이면 진행</div>
+    <div class="st"><b>3. 모바일 정식 출시</b>앱스토어 포함 전체 국가. 시즌 곡·이벤트 운영 시작</div>
+    <div class="st"><b>4. 스팀 유료판</b>가로 화면 + 키보드 + 곡 DLC 묶음. 모바일에서 쌓은 곡·스테이지를 그대로 써서 추가 비용이 적음. 모바일과 다른 랭킹(입력 장치별)</div>
+  </div>
+
+  <h2>순서를 뒤집어야 하는 경우</h2>
+  <div class="if">
+    <div><b>모바일 먼저가 맞는 경우</b><br>· 유저 확보 광고 예산이 있다<br>· 시즌·이벤트를 계속 돌릴 운영 인력이 있다<br>· 부분 유료(무료 + 꾸미기·곡 팩) 매출을 원한다</div>
+    <div class="alt"><b>스팀 먼저가 맞는 경우</b><br>· 광고 예산이 거의 없다 (소규모 팀)<br>· 출시 후 운영보다 완성도 높은 한 편을 원한다<br>· 판정을 아주 엄격하게(실력 게임으로) 가고 싶다<br>→ 스팀 데모로 반응을 보고, 잘 되면 모바일로 내려오는 순서</div>
+  </div>
+  <p class="muted" style="margin-top:14px">참고: Muse Dash는 모바일로 먼저 나온 뒤 스팀·스위치로 넓혔고, 곡 DLC로 운영합니다. 크립트 오브 더 네크로댄서는 PC로 먼저 나온 뒤 콘솔·모바일로 옮겼습니다. 두 방향 모두 사례가 있어, 결국 팀의 예산·운영 여력이 순서를 정합니다.</p>
+</div>
+</body>
+</html>

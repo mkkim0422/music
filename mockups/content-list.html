@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 탕탕특공대 벤치마킹 콘텐츠 목록</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:25px; margin:0 0 8px; }
+  h2 { font-size:18px; margin:34px 0 10px; color:var(--y); }
+  .muted { color:var(--sub); font-size:13px; }
+  .rule { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .rule div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; color:#cfd1e0; }
+  .rule b.h { display:block; margin-bottom:4px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--sub); margin:10px 0 0; }
+  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:20px; font-weight:700; white-space:nowrap; }
+  .t1 { background:#1d3324; color:var(--g); } .t2 { background:#3a2a10; color:var(--y); } .t3 { background:#1d2a3a; color:var(--b); } .tx { background:#3a1a22; color:var(--r); }
+  .m { background:#2a1a33; color:var(--p); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:8px 9px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; white-space:nowrap; }
+  td.n { color:var(--sub); white-space:nowrap; }
+  td b { color:#fff; }
+  .ok { color:var(--g); } .warn { color:var(--y); } .bad { color:var(--r); }
+  .sum { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .sum div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; color:#cfd1e0; }
+  .sum b { display:block; font-size:15px; margin-bottom:4px; }
+  @media (max-width:760px) { .rule { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="background:#3a1a22;border:1px solid #6a2a3a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:13.5px">⚠ 이 목록은 다방면 검토 후 수정됐습니다 → <a href="content-review.html" style="color:#8fd8ff">content-review.html</a> 의 판정이 최신입니다.</div>
+  <h1>탕탕특공대 벤치마킹 · MUSIC S에 추가할 콘텐츠</h1>
+  <p class="muted">탕탕특공대(Survivor.io)의 판 안 성장·장비·펫·재능·미션·모드 구조를 우리 게임(화살표 입력 → 박자 발사 → 좀비 디펜스, 캐릭터 3명, 스테이지 1~100)에 맞게 옮긴 목록입니다.</p>
+
+  <div class="rule">
+    <div><b class="ok h">✔ 지키는 원칙</b>모든 성장은 <b>전투 쪽</b>(체력·대포 위력·범위·필살기)만 강하게 합니다. 판정 범위·화살표 수·BPM은 돈과 장비로 바꿀 수 없습니다. 랭킹·별은 판정으로만 정합니다.</div>
+    <div><b class="bad h">✘ 가져오지 않는 것</b>행동력(스태미나) 제한 — 연습을 막음 · 곡 도중 멈추는 선택창 — 박자를 끊음 · 뽑기로만 얻는 필수 장비 · 판정을 쉽게 하는 상품</div>
+  </div>
+  <div class="legend">
+    <span><span class="tag t1">출시 포함</span> 첫 출시에 넣을 것</span>
+    <span><span class="tag t2">출시 직후</span> 첫 업데이트</span>
+    <span><span class="tag t3">운영</span> 지표 보고 추가</span>
+    <span><span class="tag tx">보류</span> 넣지 않거나 크게 바꿔야</span>
+    <span><span class="tag m">과금</span> 수익과 연결</span>
+  </div>
+
+  <h2>1. 판 안 성장 (한 판 동안만 유지)</h2>
+  <table>
+    <tr><th>#</th><th>탕탕특공대 원본</th><th>MUSIC S 적용안</th><th>판정 영향</th><th>시기</th></tr>
+    <tr><td class="n">1</td><td>레벨업마다 스킬 3개 중 1개 선택</td><td><b>판 시작 전 버프 3택 1</b> — "대포 범위 +20%", "체력 +30", "피버 +1초", "보스 피해 +30%" 등. 곡 도중엔 멈추지 않음. 스테이지마다 후보가 바뀌어 판마다 다른 빌드</td><td class="ok">없음</td><td><span class="tag t1">출시 포함</span></td></tr>
+    <tr><td class="n">2</td><td>스킬 진화 (무기 + 특정 아이템 = 강화 무기)</td><td><b>필살기 진화</b> — 캐릭터 + 특정 버프 조합이면 필살기가 바뀜. 예: 잭 + "앰프 증폭" → 록 탱크 2대 / 루미 + "응원봉" → 팬이 방패도 뚫음 / 닥터 K + "정밀 유도" → 폭격이 보스만 집중</td><td class="ok">없음</td><td><span class="tag t2">출시 직후</span></td></tr>
+    <tr><td class="n">3</td><td>필드 드롭 (고기 = 회복, 폭탄 = 전멸, 자석)</td><td><b>엘리트·보급 좀비 드롭</b> — 회복 하트(이미 보급 좀비로 있음), 화면 폭탄(엘리트가 떨어뜨림, 다음 퍼펙트에 같이 터짐), 피버 게이지 +1 음표</td><td class="ok">없음</td><td><span class="tag t1">출시 포함</span></td></tr>
+    <tr><td class="n">4</td><td>보급 상자 (중간 보상)</td><td><b>황금 줄</b> — 8줄에 한 번 나오는 황금 화살표 줄을 퍼펙트로 치면 지원 폭격·지원 탱크 (원래 게임에 있던 것 부활)</td><td class="ok">없음</td><td><span class="tag t1">출시 포함</span></td></tr>
+  </table>
+
+  <h2>2. 영구 성장 (판이 끝나도 남음)</h2>
+  <table>
+    <tr><th>#</th><th>탕탕특공대 원본</th><th>MUSIC S 적용안</th><th>판정 영향</th><th>시기</th></tr>
+    <tr><td class="n">5</td><td>장비 6부위 × 등급 × 합성</td><td><b>장비 5칸 축소판</b> — 악기(대포 위력)·무대 의상(받는 피해)·신발(좀비 밀어내기)·장신구(필살기)·펫. 등급 4단계(일반·고급·희귀·전설). 일반→전설 차이 30~40% 이내, 전설은 수치보다 고유 효과</td><td class="ok">없음</td><td><span class="tag t2">출시 직후</span> <span class="tag m">과금</span></td></tr>
+    <tr><td class="n">6</td><td>장비 합성 (같은 것 3개 → 상위 등급)</td><td><b>같은 장비 합성</b>은 그대로 가져오되 재료는 플레이(보스·별 3개)로 주로 얻게. 상점 판매는 일부만</td><td class="ok">없음</td><td><span class="tag t3">운영</span> <span class="tag m">과금</span></td></tr>
+    <tr><td class="n">7</td><td>재능(특성) 트리 — 골드로 영구 강화</td><td><b>연습실</b> — 판 보상 골드로 체력·대포 피해·기본 총 속도·피버 길이를 조금씩 올림. 단계당 상승폭 작게, 상한 있음</td><td class="ok">없음</td><td><span class="tag t1">출시 포함</span></td></tr>
+    <tr><td class="n">8</td><td>펫 (자동 보조 공격)</td><td><b>판정 반응형 펫</b> — "그레이트 이상마다 한 발", "퍼펙트 3연속마다 회복". 혼자 다 잡지 못하게 화력은 대포의 20% 이하</td><td class="ok">없음</td><td><span class="tag t2">출시 직후</span> <span class="tag m">과금</span></td></tr>
+    <tr><td class="n">9</td><td>여러 생존자 캐릭터 (능력 다름)</td><td><b>캐릭터 추가</b> — 지금 3명(보스 킬러·생존형·광역)에 역할이 겹치지 않게 추가. 예: 드러머(연타형, 그레이트도 피버 +1), DJ(박자 조작형, 피버 중 발사 범위 넓음)</td><td class="warn">DJ류는 판정 관련 → 피버 중 연출만</td><td><span class="tag t2">출시 직후</span> <span class="tag m">과금</span></td></tr>
+  </table>
+
+  <h2>3. 모드</h2>
+  <table>
+    <tr><th>#</th><th>탕탕특공대 원본</th><th>MUSIC S 적용안</th><th>판정 영향</th><th>시기</th></tr>
+    <tr><td class="n">10</td><td>챕터 (스테이지 + 보스)</td><td><b>스테이지 1~100</b> — 이미 로드맵 있음 (10판마다 새 요소 + 보스)</td><td class="ok">없음</td><td><span class="tag t1">출시 포함</span> (1~30판)</td></tr>
+    <tr><td class="n">11</td><td>무한 생존 모드</td><td><b>무한 행진</b> — 곡이 이어지며 BPM이 서서히 올라감. 몇 m 갔는지로 주간 랭킹</td><td class="ok">없음 (랭킹은 장비 무관하게)</td><td><span class="tag t2">출시 직후</span></td></tr>
+    <tr><td class="n">12</td><td>도전·이벤트 모드</td><td><b>보스 러시</b>(보스만 연속) · <b>하드 모드</b>(숨은 화살표, 체력 1 등 조건) · <b>주간 도전곡</b>(지정 곡을 지정 캐릭터로)</td><td class="ok">없음</td><td><span class="tag t3">운영</span></td></tr>
+  </table>
+
+  <h2>4. 매일 들어올 이유</h2>
+  <table>
+    <tr><th>#</th><th>탕탕특공대 원본</th><th>MUSIC S 적용안</th><th>판정 영향</th><th>시기</th></tr>
+    <tr><td class="n">13</td><td>순찰 보상 (접속 안 해도 쌓이는 보상)</td><td><b>투어 수익</b> — 캐릭터가 공연 투어를 도는 동안 골드가 쌓임. 하루 상한 있음</td><td class="ok">없음</td><td><span class="tag t2">출시 직후</span></td></tr>
+    <tr><td class="n">14</td><td>일일·주간 미션, 출석</td><td><b>미션</b> — "퍼펙트 30번", "방패 좀비 20마리", "피버 3연장". 플레이 방식을 다양하게 유도</td><td class="ok">없음</td><td><span class="tag t1">출시 포함</span></td></tr>
+    <tr><td class="n">15</td><td>시즌 패스</td><td><b>시즌 패스</b> — 시즌 곡 3~5개 + 스킨 + 장비 재료. 무료 줄도 충분히 좋게</td><td class="ok">없음</td><td><span class="tag t3">운영</span> <span class="tag m">과금</span></td></tr>
+    <tr><td class="n">16</td><td>상점·상자</td><td><b>상점</b> — 꾸미기(스킨·컷인·타격음 팩), 곡 팩, 장비 재료 일부. 장비 상자 뽑기는 확률 공개 + 천장</td><td class="ok">없음</td><td><span class="tag t3">운영</span> <span class="tag m">과금</span></td></tr>
+    <tr><td class="n">17</td><td>스킨</td><td><b>캐릭터 의상·탄환(음표·하트·광선) 스킨, 록 탱크 스킨, 필살기 컷인, 타격음 팩</b> — 리듬게임 전용 꾸미기</td><td class="ok">없음</td><td><span class="tag t2">출시 직후</span> <span class="tag m">과금</span></td></tr>
+  </table>
+
+  <h2>5. 가져오지 않는 것</h2>
+  <table>
+    <tr><th>#</th><th>탕탕특공대 원본</th><th>이유</th><th>대안</th></tr>
+    <tr><td class="n">18</td><td>행동력 (판마다 소모)</td><td class="bad">리듬게임은 같은 곡을 반복 연습해야 늘어남 → 연습 자체가 막힘</td><td>처음 클리어 보상에만 소모, 재도전·연습은 무료</td></tr>
+    <tr><td class="n">19</td><td>곡 도중 레벨업 선택창</td><td class="bad">박자를 끊음</td><td>판 시작 전 버프 선택 (1번)</td></tr>
+    <tr><td class="n">20</td><td>장비 수치로 밀어붙이는 난이도</td><td class="bad">실력자가 장비 없으면 막힘</td><td>보스는 퍼펙트로만 깨지는 방식 유지, 장비 차이 30~40% 이내</td></tr>
+  </table>
+
+  <h2>요약 · 출시 범위</h2>
+  <div class="sum">
+    <div><b class="ok">출시 포함 (6개)</b>판 시작 전 버프 3택 1 · 엘리트·보급 드롭 · 황금 줄 · 연습실(영구 강화) · 스테이지 1~30 · 일일 미션</div>
+    <div><b class="warn">출시 직후 (8개)</b>필살기 진화 · 장비 5칸 · 판정 반응형 펫 · 캐릭터 추가 · 무한 행진 · 투어 수익 · 스킨 · (상점 오픈)</div>
+    <div><b style="color:var(--b)">운영하며 (5개)</b>장비 합성 · 보스 러시·하드·주간 도전 · 시즌 패스 · 상점 상자 · 시즌 곡</div>
+  </div>
+  <p class="muted" style="margin-top:14px">순서 기준: 재미 검증(폰 테스트) → 출시 포함 항목 → 출시 → 지표(재방문·이탈 지점·결제 전환)를 보고 다음 항목. 처음부터 다 넣으면 무엇이 효과 있었는지 알 수 없습니다.</p>
+</div>
+</body>
+</html>

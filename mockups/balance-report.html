@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 파티 상성 균형 검증 (시뮬레이션)</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --r:#ff8a8a; --b:#8fd8ff; }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic",sans-serif; line-height:1.65; }
+  .wrap { max-width:1000px; margin:0 auto; padding:28px 22px 60px; } h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:17px; color:var(--y); margin:30px 0 10px; }
+  .muted { color:var(--sub); font-size:13px; } table { border-collapse:collapse; width:100%; font-size:13px; } th, td { border:1px solid var(--line); padding:7px 9px; text-align:center; } th { background:#1a1b26; color:var(--sub); font-weight:normal; } td.l { text-align:left; }
+  .ok { color:var(--g); font-weight:700; } .no { color:var(--r); font-weight:700; } .mid { color:var(--y); font-weight:700; }
+  .note { background:#14161f; border-left:3px solid var(--b); padding:10px 14px; border-radius:6px; font-size:13px; color:#cfe6ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>파티 상성 균형 검증 — 판정 분포 봇 시뮬레이션</h1>
+  <p class="muted">2026-11-30 · mobile-play.html 안의 <code>SIM(판, 파티, 판정분포, 횟수)</code>로 한 판을 시간 앞당겨 계산(헤드리스 Edge). 판정 범위는 실전값(1.2배)으로 변경. 각 칸 10판 중 클리어 수.</p>
+
+  <h2>실력대 정의 (판정 비율 PERFECT / GREAT / GOOD / MISS)</h2>
+  <table><tr><th>초보</th><th>중수</th><th>고수</th></tr><tr><td>15 / 40 / 35 / 10%</td><td>35 / 45 / 15 / 5%</td><td>60 / 32 / 6 / 2%</td></tr></table>
+
+  <h2>확정값 결과 — 접촉 피해 ×2.8 · 등장량 ×1.25 · 상성 보너스 ×2 · 박쥐 물기 2배 · 부푼 돌연변이 폭발 12</h2>
+  <table>
+    <tr><th>판</th><th>맞는 조합</th><th>안 맞는 조합</th><th>맞음 + 초보<br><span class="muted">목표: 클리어</span></th><th>안 맞음 + 초보<br><span class="muted">목표: 대부분 실패</span></th><th>안 맞음 + 중수<br><span class="muted">목표: 3~6</span></th><th>안 맞음 + 고수<br><span class="muted">목표: 클리어</span></th></tr>
+    <tr><td>7 (상성 전 구간)</td><td class="l">마법사·검사·음유시인</td><td class="l">궁수·성녀·음유시인</td><td class="ok">10</td><td class="mid">6</td><td class="no">10</td><td class="ok">10</td></tr>
+    <tr><td>10 (보스)</td><td class="l">검사·성녀·마법사</td><td class="l">음유시인·궁수·성녀</td><td class="ok">8</td><td class="ok">0</td><td class="no">8</td><td class="ok">10</td></tr>
+    <tr><td>12 (박쥐 등장)</td><td class="l">궁수·마법사·검사</td><td class="l">검사·성녀·음유시인</td><td class="ok">7</td><td class="ok">0</td><td class="no">8</td><td class="ok">9</td></tr>
+    <tr><td>13 (부푼 돌연변이)</td><td class="l">궁수·마법사·검사</td><td class="l">검사·성녀·음유시인</td><td class="ok">9</td><td class="ok">0</td><td class="ok">4</td><td class="ok">10</td></tr>
+    <tr><td>15 (보스·혼합)</td><td class="l">마법사·음유시인·궁수</td><td class="l">검사·성녀·궁수</td><td class="mid">6</td><td class="mid">3</td><td class="mid">7</td><td class="ok">10</td></tr>
+  </table>
+
+  <h2>판단</h2>
+  <div class="note">
+    <b>된 것</b> · 맞는 조합이면 초보도 대체로 클리어(6~10), 안 맞는 조합 + 초보는 상성 구간(10판 이후)에서 거의 실패(0~3), 고수는 어떤 조합이든 클리어(9~10). "조합이 실수 허용 폭을 정하고, 실력이 그 부족분을 메운다"가 숫자로 나옴.<br>
+    <b>안 된 것</b> · 안 맞는 조합 + 중수가 너무 쉽게 깸(13판만 목표 범위, 나머지 7~10). 이유: 적 대부분이 한 방에 죽어서 상성 차이가 "박쥐에 검이 안 닿음·가까이서 터짐" 같은 행동에서만 나옴 → 상성 적의 비중이 낮은 판에선 차이가 작음.<br>
+    <b>다음 조정 후보</b> · ① 11판 이후 상성 적 비중↑(일반 좀비 비율↓) ② 트롤(재생)·해골 기사(부활)처럼 체력이 있는 상성 적 추가 → 피해 배율이 실제로 효과를 냄 ③ 방패 좀비가 안 맞는 공격을 막을 때 밀고 들어오게. 조정 뒤 같은 표를 다시 뽑아 비교.
+  </div>
+
+  <h2>조정 과정 (요약)</h2>
+  <table>
+    <tr><th>설정</th><th>결과</th></tr>
+    <tr><td class="l">처음 (피해 ×1, 등장 ×1)</td><td class="l">모든 칸 클리어 — 동료 2명 추가 + 미스 피해 제거로 너무 쉬워짐</td></tr>
+    <tr><td class="l">피해 ×3~6, 등장 ×1.3~2</td><td class="l">어려워질수록 "맞는 조합 + 초보"가 먼저 무너짐 → 전체 난이도만으론 목표를 못 맞춤</td></tr>
+    <tr><td class="l">상성 보너스 ×1.6~2 + 상성 적 위협↑(박쥐 물기 2배, 폭발 12)</td><td class="l">위 확정값 — 초보·고수 목표 달성, 중수 목표는 일부만</td></tr>
+  </table>
+  <p class="muted">다시 돌리는 법: 헤드리스로 mobile-play.html을 열고 <code>SIM(13, ['archer','mage','sword'], {P:35,R:45,G:15,X:5}, 10)</code>. 판정 범위는 타이틀의 "판정: 실전 / 넓게(테스트)"로 전환(넓게 = 예전 3배).</p>
+</div>
+</body>
+</html>

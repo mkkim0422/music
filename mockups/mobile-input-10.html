@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>MUSIC S - 모바일 입력 방식 10가지 (리듬게임 벤치마킹)</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0c0d12; color:#e8e8f0; font-family:"Malgun Gothic",sans-serif; }
+  header { padding:18px 24px 6px; max-width:1240px; }
+  h1 { margin:0 0 8px; font-size:22px; }
+  header p { margin:4px 0; font-size:14px; color:#b8bace; line-height:1.7; }
+  .tool { position:sticky; top:0; z-index:5; background:#0c0d12ee; padding:8px 24px; border-bottom:1px solid #23253a; display:flex; gap:10px; align-items:center; font-size:13px; color:#9a9cb0; }
+  .tool button { padding:7px 14px; border-radius:8px; border:2px solid #4a4d66; background:#23253a; color:#ffd56b; cursor:pointer; font-family:inherit; font-size:13px; }
+  .tool button.on { background:#ffd56b; color:#15161c; border-color:#ffd56b; }
+  section { padding:6px 24px; max-width:1240px; }
+  h2 { font-size:17px; margin:18px 0 8px; color:#ffd56b; }
+  table { border-collapse:collapse; font-size:13px; width:100%; max-width:1190px; }
+  th, td { border:1px solid #2a2c3a; padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:#9a9cb0; font-weight:normal; }
+  td.c { text-align:center; white-space:nowrap; color:#ffd56b; letter-spacing:1px; }
+  tr.rec td { background:#1d2a22; }
+  .reco { display:flex; gap:12px; flex-wrap:wrap; }
+  .reco div { flex:1; min-width:260px; background:#15161e; border:2px solid #2f6b4a; border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.7; color:#cfd1e0; }
+  .reco b.t { display:block; font-size:15px; color:#7dffc8; margin-bottom:4px; }
+  .layout { display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; }
+  .lay { width:170px; border:4px solid #2a2c3a; border-radius:14px; overflow:hidden; font-size:12px; text-align:center; flex:none; }
+  .lay div { display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  .rules { flex:1; min-width:300px; font-size:13.5px; line-height:1.8; color:#cfd1e0; }
+  .rules li { margin-bottom:4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(580px, 1fr)); gap:18px; padding:6px 24px 20px; max-width:1240px; }
+  .card { display:flex; gap:14px; background:#15161e; border:2px solid #23253a; border-radius:14px; padding:12px; }
+  .card.rec { border-color:#2f6b4a; }
+  .info { flex:1; font-size:13px; line-height:1.7; color:#c4c6d6; min-width:0; }
+  .info h3 { margin:0 0 4px; font-size:16px; color:#fff; }
+  .info h3 .n { display:inline-block; width:24px; height:24px; line-height:24px; text-align:center; border-radius:50%; background:#ffd56b; color:#15161c; font-size:13px; margin-right:6px; }
+  .card.rec .info h3 .n { background:#7dffc8; }
+  .info .bm { background:#1c2230; border-left:3px solid #5ab8ff; padding:6px 9px; border-radius:4px; color:#cfe6ff; font-size:12.5px; margin:6px 0; }
+  .info .bm b { color:#9fe9ff; }
+  .info dt { color:#ffd56b; font-size:12px; margin-top:6px; }
+  .info dd { margin:0; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:6px; background:#2f6b4a; color:#d4ffe8; margin-left:4px; vertical-align:2px; }
+  .src { font-size:12px; color:#8a8ca0; line-height:1.8; }
+  .src a { color:#9fe9ff; }
+
+  /* 미니 폰: 전장 / 화살표 줄 / 터치 영역 */
+  .scr { width:250px; flex:none; background:#1c1e2c; border-radius:18px; border:6px solid #2a2c3a; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  .field { height:236px; position:relative; pointer-events:none; }
+  .fbo { position:absolute; left:0; right:0; top:84px; text-align:center; font-weight:bold; font-size:24px; letter-spacing:1px; text-shadow:0 2px 0 #000, 0 0 6px #000; }
+  .fbo small { display:block; font-size:11px; font-weight:normal; color:#fff; letter-spacing:0; }
+  .fbo.P { color:#ffd56b; } .fbo.G { color:#7fe9ff; } .fbo.X { color:#ff6b6b; }
+  .fbo.pop { animation:pop .25s; } @keyframes pop { 0% { transform:scale(1.5); } }
+  .top { height:58px; padding:6px 8px 4px; background:#14151f; position:relative; border-top:2px solid #000; }
+  .seq { display:flex; gap:4px; justify-content:center; height:30px; }
+  .seq b { width:28px; height:30px; border-radius:7px; border:2px solid #5a5e7a; background:#2c2f44; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; }
+  .seq b.ok { border-color:#4fd06a; background:#1d3324; color:#7dffa0; }
+  .seq b.s-K { color:#ff6b5a; } .seq b.s-T { color:#5ab8ff; } .seq b.s-K.ok, .seq b.s-T.ok { color:#7dffa0; }
+  .seq.err b { border-color:#ff5a5a; background:#4a1f25; }
+  .bar { position:relative; height:7px; background:#3a3c50; border-radius:4px; margin-top:8px; }
+  .bar .sw { position:absolute; left:85.4%; width:4.2%; top:0; bottom:0; background:#ffd23a; border-radius:2px; }
+  .bar .mk { position:absolute; left:0; top:-5px; width:4px; height:17px; margin-left:-2px; background:#fff; border-radius:2px; }
+  .msg { font-size:11px; color:#b8bace; text-align:center; line-height:1.5; }
+  .pad { height:232px; position:relative; background:#1c1e2c; border-top:2px dashed #ffd56b55; touch-action:none; overflow:hidden; }
+  .pad::before { content:'터치 영역'; position:absolute; left:6px; top:3px; font-size:10px; color:#ffd56b88; z-index:3; pointer-events:none; }
+  .hint { position:absolute; left:0; right:0; bottom:4px; text-align:center; font-size:11px; color:#6a6c80; pointer-events:none; z-index:3; }
+  canvas { display:block; }
+  .on { filter:brightness(1.6); }
+  .cols { position:absolute; inset:0 0 48px 0; display:grid; grid-template-columns:repeat(4,1fr); }
+  .cols div { display:flex; align-items:flex-end; justify-content:center; padding-bottom:14px; font-size:26px; font-weight:bold; border-right:1px solid #11121a; }
+  .cols div:nth-child(1) { background:#3a2230; color:#ff8aa0; } .cols div:nth-child(2) { background:#22304a; color:#8ab8ff; } .cols div:nth-child(3) { background:#22402e; color:#8aefa0; } .cols div:nth-child(4) { background:#40381e; color:#ffe08a; }
+  .fstrip { position:absolute; left:0; right:0; bottom:0; height:48px; background:#7a2a3a; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:16px; border-top:2px solid #ff7b8f; }
+  .abtn { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#fff; background:#3a3d52; border:2px solid #6a6e8a; font-size:21px; }
+  .abtn.fire { background:#7a2a3a; border-color:#ff7b8f; font-size:16px; }
+  .half { position:absolute; top:0; bottom:0; width:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:bold; color:#fff; font-size:26px; }
+  .half small { font-size:11px; font-weight:normal; color:#ffffffaa; margin-top:4px; }
+  .tapall { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:13px; color:#9a9cb0; }
+  .cr { display:flex; gap:3px; justify-content:center; }
+  .cr b { width:23px; height:28px; border-radius:6px; border:2px solid #44475f; background:#2c2f44; font-size:13px; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .cr .sep { width:6px; }
+  .drum4 { position:absolute; width:88px; height:88px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-weight:bold; font-size:20px; border:4px solid #e8d0a0; opacity:.55; }
+  .drum4 small { font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>모바일 입력 방식 10가지 — 리듬게임 벤치마킹 (전장·터치 영역 분리 기준)</h1>
+  <p>우리 규칙 <b>"방향을 순서대로 입력 → 박자에 맞춰 발사"</b>는 <b>오디션(클럽 오디션)</b> 계열입니다. 오디션 모바일을 기준으로, 같은 문제(방향 입력 + 박자)를 폰에서 풀어 본 <b>리듬게임들의 실제 터치 조작</b>만 골랐습니다.</p>
+  <p>모든 데모는 실제 게임 화면처럼 <b>위 = 좀비 전장, 가운데 = 화살표 줄·타이밍 막대, 아래 = 터치 영역</b>으로 나눴고, <b>입력은 아래 터치 영역 안에서만</b> 받습니다. 판정 결과는 위 전장에 바로 보입니다(퍼펙트 = 대포, 굿 = 기관총, 미스 = 좀비가 다가옴).</p>
+</header>
+<div class="tool"><button id="snd">🔇 박자 소리 켜기</button><span>매 박자 똑딱, 노란 칸(7박째)에서 높은 소리. 폰으로 열면 실제 엄지 감각을 볼 수 있습니다.</span></div>
+
+<section>
+  <h2>화면 구성 전제</h2>
+  <div class="layout">
+    <div class="lay">
+      <div style="height:150px;background:#4f6f45;color:#e8ffe0">좀비 전장<br><small>약 48% · 터치 안 받음</small></div>
+      <div style="height:30px;background:#14151f;color:#ffd56b">화살표 줄 + 타이밍<small style="font-size:10px">약 9%</small></div>
+      <div style="height:134px;background:#2a2c40;color:#fff;border-top:2px dashed #ffd56b88">터치 영역<br><small>약 43% · 엄지가 닿는 곳</small></div>
+    </div>
+    <ul class="rules">
+      <li><b>눈은 위, 엄지는 아래.</b> 플레이 중 시선은 전장과 화살표 줄에 있으므로, 터치 영역을 <b>내려다보지 않고</b> 칠 수 있는 방식이 유리합니다. 비교표에 "안 보고 치기" 항목을 넣었습니다.</li>
+      <li><b>터치 영역은 가로로 넓고 세로로 짧은 띠</b>(실제 폰 기준 약 360×340, 세로로 긴 폰일수록 커짐)입니다. 위아래 스와이프 거리가 좌우보다 짧아 스와이프 인식 거리를 짧게(실기기 약 36px) 잡아야 합니다.</li>
+      <li>입력이 전장을 가리지 않습니다. 대신 노트가 터치 영역 안에서 움직이는 방식(10번)은 <b>시선이 전장과 터치 영역으로 나뉘는</b> 문제가 생깁니다.</li>
+      <li>전장 터치(좀비를 직접 탭)는 이 구성과 맞지 않아 후보에서 뺐습니다.</li>
+    </ul>
+  </div>
+
+  <h2>한눈에 비교</h2>
+  <table>
+    <tr><th>#</th><th>벤치마킹 게임 (평점·다운로드)</th><th>터치 영역 안에서의 방식</th><th>안 보고 치기</th><th>한손</th><th>오입력 적음</th><th>오디션 규칙 유지</th><th>배우기 쉬움</th></tr>
+    <tr><td>1</td><td>클럽 오디션 (모바일)<br><small style="color:#ff9c9c">iOS 2.8 · 안드 100만~1천만</small></td><td>왼손 방향 패드 + 오른손 타이밍 버튼</td><td class="c">●○○</td><td class="c">●○○</td><td class="c">●●○</td><td class="c">●●●</td><td class="c">●●●</td></tr>
+    <tr><td>2</td><td>오디션 '스페이스 팡팡' 모드</td><td>방향은 자동, 터치 영역 아무 데나 탭 <small style="color:#ff9c9c">너무 쉬움 · 제외</small></td><td class="c">●●●</td><td class="c">●●●</td><td class="c">●●●</td><td class="c">●●○</td><td class="c">●●●</td></tr>
+    <tr><td>3</td><td>크립트 오브 더 네크로댄서 포켓 (가장자리 조작)</td><td>터치 영역을 X자로 4분할, 가운데 = 발사</td><td class="c">●●○</td><td class="c">●●○</td><td class="c">●●○</td><td class="c">●●●</td><td class="c">●●●</td></tr>
+    <tr class="rec"><td>4</td><td>Phigros (플릭) · 그루브 코스터 · 네크로댄서 포켓<br><small style="color:#7dffc8">Phigros 4.5~4.6 · 안드 100만~1천만</small></td><td>터치 영역 안 스와이프 = 방향, 톡 = 발사 <span class="tag">기본 추천</span></td><td class="c">●●●</td><td class="c">●●●</td><td class="c">●●○</td><td class="c">●●●</td><td class="c">●●●</td></tr>
+    <tr><td>5</td><td>Thumper: Pocket Edition</td><td>스와이프 = 방향, 누르고 있다가 노란 칸에서 떼기 = 발사</td><td class="c">●●●</td><td class="c">●●●</td><td class="c">●●○</td><td class="c">●●●</td><td class="c">●●○</td></tr>
+    <tr class="rec"><td>6</td><td>Friday Night Funkin' 모바일 (히트박스)</td><td>터치 영역을 세로 4줄 + 아래 발사 띠 <span class="tag">버튼 모드</span></td><td class="c">●●○</td><td class="c">●○○</td><td class="c">●●●</td><td class="c">●●●</td><td class="c">●●●</td></tr>
+    <tr><td>7</td><td>Muse Dash · 태고의 달인<br><small style="color:#7dffc8">Muse Dash 4.4~4.6 · 안드 약 100만</small></td><td>방향 2종으로 줄여 터치 영역 좌우 반, 동시 치기 = 발사 <small style="color:#ff9c9c">너무 쉬움 · 제외</small></td><td class="c">●●●</td><td class="c">●○○</td><td class="c">●●●</td><td class="c">●●○</td><td class="c">●●●</td></tr>
+    <tr><td>8</td><td>파타퐁 (콘솔)</td><td>북 4개로 듣고 따라 치기</td><td class="c">●●○</td><td class="c">●○○</td><td class="c">●●○</td><td class="c">●●○</td><td class="c">●●○</td></tr>
+    <tr><td>9</td><td>그루브 코스터 (흐르는 플릭 노트)</td><td>화살표 줄에서 노트가 흘러와 판정점에 닿을 때 터치 영역에서 플릭</td><td class="c">●●●</td><td class="c">●●●</td><td class="c">●●○</td><td class="c">●○○</td><td class="c">●●○</td></tr>
+    <tr><td>10</td><td>러브라이브! 스쿨아이돌 페스티벌</td><td>터치 영역 안 반원 버튼 4개로 날아오는 노트 받기</td><td class="c">●○○</td><td class="c">●○○</td><td class="c">●●○</td><td class="c">●○○</td><td class="c">●●●</td></tr>
+  </table>
+  <p style="font-size:12px;color:#8a8ca0;margin:6px 0 0">● 점수는 제 판단입니다. 실제 폰에서 몇 명이 해보고 오타 수·입력 속도를 재면 확실해집니다.</p>
+
+  <h2>추천</h2>
+  <div class="reco">
+    <div><b class="t">기본 조작: ④ 스와이프 + 톡 발사</b>터치 영역 어디서든 그으면 되니 <b>내려다볼 필요가 없어</b> 눈을 전장에 둔 채 칠 수 있습니다. 화살표 4종과 오디션 규칙이 그대로라 난이도도 유지됩니다. 단, <b>인식 로직이 핵심</b>이라 아래 시험 결과처럼 개선판으로 바꿨습니다.</div>
+    <div><b class="t">버튼 모드: ⑥ 세로 4줄 히트박스</b>화살표 4종을 그대로 쓰면서 칸이 터치 영역의 1/4씩이라 오타가 거의 없습니다. FNF 모바일에서 사용자들이 버튼 대신 원했던 방식입니다. 스와이프가 불편한 사람용으로 설정에서 고르게 둡니다. 양손이 필요합니다.</div>
+    <div><b class="t">뺀 것: ② 타이밍만 · ⑦ 좌우 반 터치</b>방향을 자동으로 넣거나 2종으로 줄여서 "순서 맞추기" 재미와 난이도가 너무 낮아집니다. 작은 버튼을 노려 누르는 ① 오디션식도 후순위입니다.</div>
+  </div>
+
+  <h2>④ 스와이프 인식 시험 (시뮬레이션)</h2>
+  <p style="font-size:13.5px;color:#cfd1e0;line-height:1.7;margin:0 0 8px">처음 데모의 인식 로직을 손가락 동작 4,000번씩으로 시험했더니 <b style="color:#ff9c9c">길게 그으면 화살표가 2개 들어가고, 짧게 튕기면 발사로 처리되는</b> 문제가 있었습니다. 개선판으로 바꿨고, 위 ④·⑤·⑨ 데모는 이제 개선판으로 동작합니다. 수치는 실기기 화면 크기(CSS px) 기준이며, 사람 손 대신 무작위로 만든 동작으로 잰 것이라 실제 폰 시험이 따로 필요합니다.</p>
+  <table style="max-width:900px">
+    <tr><th>손가락 동작</th><th>처음 로직</th><th>개선판</th><th>처음 로직의 주된 오류</th></tr>
+    <tr><td>보통 스와이프 (40~110px, 각도 오차 ±15°)</td><td class="c" style="color:#ff9c9c">68.8%</td><td class="c" style="color:#7dffc8">99.5%</td><td>화살표 2개 입력 23%, 발사로 오인 8%</td></tr>
+    <tr><td>짧게 튕기기 (15~45px)</td><td class="c" style="color:#ff9c9c">2.8%</td><td class="c" style="color:#7dffc8">96.8%</td><td>발사로 오인 97%</td></tr>
+    <tr><td>대충 긋기 (각도 오차 ±28°)</td><td class="c" style="color:#ff9c9c">61.7%</td><td class="c" style="color:#ffd56b">87.5%</td><td>화살표 2개 입력 23%, 방향 틀림 8%</td></tr>
+    <tr><td>길게 긋기 (110~200px)</td><td class="c" style="color:#ff9c9c">0%</td><td class="c" style="color:#7dffc8">99.2%</td><td>화살표 2개 이상 입력 100%</td></tr>
+    <tr><td>탭 (발사, 손 떨림 포함)</td><td class="c">100%</td><td class="c" style="color:#7dffc8">99.4%</td><td>-</td></tr>
+  </table>
+  <ul style="font-size:13px;color:#c4c6d6;line-height:1.8;margin:8px 0 0">
+    <li><b>개선판 규칙</b>: 약 36px 움직이면 인식 · 같은 방향으로 계속 그으면 1개만 · 꺾으면 손을 안 떼도 다음 화살표 · 짧은 튕기기도 손 뗄 때 방향으로 인식 · 15px 미만만 탭(발사).</li>
+    <li><b>남은 약점</b>: 대각선에 가깝게 대충 그으면(±28°) 8명 중 1명꼴로 틀림 → 인식된 화살표를 즉시 크게 보여주고, 틀리면 그 줄을 처음부터 다시 하는 지금 규칙으로 보완.</li>
+    <li><b>같은 화살표 연속(→→)</b>은 손을 뗐다 다시 그어야 합니다. 빠른 곡에서 이게 버거운지는 실제 폰에서 확인이 필요합니다.</li>
+  </ul>
+</section>
+
+<div class="grid" id="grid"></div>
+
+<section class="src">
+  <h2 style="font-size:15px">확인한 자료</h2>
+  클럽 오디션 모바일 조작(방향 버튼 입력 후 타이밍에 버튼): <a href="https://www.inews24.com/view/1010900" target="_blank">아이뉴스24</a> · <a href="https://apps.apple.com/KR/app/id1203100009" target="_blank">앱스토어</a> · 오디션 '스페이스 팡팡'(PC판 스페이스바 전용 쉬운 모드): 게임메카 오디션 기사 검색 결과 기준<br>
+  네크로댄서 포켓 조작(패드·가장자리·스와이프): <a href="https://toucharcade.com/2016/07/07/crypt-of-the-necrodancer-pocket-edition-review/" target="_blank">TouchArcade 리뷰</a> · <a href="https://www.pocketgamer.com/crypt-of-the-necrodancer/rhythm-roguelike-crypt-of-the-necrodancer-dances-its-way-onto-ios" target="_blank">Pocket Gamer</a><br>
+  그루브 코스터(탭·홀드·플릭 노트): <a href="https://en.wikipedia.org/wiki/Groove_Coaster" target="_blank">Wikipedia</a> · Thumper 포켓(탭·좌우 스와이프·홀드, 한손 플레이): <a href="https://thumpergame.com/pocket-edition" target="_blank">공식</a> · <a href="https://www.148apps.com/reviews/thumper-pocket-edition-review" target="_blank">148Apps</a><br>
+  FNF 모바일(화살표 버튼, 히트박스 요청·포트): <a href="https://mintlify.com/FunkinCrew/Funkin/playing" target="_blank">조작 문서</a> · <a href="https://dr-goober.itch.io/friday-night-funkin-mobile-plus" target="_blank">히트박스 포트</a> · <a href="https://phykro.itch.io/fonedin" target="_blank">Foned In</a><br>
+  Muse Dash(화면 좌우 반 = 공중·땅): <a href="https://zh.moegirl.org.cn/en/Muse_Dash" target="_blank">Moegirl</a> · 태고의 달인 Pop Tap Beat: <a href="https://apps.apple.com/app/id1463360242" target="_blank">앱스토어</a> · 파타퐁(북 4개 = ←→↓↑, 모바일판 없음): <a href="https://store.steampowered.com/app/2383200" target="_blank">Steam</a> · <a href="https://en.wikipedia.org/wiki/Patapon" target="_blank">Wikipedia</a><br>
+  평점·다운로드(앱 추적 사이트 추정치): <a href="https://appgoblin.info/apps/com.PigeonGames.Phigros" target="_blank">Phigros (AppGoblin)</a> · <a href="https://www.appbrain.com/dev/PigeonGames/" target="_blank">Phigros (AppBrain)</a> · <a href="https://appgoblin.info/apps/com.prpr.musedash/trends" target="_blank">Muse Dash (AppGoblin)</a> · <a href="https://play.google.com/store/apps/eventdetails/4829749237249099695" target="_blank">Muse Dash (구글플레이)</a> · <a href="https://www.appbrain.com/dev/HanbitSoft+Inc/" target="_blank">클럽 오디션 (AppBrain)</a><br>
+  러브라이브! SIF(반원 9개 아이콘, 가운데서 노트가 날아옴): <a href="https://www.appgamer.com/love-live-school-idol-festival/strategy-guide/live-shows-and-performances" target="_blank">AppGamer 가이드</a>
+</section>
+<div style="height:30px"></div>
+
+<script>
+/* ================= 공통 박자·소리 ================= */
+const BPM = 110, BEAT = 60000 / BPM, CYC = 8 * BEAT, TARGET = 7 * BEAT;
+const T0 = performance.now(), now = () => performance.now() - T0;
+const LBL = { L:'←', D:'↓', U:'↑', R:'→', K:'쿵', T:'딱' }, DIRS = ['L','D','U','R'];
+let actx = null, metro = false, nextBeat = 0;
+function ensureAudio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (actx && actx.state === 'suspended') actx.resume(); }
+function beep(f, d, v, at) { if (!actx) return; const t = at || actx.currentTime, o = actx.createOscillator(), g = actx.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(v || 0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + 0.02); }
+addEventListener('pointerdown', ensureAudio, true);
+document.getElementById('snd').onclick = e => { ensureAudio(); metro = !metro; nextBeat = Math.ceil(now() / BEAT); e.target.classList.toggle('on', metro); e.target.textContent = metro ? '🔊 박자 소리 끄기' : '🔇 박자 소리 켜기'; };
+setInterval(() => { if (!metro || !actx) return; while (nextBeat * BEAT < now() + 120) { const at = actx.currentTime + Math.max(0, (nextBeat * BEAT - now()) / 1000), b = nextBeat % 8; beep(b === 7 ? 1320 : b === 0 ? 880 : 660, 0.06, b === 7 ? 0.14 : 0.06, at); nextBeat++; } }, 25);
+
+/* ================= 좀비 전장 (판정 결과를 보여주는 곳, 터치 안 받음) ================= */
+function FieldSim(wrap) {
+  const cv = document.createElement('canvas'); cv.width = 238; cv.height = 236; wrap.appendChild(cv);
+  const g = cv.getContext('2d'), TX = 119, TY = 212;
+  const S = { z:[], fx:[], flash:-1e9, acc:0, last:now() };
+  for (let i = 0; i < 6; i++) S.z.push({ x:50 + Math.random() * 138, y:20 + Math.random() * 120, w:Math.random() * 6 });
+  S.hit = k => { const t = now(), alive = S.z.filter(z => !z.d).sort((a, b) => b.y - a.y);
+    if (k === 'P') { const tg = alive[0] || { x:TX, y:110 }; S.fx.push({ k:'shot', x:tg.x, y:tg.y, t, w:5 }, { k:'boom', x:tg.x, y:tg.y, t, r:58 }); alive.forEach(z => { if (Math.hypot(z.x - tg.x, z.y - tg.y) < 58) z.d = 1; else z.y -= 24; }); }
+    else if (k === 'G') alive.slice(0, 3).forEach(z => { z.d = 1; S.fx.push({ k:'shot', x:z.x, y:z.y, t, w:2 }, { k:'boom', x:z.x, y:z.y, t, r:13 }); });
+    else { alive.forEach(z => z.y += 22); S.flash = t; } };
+  S.draw = () => { const t = now(), dt = Math.min(0.05, (t - S.last) / 1000); S.last = t;
+    S.acc += dt * 1.5; while (S.acc >= 1) { S.acc--; S.z.push({ x:40 + Math.random() * 158, y:-10, w:Math.random() * 6 }); }
+    S.z.forEach(z => { if (z.d) return; const a = Math.atan2(TY - z.y, TX - z.x); z.x += Math.cos(a) * 13 * dt; z.y += Math.sin(a) * 13 * dt; if (z.y > TY - 16) { z.d = 1; S.flash = t; } });
+    S.z = S.z.filter(z => !z.d);
+    g.fillStyle = '#5f8a4a'; g.fillRect(0, 0, 238, 236); g.fillStyle = '#7b7f88'; g.fillRect(80, 0, 78, 236); g.fillStyle = '#e9e9e9';
+    for (let y = (t * 0.03) % 40 - 40; y < 236; y += 40) g.fillRect(117, y, 4, 20);
+    S.z.forEach(z => { g.fillStyle = '#9be08a'; g.strokeStyle = '#1d1d2b'; g.lineWidth = 2; g.beginPath(); g.arc(z.x, z.y + Math.sin(t / 150 + z.w), 8, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#1d1d2b'; g.fillRect(z.x - 4, z.y - 1, 3, 3); g.fillRect(z.x + 1, z.y - 1, 3, 3); });
+    g.fillStyle = '#4a4a55'; g.fillRect(TX - 16, TY - 12, 7, 26); g.fillRect(TX + 9, TY - 12, 7, 26); g.fillStyle = '#5fbf3f'; g.fillRect(TX - 10, TY - 10, 20, 22); g.fillStyle = '#7ddc55'; g.beginPath(); g.arc(TX, TY, 8, 0, 7); g.fill(); g.fillRect(TX - 2, TY - 20, 4, 14);
+    S.fx = S.fx.filter(f => t - f.t < 420);
+    S.fx.forEach(f => { const a = (t - f.t) / 420; g.globalAlpha = 1 - a;
+      if (f.k === 'shot' && a < 0.35) { g.strokeStyle = '#ffe066'; g.lineWidth = f.w; g.beginPath(); g.moveTo(TX, TY - 18); g.lineTo(f.x, f.y); g.stroke(); }
+      if (f.k === 'boom') { g.fillStyle = 'rgba(255,170,60,.8)'; g.beginPath(); g.arc(f.x, f.y, f.r * (0.3 + a * 0.7), 0, 7); g.fill(); g.strokeStyle = '#fff3c0'; g.lineWidth = 3; g.stroke(); }
+      g.globalAlpha = 1; });
+    const fl = 1 - (t - S.flash) / 260; if (fl > 0 && fl <= 1) { g.fillStyle = 'rgba(255,40,40,' + fl * 0.35 + ')'; g.fillRect(0, 0, 238, 236); } };
+  return S;
+}
+
+/* ================= 공통 부품 ================= */
+function fbEl(fieldWrap, F) { const f = document.createElement('div'); f.className = 'fbo'; fieldWrap.appendChild(f);
+  return (k, sub) => { f.className = 'fbo ' + k; void f.offsetWidth; f.classList.add('pop'); f.innerHTML = ({ P:'PERFECT', G:'GOOD', X:'MISS' })[k] + '<small>' + (sub || '&nbsp;') + '</small>'; beep(k === 'P' ? 1046 : k === 'G' ? 784 : 140, 0.12, 0.08); F.hit(k); }; }
+function judgeT(d) { const a = Math.abs(d); return a < 100 ? ['P'] : a < 220 ? ['G', d < 0 ? '조금 빠름' : '조금 늦음'] : ['X', d < 0 ? '빠름' : '늦음']; }
+function press(el) { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 110); }
+const dirOf = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U');
+const PW = 238, PH = 232;
+function mkCanvas(el, w, h) { const cv = document.createElement('canvas'); cv.width = w || PW; cv.height = h || PH; el.appendChild(cv); return [cv, cv.getContext('2d')]; }
+function hint(pad, s) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = s; pad.appendChild(h); }
+function local(el, e) { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+function div(pad, cls, txt, st) { const d = document.createElement('div'); d.className = cls; if (txt != null) d.innerHTML = txt; Object.assign(d.style, st || {}); pad.appendChild(d); return d; }
+// 터치 영역 안 스와이프 (개선판)
+//  · 기준점에서 24px(실기기 약 36px) 넘게 움직이면 방향 인식
+//  · 같은 방향으로 계속 그으면 추가 입력 안 함 (긴 스와이프 = 화살표 1개) → 같은 화살표 두 번은 손을 뗐다 다시
+//  · 꺾으면(다른 방향) 손을 안 떼도 다음 화살표 입력
+//  · 24px 못 미친 짧은 튕기기도 손 뗄 때 방향으로 인식, 10px(실기기 약 15px) 미만만 탭 = 발사
+function swipeArea(pad, onDir, onTap, onDown) {
+  let st = null;
+  pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); const p = local(pad, e); st = { x0:p[0], y0:p[1], x:p[0], y:p[1], last:null, used:false, t:now() }; if (onDown) onDown(p); });
+  pad.addEventListener('pointermove', e => { if (!st) return; const p = local(pad, e), dx = p[0] - st.x, dy = p[1] - st.y;
+    if (Math.hypot(dx, dy) > 24) { const d = dirOf(dx, dy); if (d !== st.last) { onDir(d, p); st.last = d; st.used = true; } st.x = p[0]; st.y = p[1]; } });
+  pad.addEventListener('pointerup', e => { if (st && !st.used) { const p = local(pad, e), X = p[0] - st.x0, Y = p[1] - st.y0; if (Math.hypot(X, Y) < 10) onTap(p, now() - st.t); else onDir(dirOf(X, Y), p); } st = null; });
+  pad.addEventListener('pointercancel', () => { st = null; });
+  return () => st;
+}
+function flashText(g, fl) { if (fl && now() - fl.t < 300) { g.globalAlpha = 1 - (now() - fl.t) / 300; g.fillStyle = fl.d === 'F' ? '#ff7b8f' : '#fff'; g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText(fl.d === 'F' ? '발사' : LBL[fl.d], PW / 2, PH / 2 + 18); g.globalAlpha = 1; } }
+
+// 오디션 규칙: 화살표 줄 + 발사 막대 (가운데 띠)
+function Std(top, fb, syms, len) {
+  top.innerHTML = '<div class="seq"></div><div class="bar"><i class="sw"></i><i class="mk"></i></div>';
+  const seqEl = top.querySelector('.seq'), mk = top.querySelector('.mk');
+  const E = { cyc:-1, pos:0, fired:false, seq:[], len: len || 4,
+    draw() { seqEl.innerHTML = E.seq.map((s, i) => '<b class="s-' + s + (i < E.pos ? ' ok' : '') + '">' + LBL[s] + '</b>').join(''); },
+    tick(t) { const c = Math.floor(t / CYC); if (c !== E.cyc) { if (E.cyc >= 0 && !E.fired) fb('X', '발사 안 함'); E.cyc = c; E.pos = 0; E.fired = false; E.seq = Array.from({ length:E.len }, () => syms[Math.random() * syms.length | 0]); E.draw(); } mk.style.left = (t % CYC) / CYC * 100 + '%'; },
+    input(s) { if (E.fired || E.pos >= E.len) return; if (s === E.seq[E.pos]) { E.pos++; E.draw(); beep(880, 0.03, 0.04); } else { E.pos = 0; E.draw(); seqEl.classList.remove('err'); void seqEl.offsetWidth; seqEl.classList.add('err'); setTimeout(() => seqEl.classList.remove('err'), 250); beep(120, 0.08, 0.08); } },
+    fire() { if (E.fired) return; E.fired = true; if (E.pos < E.len) return fb('X', '화살표 미완성'); const j = judgeT(now() % CYC - TARGET); fb(j[0], j[1]); },
+    done() { return E.pos >= E.len; } };
+  return E;
+}
+
+/* ================= 10가지 ================= */
+const MAKE = {
+  audition(top, pad, fb) {
+    const E = Std(top, fb, DIRS); hint(pad, '왼손 = 방향 · 오른손 = 타이밍');
+    const C = [62, 112], P = { U:[0, -1], D:[0, 1], L:[-1, 0], R:[1, 0] };
+    div(pad, '', '', { position:'absolute', left:(C[0] - 56) + 'px', top:(C[1] - 56) + 'px', width:'112px', height:'112px', borderRadius:'50%', background:'#262839' });
+    DIRS.forEach(d => { const b = div(pad, 'abtn', LBL[d], { left:(C[0] + P[d][0] * 36 - 21) + 'px', top:(C[1] + P[d][1] * 36 - 21) + 'px', width:'42px', height:'42px', borderRadius:'10px' }); b.addEventListener('pointerdown', () => { press(b); E.input(d); }); });
+    const f = div(pad, 'abtn fire', '타이밍', { left:'150px', top:'74px', width:'78px', height:'78px' }); f.addEventListener('pointerdown', () => { press(f); E.fire(); });
+    return E;
+  },
+  space(top, pad, fb) {
+    const E = Std(top, fb, DIRS); const a = div(pad, 'tapall', '화살표는 박자에 맞춰 자동 입력<br><b style="color:#ffd56b">노란 칸에서 터치 영역 아무 데나 탭</b>', { flexDirection:'column', textAlign:'center', lineHeight:'1.9' });
+    a.addEventListener('pointerdown', () => { press(a); E.fire(); });
+    const base = E.tick; E.tick = t => { base(t); const tc = t % CYC; while (!E.fired && E.pos < E.len && tc > (E.pos + 1) * BEAT) E.input(E.seq[E.pos]); };
+    return E;
+  },
+  edge(top, pad, fb) {
+    const E = Std(top, fb, DIRS); const [cv, g] = mkCanvas(pad); let fl = null; const C = [PW / 2, PH / 2];
+    pad.addEventListener('pointerdown', e => { const p = local(pad, e), dx = p[0] - C[0], dy = (p[1] - C[1]) * (PW / PH); if (Math.hypot(p[0] - C[0], p[1] - C[1]) < 36) { E.fire(); fl = { d:'F', t:now() }; } else { const d = dirOf(dx, dy); E.input(d); fl = { d, t:now() }; } });
+    E.draw2 = () => { g.clearRect(0, 0, PW, PH); const A = { U:[[0, 0], [PW, 0], C], D:[[0, PH], [PW, PH], C], L:[[0, 0], [0, PH], C], R:[[PW, 0], [PW, PH], C] }, CL = { U:'#22402e', D:'#22304a', L:'#3a2230', R:'#40381e' };
+      DIRS.forEach(d => { g.fillStyle = fl && fl.d === d && now() - fl.t < 150 ? '#5a5e7a' : CL[d]; g.beginPath(); A[d].forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fill(); });
+      g.fillStyle = '#ffffffcc'; g.font = 'bold 24px sans-serif'; g.textAlign = 'center'; g.fillText('↑', PW / 2, 36); g.fillText('↓', PW / 2, PH - 14); g.fillText('←', 24, PH / 2 + 8); g.fillText('→', PW - 24, PH / 2 + 8);
+      g.fillStyle = fl && fl.d === 'F' && now() - fl.t < 150 ? '#ff9aa8' : '#7a2a3a'; g.beginPath(); g.arc(C[0], C[1], 36, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = 'bold 15px sans-serif'; g.fillText('발사', C[0], C[1] + 5); };
+    return E;
+  },
+  swipe(top, pad, fb) {
+    const E = Std(top, fb, DIRS); const [cv, g] = mkCanvas(pad); hint(pad, '터치 영역 아무 데나 긋기 = 방향 · 톡 = 발사'); let trail = [], fl = null;
+    const st = swipeArea(pad, (d, p) => { E.input(d); fl = { d, t:now() }; trail.push(p); }, () => { E.fire(); fl = { d:'F', t:now() }; }, p => { trail = [p]; });
+    pad.addEventListener('pointermove', e => { if (st()) trail.push(local(pad, e)); });
+    E.draw2 = () => { g.clearRect(0, 0, PW, PH); if (!st() && trail.length) trail = trail.slice(2); g.strokeStyle = '#7fe9ff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); trail.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); flashText(g, fl); };
+    return E;
+  },
+  thumper(top, pad, fb) {
+    const E = Std(top, fb, DIRS); const [cv, g] = mkCanvas(pad); hint(pad, '긋기 = 방향 · 누르고 있다가 노란 칸에서 떼기 = 발사'); let fl = null, hold = null;
+    const st = swipeArea(pad, d => { E.input(d); fl = { d, t:now() }; hold = null; }, () => { E.fire(); fl = { d:'F', t:now() }; hold = null; }, p => { hold = { p, t:now() }; });
+    E.draw2 = () => { g.clearRect(0, 0, PW, PH); const s = st();
+      if (s && !s.used && hold) { const k = Math.min(1, (now() - hold.t) / 600); g.strokeStyle = '#ffd56b'; g.lineWidth = 6; g.beginPath(); g.arc(hold.p[0], hold.p[1], 32, -Math.PI / 2, -Math.PI / 2 + k * 6.28); g.stroke(); g.fillStyle = '#ffd56b33'; g.beginPath(); g.arc(hold.p[0], hold.p[1], 26, 0, 7); g.fill(); g.fillStyle = '#ffd56b'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center'; g.fillText('장전', hold.p[0], hold.p[1] + 4); }
+      flashText(g, fl); };
+    return E;
+  },
+  hitbox(top, pad, fb) {
+    const E = Std(top, fb, DIRS); const w = div(pad, 'cols');
+    DIRS.forEach(d => { const c = document.createElement('div'); c.textContent = LBL[d]; w.appendChild(c); c.addEventListener('pointerdown', () => { press(c); E.input(d); }); });
+    const f = div(pad, 'fstrip', '발사'); f.addEventListener('pointerdown', () => { press(f); E.fire(); });
+    return E;
+  },
+  twokey(top, pad, fb) {
+    const E = Std(top, fb, ['K', 'T'], 6); hint(pad, '줄을 다 치면 양쪽 동시에 = 발사'); const last = { K:-1e9, T:-1e9 };
+    [['K', 0, '#c0392b', '터치 영역 왼쪽 반'], ['T', 50, '#2a6ac0', '터치 영역 오른쪽 반']].forEach(([s, l, col, sub]) => { const h = div(pad, 'half', LBL[s] + '<small>' + sub + '</small>', { left:l + '%', background:col + '66', borderRight: s === 'K' ? '2px solid #11121a' : '' });
+      h.addEventListener('pointerdown', () => { press(h); const t = now(); last[s] = t; beep(s === 'K' ? 180 : 900, 0.08, 0.1); if (E.done()) { if (t - last[s === 'K' ? 'T' : 'K'] < 130) E.fire(); } else E.input(s); }); });
+    return E;
+  },
+  patapon(top, pad, fb) {
+    const NAME = { L:'파타', R:'퐁', D:'돈', U:'차카' }, COL = { L:'#c0392b', R:'#2a6ac0', D:'#2f8a3e', U:'#c89a20' }, FQ = { L:523, R:659, D:392, U:784 };
+    top.innerHTML = '<div class="cr"></div><div class="msg" style="margin-top:4px">앞 4칸 듣기 · 뒤 4칸 따라 치기</div>';
+    const cr = top.querySelector('.cr'), pads = {};
+    const POS = { U:[75, 2], L:[10, 70], R:[140, 70], D:[75, 138] };
+    DIRS.forEach(d => { const q = div(pad, 'drum4', LBL[d] + '<small>' + NAME[d] + '</small>', { left:POS[d][0] + 'px', top:POS[d][1] + 'px', background:COL[d] }); pads[d] = q;
+      q.addEventListener('pointerdown', () => { const tc = now() % CYC, k = Math.round(tc / BEAT) - 4; beep(FQ[d], 0.15, 0.1); q.style.opacity = 1; setTimeout(() => q.style.opacity = '', 120);
+        if (k >= 0 && k < 4 && E.ans[k] == null) { E.ans[k] = (d === E.seq[k] && Math.abs(tc - (4 + k) * BEAT) < 170) ? 1 : 0; E.draw(); } }); });
+    const E = { cyc:-1, seq:[], ans:[], lastB:-1,
+      draw() { cr.innerHTML = E.seq.map((s, i) => '<b style="background:' + (i <= E.lastB ? COL[s] : '#2c2f44') + '">' + (i <= E.lastB ? LBL[s] : '') + '</b>').join('') + '<span class="sep"></span>' + [0, 1, 2, 3].map(k => '<b style="background:' + (E.ans[k] == null ? '#2c2f44' : E.ans[k] ? '#4fd06a' : '#ff5a5a') + '"></b>').join(''); },
+      tick(t) { const c = Math.floor(t / CYC), b = Math.floor((t % CYC) / BEAT);
+        if (c !== E.cyc) { if (E.cyc >= 0) { const h = E.ans.filter(x => x === 1).length; fb(h === 4 ? 'P' : h === 3 ? 'G' : 'X', h + '/4 따라 침'); } E.cyc = c; E.seq = Array.from({ length:4 }, () => DIRS[Math.random() * 4 | 0]); E.ans = []; E.lastB = -1; E.draw(); }
+        if (b < 4 && b !== E.lastB) { E.lastB = b; const q = pads[E.seq[b]]; q.style.opacity = 1; setTimeout(() => q.style.opacity = '', 200); beep(FQ[E.seq[b]], 0.18, 0.08); E.draw(); } } };
+    return E;
+  },
+  flow(top, pad, fb) {   // 노트는 가운데 띠(화살표 줄 자리)에서 흐르고, 입력은 터치 영역에서 플릭
+    top.innerHTML = ''; top.style.padding = '0'; const [tc, tg] = mkCanvas(top, 238, 56);
+    const [cv, g] = mkCanvas(pad); hint(pad, '노트가 왼쪽 원에 닿을 때 그 방향으로 튕기기'); let N = [], fl = null; const JX = 34, SP = 46;
+    swipeArea(pad, d => { fl = { d, t:now() }; const t = now(); let best = null, bd = 1e9; N.forEach(n => { const a = Math.abs(t - n.at); if (!n.s && a < bd) { bd = a; best = n; } });
+      if (!best || bd > 300) return beep(140, 0.05, 0.05); const j = judgeT(t - best.at); if (d !== best.d) { best.s = 'miss'; fb('X', '방향 틀림'); } else { best.s = j[0] === 'X' ? 'miss' : 'hit'; fb(j[0], j[1]); } }, () => {});
+    const E = { cyc:-1,
+      tick(t) { const c = Math.floor(t / CYC); if (c !== E.cyc) { E.cyc = c; [1, 3, 5, 7].forEach(b => N.push({ d:DIRS[Math.random() * 4 | 0], at:(c + 1) * CYC + b * BEAT, s:'' })); }
+        N.forEach(n => { if (!n.s && t > n.at + 220) { n.s = 'miss'; fb('X', '놓침'); } }); N = N.filter(n => t - n.at < 400); },
+      draw2() { const t = now(); tg.fillStyle = '#14151f'; tg.fillRect(0, 0, 238, 56); tg.fillStyle = '#262839'; tg.fillRect(0, 12, 238, 32);
+        tg.strokeStyle = '#ffd23a'; tg.lineWidth = 3; tg.beginPath(); tg.arc(JX, 28, 17, 0, 7); tg.stroke();
+        N.forEach(n => { const x = JX + (n.at - t) / BEAT * SP; if (x < -20 || x > 260) return; tg.fillStyle = n.s === 'hit' ? '#4fd06a' : n.s === 'miss' ? '#ff5a5a' : '#fff'; tg.beginPath(); tg.arc(x, 28, 14, 0, 7); tg.fill(); tg.fillStyle = '#14151f'; tg.font = 'bold 18px sans-serif'; tg.textAlign = 'center'; tg.fillText(LBL[n.d], x, 34); });
+        g.clearRect(0, 0, PW, PH); flashText(g, fl); } };
+    return E;
+  },
+  sif(top, pad, fb) {
+    top.innerHTML = '<div class="msg" style="padding-top:12px">노트가 터치 영역 안에서 날아옵니다<br>(시선이 아래로 내려가야 함)</div>';
+    const [cv, g] = mkCanvas(pad); let N = [], fl = {};
+    const C = [PW / 2, 14], R = 150, ANG = { L:136, D:107, U:73, R:44 }, BP = {};
+    DIRS.forEach(d => { const a = ANG[d] * Math.PI / 180; BP[d] = [C[0] + Math.cos(a) * R * 0.86, C[1] + Math.sin(a) * R]; });
+    pad.addEventListener('pointerdown', e => { const p = local(pad, e), t = now(); const d = DIRS.find(k => Math.hypot(p[0] - BP[k][0], p[1] - BP[k][1]) < 30); if (!d) return; fl[d] = t;
+      let best = null, bd = 1e9; N.forEach(n => { const a = Math.abs(t - n.at); if (!n.s && n.d === d && a < bd) { bd = a; best = n; } }); if (!best || bd > 300) return beep(140, 0.05, 0.05);
+      const j = judgeT(t - best.at); best.s = j[0] === 'X' ? 'miss' : 'hit'; fb(j[0], j[1]); });
+    const E = { cyc:-1,
+      tick(t) { const c = Math.floor(t / CYC); if (c !== E.cyc) { E.cyc = c; [1, 3, 5, 7].forEach(b => N.push({ d:DIRS[Math.random() * 4 | 0], at:(c + 1) * CYC + b * BEAT, s:'' })); }
+        N.forEach(n => { if (!n.s && t > n.at + 220) { n.s = 'miss'; fb('X', '놓침'); } }); N = N.filter(n => t - n.at < 300); },
+      draw2() { const t = now(); g.clearRect(0, 0, PW, PH); g.fillStyle = '#3a3d52'; g.beginPath(); g.arc(C[0], C[1], 12, 0, 7); g.fill();
+        DIRS.forEach(d => { const [x, y] = BP[d]; g.fillStyle = fl[d] && t - fl[d] < 120 ? '#8a8ea8' : '#3a3d52'; g.strokeStyle = '#ffd56b'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 25, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = 'bold 21px sans-serif'; g.textAlign = 'center'; g.fillText(LBL[d], x, y + 8); });
+        N.forEach(n => { const k = 1 - (n.at - t) / (BEAT * 1.6); if (k < 0 || n.s === 'hit') return; const [x, y] = BP[n.d], px = C[0] + (x - C[0]) * k, py = C[1] + (y - C[1]) * k; g.strokeStyle = n.s ? '#ff5a5a' : '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(px, py, 8 + 17 * Math.min(1, k), 0, 7); g.stroke(); }); } };
+    return E;
+  }
+};
+
+const CARDS = [
+  { k:'audition', t:'오디션식 양손 분할', bm:'<b>클럽 오디션 (한빛소프트, 모바일)</b> — PC 오디션(방향키 + 스페이스)을 옮긴 것. 화면의 방향 버튼으로 흘러나온 화살표를 입력한 뒤, 다음 타이밍에 맞춰 버튼을 누르는 구조. <span style="color:#ff9c9c">iOS 한국 2.8점(688건)</span>',
+    how:'터치 영역 왼쪽에 십자 방향 패드, 오른쪽에 큰 타이밍 버튼. 우리 규칙과 1:1로 같습니다.', pro:'원조와 같은 구조라 설명이 필요 없음 · 지금 코드에서 배치만 바꾸면 됨', con:'양손 필수 · 작은 방향 버튼을 <b>보면서</b> 눌러야 해 시선이 전장에서 떨어짐 · 엄지로 정확히 누르기 어려움' },
+  { k:'space', t:'타이밍만 (쉬운 모드)', bm:'<b>오디션 \'스페이스 팡팡\' 모드</b> — 방향키 없이 스페이스바 하나로만 즐기는 쉬운 모드. 입문자용으로 따로 있었음.',
+    how:'화살표는 박자에 맞춰 자동으로 채워지고, 노란 칸에서 터치 영역 아무 데나 탭.', pro:'완전 한손 · 안 보고 침 · 처음 하는 사람도 바로', con:'순서 맞추기 재미가 없음 → 기본이 아니라 쉬운 모드·연습용으로' },
+  { k:'edge', t:'터치 영역 X자 4분할', bm:'<b>크립트 오브 더 네크로댄서: 포켓 에디션 (iOS)</b> — 박자에 맞춰 방향으로 움직이는 리듬 게임. 조작을 패드·가장자리·스와이프 3가지 중 고르게 했고, 가장자리 방식은 화면 위·아래·왼·오를 탭.',
+    how:'터치 영역을 X자로 나눠 누른 쪽이 방향, 가운데 원이 발사.', pro:'칸이 커서 오타가 적음 · 방향 = 누른 쪽이라 직관적', con:'터치 영역이 가로로 넓고 세로로 짧아 위·아래 칸이 얇음 · 가운데 발사 원을 피해 눌러야 함' },
+  { rec:1, k:'swipe', t:'스와이프 + 톡 발사', bm:'<b>Phigros</b> <span style="color:#7dffc8">(구글플레이 4.5~4.6)</span> — 판정선에 맞춰 탭·드래그·플릭(튕기기). <b>그루브 코스터</b> — 화살표가 달린 노트는 그 방향으로 화면을 튕기고, 일반 노트는 탭. <b>네크로댄서 포켓</b> — 한 손가락 스와이프로 상하좌우 이동.',
+    how:'터치 영역 아무 데서나 그은 방향 = 화살표, 짧게 톡 = 발사.', pro:'오디션 규칙 그대로 · 터치 영역을 안 보고 침 · 엄지 하나 · 두 게임에서 검증', con:'터치 영역 세로가 짧아 위·아래 스와이프 거리가 짧음 → 인식 거리를 짧게(실기기 약 36px) · 빠른 연속 스와이프 오인식 가능' },
+  { k:'thumper', t:'스와이프 + 누르고 떼기 발사', bm:'<b>Thumper: Pocket Edition (iOS)</b> — 리듬 액션. 탭 = 내려치기, 좌우 스와이프 = 커브, 길게 누르기 = 장애물 통과. 한 손으로 전 레벨 플레이 가능.',
+    how:'방향은 스와이프, 발사는 누르고 있다가(장전) 노란 칸에서 떼기.', pro:'"장전 → 발사" 손맛 · 떼는 순간 판정이라 박자 맞추기 쉬움 · 한손 · 안 보고 침', con:'누르기와 스와이프를 구분하는 첫 학습 필요' },
+  { rec:1, k:'hitbox', t:'세로 4줄 큰 칸 (히트박스)', bm:"<b>Friday Night Funkin' 모바일</b> — 공식판은 화면 화살표 버튼인데 누르기 어렵다는 의견이 많아, 비공식 포트들이 화면을 세로 4등분한 '히트박스' 조작을 넣음. Foned In은 같은 줄 아무 곳이나 터치 허용.",
+    how:'터치 영역을 세로 4줄로 나눠 줄 아무 곳을 누르면 ← ↓ ↑ →, 맨 아래 띠가 발사.', pro:'칸이 커서 오타가 거의 없음 · 줄 위치를 몸이 기억하면 안 보고 침', con:'양손 필수 · 방향을 위치로 외워야 함' },
+  { k:'twokey', t:'2종으로 줄이기 (좌우 반)', bm:'<b>Muse Dash</b> <span style="color:#7dffc8">(구글플레이 4.4~4.6)</span> — 화면을 좌우 반으로 나눠 한쪽은 공중, 한쪽은 땅 공격. <b>태고의 달인 (모바일)</b> — 북 가운데 = 쿵, 테두리 = 딱 두 종류.',
+    how:'화살표 4종 대신 쿵/딱 2종. 터치 영역 왼쪽 반 = 쿵, 오른쪽 반 = 딱. 줄을 다 치면 양쪽 동시 = 발사.', pro:'완전히 안 보고 침 · 오타 거의 없음 · 동시 치기 발사가 시원함', con:'양손 필수 · 종류가 2개라 패턴이 단조로움 → 줄 길이·속도로 난이도 조절' },
+  { k:'patapon', t:'북 4개로 듣고 따라 치기', bm:'<b>파타퐁 (PSP·PS5·Switch, 모바일판 없음)</b> — 북 4개(파타 = ←, 퐁 = →, 돈 = ↓, 차카 = ↑)로 4박 명령을 박자에 맞춰 입력하는 리듬 게임. 우리 "순서 입력"과 가장 가까운 장르.',
+    how:'앞 4박에 북이 소리와 함께 차례로 울리고(부름), 뒤 4박에 같은 순서로 박자 맞춰 칩니다. 소리를 켜고 해보세요.', pro:'음악 게임 컨셉과 딱 맞음 · 귀로 플레이 · 북마다 소리가 달라 외우기 쉬움', con:'한 줄에 8박이 들어 템포가 느림 · 소리 없으면 어려움 · 북 위치를 익힐 때까진 내려다봐야 함' },
+  { k:'flow', t:'흐르는 화살표 + 플릭', bm:'<b>그루브 코스터 (모바일)</b> — 탭·홀드·플릭 노트. 화살표 달린 노트에 캐릭터가 닿는 순간 그 방향으로 화면을 튕김.',
+    how:'노트는 가운데 띠(지금 화살표 줄 자리)에서 흘러오고, 판정 원에 닿을 때 터치 영역에서 그 방향으로 튕깁니다. 화살표마다 박자 판정.', pro:'노트가 전장 바로 아래 띠에 있어 시선 이동이 적음 · 한손 · 안 보고 침', con:'"한 줄 입력 후 발사"라는 오디션 규칙이 사라짐 · 노트 차트 제작 필요' },
+  { k:'sif', t:'반원 버튼 + 날아오는 화살표', bm:'<b>러브라이브! 스쿨아이돌 페스티벌</b> — 멤버 아이콘 9개가 반원으로 놓이고, 화면 가운데서 노트가 날아와 아이콘에 겹칠 때 그 아이콘을 탭.',
+    how:'터치 영역 안에 반원 버튼 4개. 위에서 날아온 원이 버튼에 겹치는 순간 탭.', pro:'버튼이 고정이라 몸이 기억함 · 연출이 화려', con:'<b>노트가 터치 영역 안에서 움직여 시선이 전장과 둘로 나뉨</b>(원작은 화면 전체가 노트 영역) · 양손 · 오디션 규칙과 달라짐' }
+];
+const grid = document.getElementById('grid'), ENG = [];
+CARDS.forEach((c, i) => {
+  const el = document.createElement('div'); el.className = 'card' + (c.rec ? ' rec' : '');
+  el.innerHTML = '<div class="scr"><div class="field"></div><div class="top"></div><div class="pad"></div></div><div class="info"><h3><span class="n">' + (i + 1) + '</span>' + c.t + (c.rec ? '<span class="tag">추천</span>' : '') + '</h3>' +
+    '<div class="bm">' + c.bm + '</div><dl><dt>우리 게임(터치 영역)에 옮기면</dt><dd>' + c.how + '</dd><dt>좋은 점</dt><dd>' + c.pro + '</dd><dt>아쉬운 점</dt><dd>' + c.con + '</dd></dl></div>';
+  grid.appendChild(el);
+  const fw = el.querySelector('.field'), F = FieldSim(fw), fb = fbEl(fw, F);
+  const E = MAKE[c.k](el.querySelector('.top'), el.querySelector('.pad'), fb); E.F = F; ENG.push(E);
+});
+(function loop() { const t = now(); ENG.forEach(e => { e.tick(t); if (e.draw2) e.draw2(); e.F.draw(); }); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

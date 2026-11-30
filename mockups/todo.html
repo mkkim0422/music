@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC S · 지금 해야 할 일</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+  .wrap { max-width:980px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .muted { color:var(--sub); font-size:13px; }
+  .bar { display:flex; align-items:center; gap:12px; margin:14px 0 4px; font-size:13px; color:var(--sub); }
+  .prog { flex:1; height:8px; background:#23253a; border-radius:4px; overflow:hidden; } .prog i { display:block; height:100%; width:0; background:var(--g); transition:width .2s; }
+  h2 { font-size:18px; margin:30px 0 10px; display:flex; align-items:center; gap:10px; }
+  h2 .pill { font-size:12px; padding:2px 10px; border-radius:20px; font-weight:700; }
+  .p0 { background:#3a1a22; color:var(--r); } .p1 { background:#3a2a10; color:var(--y); } .p2 { background:#1d2a3a; color:var(--b); } .pd { background:#2a1a33; color:var(--p); }
+  h2 small { font-size:13px; color:var(--sub); font-weight:normal; }
+  .item { display:grid; grid-template-columns:26px 1fr; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:8px; cursor:pointer; }
+  .item input { width:18px; height:18px; margin-top:3px; accent-color:#7dffc8; cursor:pointer; }
+  .item b { font-size:15px; }
+  .item p { margin:3px 0 0; font-size:13.5px; color:#c4c6d6; }
+  .item code { font-size:12px; background:#11121a; padding:1px 6px; border-radius:4px; color:var(--b); }
+  .item.done { opacity:.45; } .item.done b { text-decoration:line-through; }
+  .q { background:#1a1420; border-color:#4a2a5a; cursor:default; grid-template-columns:1fr; }
+  .q b { color:var(--p); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MUSIC S · 지금 해야 할 일</h1>
+  <p class="muted">2026-11-30 기준. 체크하면 이 PC 브라우저에 저장됩니다. 파일은 모두 <code>C:\MUSIC\mockups\</code> 아래.</p>
+  <div class="bar"><span id="cnt">0 / 0</span><div class="prog"><i id="pg"></i></div></div>
+
+  <h2><span class="pill p0">P0</span>바로 · 재미 검증 전에 꼭 <small>지금 시안(mobile-play.html)이 "게임"으로 서기 위한 것</small></h2>
+  <div class="list" data-g="p0">
+    <label class="item"><input type="checkbox"><div><b>사운드 다시 만들기 (가장 중요)</b><p>지금은 8박 단순 반복. 원칙대로: 스테이지별 곡, 한 곡 안에서 인트로 → 빌드업 → 본편 → 클라이맥스로 드럼·베이스 레이어와 리듬 밀도가 쌓이게, 발사 박자(7박째)는 항상 귀로 분명히. 피버·보스 때 음악이 같이 커지게.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>판정 범위 원래대로 + 확정</b><p>지금 <code>TEST_EASY = true</code>(퍼펙트 ±110ms) 테스트 상태. 테스트 끝나면 false(±30/75/140)로. 모바일은 터치·소리 지연 때문에 PC보다 조금 넓게 시작하는 안 검토.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>소리·입력 지연 보정 화면</b><p>첫 실행 때 박자에 맞춰 몇 번 탭 → 기기 지연을 재서 판정에 반영. 모바일(특히 안드로이드·블루투스 이어폰)에서 없으면 판정이 불공평해짐.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>스테이지 1~20 구현</b><p>로드맵 기준: 1~10 BPM 90→120·화살표 4→5칸, 10판 보스(흰 털복숭이 대장), 11~20 신규 몹(돌격·방패·분열·침 뱉는·보급 좀비), 20판 보스. 스테이지 선택 화면·별 3개·클리어 저장.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>폰으로 5~10명 플레이 테스트</b><p>"또 하고 싶은가", 판별 클리어율, 오타·미스가 몰리는 지점, 판정 체감 기록. 결과로 판정 범위·속도·난이도 조정.</p></div></label>
+  </div>
+
+  <h2><span class="pill p1">P1</span>다음 · 재미가 확인되면 <small>완성도·콘텐츠</small></h2>
+  <div class="list" data-g="p1">
+    <label class="item"><input type="checkbox"><div><b>필살기 캐릭터 그림 정식화</b><p>지금 컷인 얼굴·캐릭터는 임시 도트. 캐릭터 3명(잭·루미·닥터 K) 일러스트·컷인 정리, 필살기 이펙트 다듬기.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>황금 줄(지원군) 다시 넣을지 결정·구현</b><p>원래 게임에 있던 황금 줄 → 지원 폭격·지원 탱크가 새 시안에선 빠져 있음. 로드맵상 49판 보급 상자와 합칠지 결정.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>스테이지 21~50 기믹</b><p>화살표 변형(홀드·반전·숨김·동시) → 박자 변형(변박·엇박·더블 발사·쉼표) → 환경(밤·안개·다리·갈림길). 구간마다 곡·맵 테마.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>꾸미기·보조펫 (판정 반응형)</b><p>스킨·컷인·타격음 팩 먼저. 펫은 "그레이트 이상마다 한 발" 같은 판정 연동, 화력은 대포의 20% 이하.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>스와이프 조작을 설정 옵션으로</b><p>기본은 세로 4줄 패드 유지. 개선된 스와이프 인식(시뮬레이션 99%대)을 옵션으로 넣어 실제 폰에서 비교.</p></div></label>
+  </div>
+
+  <h2><span class="pill p2">P2</span>나중 · 출시 준비 <small>서버·과금·플랫폼</small></h2>
+  <div class="list" data-g="p2">
+    <label class="item"><input type="checkbox"><div><b>장비 축소안</b><p>탱크 부품 3칸 + 장신구 + 펫, 등급 4단계, 전투 쪽 수치만. 판정은 절대 건드리지 않음. 서버 저장·검증 필요.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>과금·운영</b><p>곡 팩, 시즌 패스, 선택형 광고(부활·보상 2배). 행동력 제한·판정 판매는 넣지 않음.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>모바일 소프트 런칭</b><p>구글플레이 일부 국가 → 재방문율 확인 → 정식 출시. 세로 숏폼 광고 소재 준비.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>스팀 유료판</b><p>가로 화면 재배치, 키 설정·게임패드, 곡 DLC, 입력 장치별 랭킹.</p></div></label>
+  </div>
+
+  <h2><span class="pill p0">정리</span>파일·저장소 <small>바로 할 수 있는 정리</small></h2>
+  <div class="list" data-g="repo">
+    <label class="item"><input type="checkbox"><div><b>새 파일 커밋</b><p>아직 커밋 안 됨: mobile-play, pixel-isekai, mobile-input-10, all-versions, stage-roadmap, meta-systems, platform-review, todo, pixel-style, sample-style-compare. 작업 브랜치에 올릴지 결정.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>안 쓰는 시안 정리</b><p>pixel-style.html(룩앤필만 바꾼 폰 버전), sample-style-compare.html(옛 비교 페이지)는 지금 방향과 맞지 않음 → 지울지·보관할지.</p></div></label>
+    <label class="item"><input type="checkbox"><div><b>확인 못 한 화면 점검</b><p>all-versions.html의 3번(고급 픽셀) 칸 잘림 처리, mobile-input-10.html 9·10번 데모 터치 조작은 직접 확인 전.</p></div></label>
+  </div>
+
+  <h2><span class="pill pd">결정 필요</span>사용자가 정해 주셔야 할 것</h2>
+  <div class="list" data-g="ask">
+    <div class="item q"><div><b>플랫폼 순서</b><p>유저 확보 광고 예산·운영 인력이 있으면 모바일 먼저, 없으면 스팀 데모 먼저.</p></div></div>
+    <div class="item q"><div><b>그레이트가 피버 연속을 끊을지</b><p>지금은 그레이트는 연속 유지(퍼펙트만 +1). 더 어렵게 하려면 끊게.</p></div></div>
+    <div class="item q"><div><b>판정 최종 범위</b><p>퍼펙트 ±30ms가 폰에서 너무 어려운지 — 플레이 테스트 후 결정.</p></div></div>
+    <div class="item q"><div><b>곡 제작 방식</b><p>코드로 만드는 임시 곡으로 계속 갈지, 작곡가·음원 라이브러리를 쓸지. 스테이지별 곡이 필요해서 이른 결정이 좋음.</p></div></div>
+  </div>
+</div>
+<script>
+const KEY = 'musics-todo-v1', saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+const boxes = [...document.querySelectorAll('.item input')];
+function update() { const done = boxes.filter(b => b.checked).length; document.getElementById('cnt').textContent = done + ' / ' + boxes.length + ' 완료'; document.getElementById('pg').style.width = (done / boxes.length * 100) + '%'; }
+boxes.forEach((b, i) => { b.checked = !!saved[i]; b.closest('.item').classList.toggle('done', b.checked);
+  b.addEventListener('change', () => { saved[i] = b.checked; localStorage.setItem(KEY, JSON.stringify(saved)); b.closest('.item').classList.toggle('done', b.checked); update(); }); });
+update();
+</script>
+</body>
+</html>

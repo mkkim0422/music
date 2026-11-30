@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슬롯바운드 분석 · MUSIC S 벤치마킹</title>
+<style>
+  :root { --bg:#0f1016; --card:#171823; --line:#262838; --tx:#e8e8f0; --sub:#9a9cb0; --y:#ffd56b; --g:#7dffc8; --b:#8fd8ff; --r:#ff8a8a; --p:#ff9df5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.65; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 22px 60px; }
+  h1 { font-size:25px; margin:0 0 6px; } h2 { font-size:18px; margin:34px 0 10px; color:var(--y); }
+  .muted { color:var(--sub); font-size:13px; }
+  .key { background:linear-gradient(135deg,#1e2a3a,#171823); border:1px solid #2f4a6a; border-radius:14px; padding:16px 20px; font-size:15px; }
+  .key b.big { display:block; font-size:19px; color:var(--b); margin-bottom:6px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+  .facts div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--sub); }
+  .facts b { display:block; font-size:18px; color:#fff; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#1a1b26; color:var(--sub); font-weight:normal; }
+  td.n { color:var(--y); font-weight:700; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; color:#cfd1e0; }
+  .card h3 { margin:0 0 6px; font-size:15.5px; color:#fff; } .card .src { color:var(--sub); font-size:12px; }
+  .card .to { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); color:var(--g); }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:6px; margin-left:6px; vertical-align:middle; }
+  .t1 { background:#1f3a2c; color:var(--g); } .t2 { background:#3a341f; color:var(--y); } .t3 { background:#3a1f24; color:var(--r); }
+  ul { margin:6px 0 0; padding-left:18px; } li { margin-bottom:4px; }
+  .note { background:#14161f; border-left:3px solid var(--b); padding:10px 14px; border-radius:6px; font-size:13px; color:#cfe6ff; }
+  .note a { color:var(--b); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>슬롯바운드(Slotbound) 분석 — "슬롯 말고" 무엇이 재미를 만드나</h1>
+  <p class="muted">조사일 2026-11-30 · 출처: 스팀 상점·리뷰, 인벤 개발자 인터뷰, 게임메카, 디시 인디게임 개발 갤러리, cixgaming, madrobot, 팬 위키(slotbound.net, v1.0.4 기준). 나무위키는 접근이 막혀 못 읽었습니다. 수치 중 공식이 아닌 것(팬 위키·유튜브 2차 정보)은 "위키" 등으로 표시했습니다.</p>
+
+  <div class="facts">
+    <div><b>20만 장</b>출시 1주 (개발자 발표)</div>
+    <div><b>$9.99 · 12,000원</b>프리미엄 1회 구매</div>
+    <div><b>92% / 79%</b>스팀 영어 / 한국어 긍정</div>
+    <div><b>1인 · 약 1년</b>코드는 거의 AI가 작성 (본인 발언)</div>
+    <div><b>위시 10만</b>무료 데모(7월)로 입소문</div>
+    <div><b>리뷰 절반 중국어</b>13개 언어 지원</div>
+  </div>
+
+  <h2>한 줄 결론</h2>
+  <div class="key">
+    <b class="big">슬롯은 "재료 공급"이고, 재미는 "나쁜 운을 내 결정으로 살려내는 것"에서 나온다</b>
+    슬롯 결과가 나빠도 버려지는 유닛이 없고(흡수), 매 웨이브 "돌릴까 아낄까 · 누굴 키울까 · 어느 쪽으로 전직할까 · 어떤 코어로 운을 조작할까"를 고릅니다.
+    상점 문구도 <b>"운빨을 압도하는 무한한 시너지"</b>, <b>"스스로 운명을 개척하세요"</b>. 운은 긴장과 이야깃거리(잭팟)를 만들고, 선택이 그 운을 이기게 설계한 게 핵심입니다.
+    반대로 가장 많은 불만도 "결국 운이 판을 결정한다"(영어 부정 리뷰 23개 중 13개)였습니다.
+  </div>
+
+  <h2>게임 구조 (확인된 것)</h2>
+  <table>
+    <tr><th>요소</th><th>내용</th></tr>
+    <tr><td class="n">슬롯</td><td>3x3, 기호 6종 = 클래스 6종(전사·궁수·창병·마법사·기병·결투가). 가로·세로·대각 8라인, <b>당첨 라인 1개 = 유닛 1기</b>. 유닛 등급은 따로 굴림(일반 81.9 / 고급 15 / 희귀 3 / 전설 0.1%, 화면에 항상 표시). 9칸 전부 같으면 잭팟 → 최상위 프리즘 유닛 (위키·스팀)</td></tr>
+    <tr><td class="n">돌리기 비용</td><td>웨이브당 6회, 첫 회 100골드부터 회당 +50 (100→350). 안 쓴 골드는 100당 10 이자 (위키·유튜브 2차)</td></tr>
+    <tr><td class="n">운 조작</td><td>릴 한 칸 밀기(웨이브당 1회 무료) / 같은 기호 폭파 머신(해금) / 코어 48종: 조커 보장, 황금 스핀(등급 +1), 무료 리롤, 릴 직접 정지 등 (위키)</td></tr>
+    <tr><td class="n">연패 보정</td><td>첫 두 번이 꽝이면 세 번째는 확정 당첨, 생명을 처음 잃으면 확정 당첨 레버(업그레이드) (위키)</td></tr>
+    <tr><td class="n">흡수</td><td>필요 없는 유닛을 키울 유닛에 먹임 → 흡수 레벨↑(레벨당 체력 1.5%·공격 1%·공속 0.5%), 각인(능력)도 옮겨붙거나 강화. 칸 제한 5→8 (위키)</td></tr>
+    <tr><td class="n">전직</td><td>흡수 레벨이 기준(예: 일반 5·12)에 닿으면 2성에서 <b>두 갈래 중 선택</b>, 3성에서 확정. 예: 마법사 → 주술사/치유사, 전사 → 기사/해적왕. 이후 각성 단계 (위키)</td></tr>
+    <tr><td class="n">진영 시너지</td><td>10개 진영, 2성 이상 "서로 다른 종류" 수로 단계 발동(같은 유닛 여러 개는 1로 셈) → 다양하게 키우게 만듦 (위키·스팀 답변)</td></tr>
+    <tr><td class="n">런 구조</td><td>스테이지 6개 × 쉬움 10 / 보통 20 / 어려움 30웨이브. <b>5웨이브마다 심판, 10웨이브마다 보스 — 여기서 지면 생명과 무관하게 즉시 종료</b>. 어려움 한 판 약 50~60분 (위키·리뷰)</td></tr>
+    <tr><td class="n">런 밖 성장</td><td>업그레이드 트리 113칸(오리지나이트). 진영 시너지·희귀 등급·코어 다수가 해금형. 첫 도달 보너스 2배, 패배해도 이긴 웨이브만큼 지급(출시 후 추가) (위키)</td></tr>
+    <tr><td class="n">분량</td><td>유닛 155 · 코어 48 · 아이템 63 · 각인 31 · 특성 31 · 업적 64 · 무한 모드 · 리더보드 (위키)</td></tr>
+    <tr><td class="n">미니게임</td><td><b>별도 미니게임은 없음</b>. 도박식 부가 요소는 코어 안에 있음: 골드 200 더 걸고 2배 소환, 이기면 쌓이고 지면 잃는 성배 등 (위키)</td></tr>
+  </table>
+
+  <h2>슬롯 말고 재미를 만드는 7가지</h2>
+  <div class="grid">
+    <div class="card"><h3>① 꽝이 없다 — 흡수<span class="tag t1">핵심</span></h3>약한 유닛도 키울 유닛의 재료가 됩니다. 운이 나빠도 "그래도 쌓인다"는 느낌이 들어서 계속 돌리게 됩니다. 리뷰와 공략은 "흡수가 슬롯머신을 전략 게임으로 바꾼다"고 평합니다.<div class="src">cixgaming, 팬 위키, 스팀 상점 "Absorb, Evolve"</div></div>
+    <div class="card"><h3>② 내 군대가 된다 — 갈래 전직<span class="tag t1">핵심</span></h3>정해진 레벨에서 두 직업 중 하나를 고릅니다. 같은 전사라도 판마다 다른 군대가 되어 "남이 아닌 내 군대"라는 애착이 생깁니다.<div class="src">스팀 "branching class choices", 팬 위키</div></div>
+    <div class="card"><h3>③ 돌릴까 아낄까 — 오르는 비용과 이자</h3>한 번 돌릴 때마다 비싸지고, 아끼면 이자가 붙습니다. 매 웨이브 작은 도박 판단을 하게 됩니다.<div class="src">cixgaming(유튜브 2차), 팬 위키</div></div>
+    <div class="card"><h3>④ 운을 조작한다 — 코어·밀기·폭파</h3>조커 보장, 황금 스핀, 무료 리롤, 릴 정지. "운에 맡기는" 게임이 아니라 "운을 내 편으로 만드는" 게임이 됩니다. 개발자도 높은 등급은 코어 조합으로 얻게 했다고 말합니다.<div class="src">팬 위키, 인벤 인터뷰</div></div>
+    <div class="card"><h3>⑤ 5웨이브마다 시험 — 심판·보스</h3>평소엔 생명이 여유 있어도 심판·보스에서 지면 즉시 끝납니다. 준비한 군대가 통하는지 확인하는 긴장 구간이 일정하게 옵니다.<div class="src">스팀, 팬 위키</div></div>
+    <div class="card"><h3>⑥ 이야깃거리 — 보이는 확률과 희귀 잭팟</h3>확률이 화면에 늘 보이고, 전설 0.1%·프리즘은 극히 드뭅니다. 나오면 "어제 프리즘 뽑았다"는 리뷰와 영상 소재가 됩니다. 개발자는 쾌감이 줄어든다며 확률을 올리지 않았습니다.<div class="src">cixgaming, 인벤, 스팀 리뷰</div></div>
+    <div class="card"><h3>⑦ 다양하게 키우게 — 진영 시너지</h3>같은 유닛만 모으면 시너지가 안 오릅니다. "서로 다른 종류" 수로 세서 조합을 고민하게 만듭니다. 다만 출시 직후엔 "결국 쓰는 유닛만 쓴다"는 밸런스 불만도 있었습니다.<div class="src">팬 위키, 스팀 부정 리뷰</div></div>
+  </div>
+
+  <h2>약점 (불만 순)</h2>
+  <ul>
+    <li><b>운이 너무 큼</b> — "3~4라운드 동안 유닛 하나도 안 나옴". 중국어 부정 리뷰의 절반 이상이 운·확률·도박 언급</li>
+    <li><b>해금 노가다</b> — 초반 업그레이드가 느려 같은 판 반복. 부정 리뷰의 3분의 1 (출시 후 "패배해도 재화 지급"으로 완화)</li>
+    <li><b>판이 김</b> — 어려움 50~60분, 후반 콘텐츠는 2시간 가까이. 중간 저장 없음</li>
+    <li><b>잭팟 연출이 약함</b> — "슬롯 게임인데 큰 잭팟 순간이 어디 있나" 같은 리뷰</li>
+    <li>밸런스(특정 유닛 고정), 성장 체감 약함, 기술 문제(특정 CPU 튕김, 리더보드 조작)</li>
+  </ul>
+
+  <h2>MUSIC S에 가져올 것 / 버릴 것 (재검토판)</h2>
+  <p class="muted">첫 판단에서 틀린 3가지를 고쳤습니다. 기준: ① 곡 도중엔 선택창 없음(손·눈이 쉴 틈 없음) ② 판정 = 실력, 실력 실패를 보상하지 않음 ③ 플레이 테스트 전엔 성장·운영 시스템 착수하지 않음.</p>
+  <table>
+    <tr><th>슬롯바운드 요소</th><th>왜 그들에게 통했나</th><th>MUSIC S에서는</th><th>판단</th></tr>
+    <tr><td>희귀 잭팟 + 보이는 확률</td><td>운의 짜릿함과 이야깃거리</td><td><b>피버 영창 장면에서 기술 등급 자동 굴림</b>(일반·희귀·전설, 전설이면 금빛 연출 + 기술 강화). 찬스를 PERFECT로 성공하면 전설 확률↑, 확률은 화면 표시. 선택창 없음 → 곡 흐름 유지. 그들의 약점(잭팟 연출)을 우리 강점으로</td><td class="n">지금 시험</td></tr>
+    <tr><td>심판·보스가 있는 긴 런</td><td>준비한 군대를 시험하는 긴장 구간</td><td><b>원정 모드</b>: 한 맵 5곡 연속, 생명 공유, 5번째 곡이 심판. 선택은 곡 사이에서만. 리듬+로그라이크 선례(NecroDancer, BPM)가 있고, 무작위 화살표라 악보 암기 게임도 아님. 한 원정 약 15분</td><td class="n">테스트 후</td></tr>
+    <tr><td>갈래 전직</td><td>판마다 다른 "내 군대"</td><td>원정 안에서 직업별 2갈래(예: 마법사 → 화염/빙결). 원정 없이 2~3분 한 판에선 의미 없음. 갈래 10개 그림·연출 비용 큼</td><td class="n">원정 이후</td></tr>
+    <tr><td>돌릴까 아낄까 (비용 상승·이자)</td><td>매 웨이브 작은 판단</td><td>원정의 곡 사이 상점에서나 의미. 지금은 복잡도만 늘어남</td><td class="n">원정 이후</td></tr>
+    <tr><td>흡수 — 꽝이 없다</td><td>나쁜 결과가 <b>운</b> 탓 → 위로가 필요</td><td>우리 나쁜 결과는 <b>실력</b> 탓. 미스 보상은 연습 동기를 흐림(이미 미스 체력 피해도 없앰). 가져올 건 "판에서 져도 진행 재화" 하나 — 이미 계획에 있음</td><td class="n">버림</td></tr>
+    <tr><td>진영 시너지</td><td>여러 유닛 조합</td><td>한 판에 영웅 1명이라 조합 대상이 없음</td><td class="n">버림</td></tr>
+    <tr><td>코어 속 도박 (2배 걸기 등)</td><td>추가 도파민</td><td>실력 축을 흐리고 데모에 Gambling 태그까지 붙음</td><td class="n">버림</td></tr>
+    <tr><td>50~60분 런, 113칸 해금 트리</td><td>깊이·장기 목표</td><td>그들의 최대 불만(긴 판·노가다). 짧은 판과 작은 영구 강화 유지</td><td class="n">버림</td></tr>
+  </table>
+
+  <h2>사업 쪽에서 배울 것</h2>
+  <div class="grid">
+    <div class="card"><h3>무료 데모가 마케팅의 전부였다</h3>데모를 출시 4개월 전(7월)에 공개 → 첫날 동시접속 447명, 데모 순위 2위, 위시리스트 10만. 개발자 본인의 레딧·스레드 홍보는 반응이 적었고 <b>유튜브·쇼츠 크리에이터</b>가 퍼뜨림.<div class="to">→ MUSIC S도 스팀 데모(맵 1개 · 5곡)를 일찍. 영창 장면 + 메테오가 쇼츠에서 바로 보이게.</div></div>
+    <div class="card"><h3>싼 프리미엄 + 잦은 패치</h3>$9.99 1회 구매, 광고·뽑기 없음. 출시 10일간 10회 넘게 패치, 매일 리뷰 확인.<div class="to">→ 검토 결과의 "스팀 유료판"을 1순위 후보로 다시 올릴 근거. 뽑기 없는 구조가 오히려 신뢰를 얻음.</div></div>
+    <div class="card"><h3>1인 + AI 개발이 통했다</h3>LÖVE 엔진, 코드는 AI, 자동 테스트와 화면 픽셀 비교로 품질 관리. 스팀에 생성형 AI 사용을 공개했고, 리뷰 200개 중 AI를 언급한 건 4개뿐.<div class="to">→ 우리와 같은 방식. AI 사용 공개 + 자동 테스트(지금 헤드리스 검증)를 계속.</div></div>
+    <div class="card"><h3>중국 시장</h3>리뷰의 절반이 중국어(긍정 75%). 13개 언어 지원.<div class="to">→ 데모부터 중국어 간체 지원 우선순위 높게.</div></div>
+  </div>
+
+  <h2>순서</h2>
+  <div class="note">
+    ① <b>지금</b>: 피버 기술 등급 굴림(잭팟 연출) — 작고, 핵심 재미 테스트에 도움<br>
+    ② <b>폰 플레이 테스트</b>로 "또 하고 싶은가" 확인<br>
+    ③ 통과하면 <b>원정 모드</b> → 재미 있으면 갈래 전직·곡 사이 상점
+  </div>
+
+  <h2>출처</h2>
+  <div class="note">
+    <a href="https://store.steampowered.com/app/4459590/">스팀 상점 (정식판)</a> ·
+    <a href="https://store.steampowered.com/app/4906570/Slotbound_Demo/">스팀 데모</a> ·
+    <a href="https://steamcommunity.com/app/4459590/negativereviews/?l=koreana&browsefilter=toprated">스팀 부정 리뷰</a> ·
+    <a href="https://www.inven.co.kr/webzine/news/?news=323777">인벤 개발자 인터뷰</a> ·
+    <a href="https://www.gamemeca.com/view.php?gid=1783506">게임메카</a> ·
+    <a href="https://gall.dcinside.com/mgallery/board/view/?id=game_dev&no=236011">디시 인디게임 개발 갤러리 후기</a> ·
+    <a href="https://cixgaming.com/articles/slotbound-first-look/">cixgaming first look</a> ·
+    <a href="https://madrobot.blog/2026/11/27/slotbound-ai-made-steam-game-explained/">madrobot</a> ·
+    <a href="https://slotbound.net/">slotbound.net (팬 위키)</a>
+  </div>
+</div>
+</body>
+</html>
